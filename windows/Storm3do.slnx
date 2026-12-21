@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Storm.AuroraFluid.Kit/Storm.AuroraFluid.Kit.csproj" />
+    <Project Path="src/Storm3do.Core/Storm3do.Core.csproj" />
+    <Project Path="src/Storm3do.UI/Storm3do.UI.csproj" />
+    <Project Path="src/Storm3do.Desktop/Storm3do.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/installer/">
+    <Project Path="installer/Storm3do.Installer.csproj" />
+  </Folder>
+</Solution>

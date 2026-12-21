@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "skins": [
+    {
+      "id": "3do__classic_3d",
+      "platform": "3do",
+      "style": "classic_3d",
+      "assetFile": "3do/classic_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "3do__fz1_graphite_3d",
+      "platform": "3do",
+      "style": "fz1_graphite_3d",
+      "assetFile": "3do/fz1_graphite_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "3do__fz10_matte_3d",
+      "platform": "3do",
+      "style": "fz10_matte_3d",
+      "assetFile": "3do/fz10_matte_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "3do__goldstar_cobalt_3d",
+      "platform": "3do",
+      "style": "goldstar_cobalt_3d",
+      "assetFile": "3do/goldstar_cobalt_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "3do__sanyo_pearl_3d",
+      "platform": "3do",
+      "style": "sanyo_pearl_3d",
+      "assetFile": "3do/sanyo_pearl_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "panasonic_m2__classic_3d",
+      "platform": "panasonic_m2",
+      "style": "classic_3d",
+      "assetFile": "panasonic_m2/classic_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "panasonic_m2__fz1_graphite_3d",
+      "platform": "panasonic_m2",
+      "style": "fz1_graphite_3d",
+      "assetFile": "panasonic_m2/fz1_graphite_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "panasonic_m2__fz10_matte_3d",
+      "platform": "panasonic_m2",
+      "style": "fz10_matte_3d",
+      "assetFile": "panasonic_m2/fz10_matte_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "panasonic_m2__goldstar_cobalt_3d",
+      "platform": "panasonic_m2",
+      "style": "goldstar_cobalt_3d",
+      "assetFile": "panasonic_m2/goldstar_cobalt_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "panasonic_m2__sanyo_pearl_3d",
+      "platform": "panasonic_m2",
+      "style": "sanyo_pearl_3d",
+      "assetFile": "panasonic_m2/sanyo_pearl_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "konami_m2__classic_3d",
+      "platform": "konami_m2",
+      "style": "classic_3d",
+      "assetFile": "konami_m2/classic_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "konami_m2__fz1_graphite_3d",
+      "platform": "konami_m2",
+      "style": "fz1_graphite_3d",
+      "assetFile": "konami_m2/fz1_graphite_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "konami_m2__fz10_matte_3d",
+      "platform": "konami_m2",
+      "style": "fz10_matte_3d",
+      "assetFile": "konami_m2/fz10_matte_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "konami_m2__goldstar_cobalt_3d",
+      "platform": "konami_m2",
+      "style": "goldstar_cobalt_3d",
+      "assetFile": "konami_m2/goldstar_cobalt_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "konami_m2__sanyo_pearl_3d",
+      "platform": "konami_m2",
+      "style": "sanyo_pearl_3d",
+      "assetFile": "konami_m2/sanyo_pearl_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "atari_3do_proto__classic_3d",
+      "platform": "atari_3do_proto",
+      "style": "classic_3d",
+      "assetFile": "atari_3do_proto/classic_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "atari_3do_proto__fz1_graphite_3d",
+      "platform": "atari_3do_proto",
+      "style": "fz1_graphite_3d",
+      "assetFile": "atari_3do_proto/fz1_graphite_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "atari_3do_proto__fz10_matte_3d",
+      "platform": "atari_3do_proto",
+      "style": "fz10_matte_3d",
+      "assetFile": "atari_3do_proto/fz10_matte_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "atari_3do_proto__goldstar_cobalt_3d",
+      "platform": "atari_3do_proto",
+      "style": "goldstar_cobalt_3d",
+      "assetFile": "atari_3do_proto/goldstar_cobalt_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    },
+    {
+      "id": "atari_3do_proto__sanyo_pearl_3d",
+      "platform": "atari_3do_proto",
+      "style": "sanyo_pearl_3d",
+      "assetFile": "atari_3do_proto/sanyo_pearl_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0667,
+          "top": 0.09375,
+          "right": 0.9333,
+          "bottom": 0.4594
+        }
+      ]
+    }
+  ]
+}
