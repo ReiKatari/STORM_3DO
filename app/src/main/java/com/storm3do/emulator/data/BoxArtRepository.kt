@@ -1,5 +1,6 @@
 package com.storm3do.emulator.data
 
+import com.storm3do.emulator.utils.StormUserStorage
 import android.content.Context
 import android.net.Uri
 import android.util.Log
@@ -44,7 +45,7 @@ import java.util.concurrent.TimeUnit
  */
 object BoxArtRepository {
     private const val TAG = "BoxArtRepository"
-    private const val USER_AGENT = "STORM-3DO/1.0.2 (Android)"
+    private const val USER_AGENT = "STORM-3DO/1.0.3 (Android)"
     private const val FUZZY_MATCH_THRESHOLD = 0.58
 
     private const val REPO_3DO = "The_3DO_Company_-_3DO"
@@ -95,7 +96,7 @@ object BoxArtRepository {
         File(context.filesDir, "ra_boxart").apply { mkdirs() }
 
     private fun customDir(context: Context): File =
-        File(context.filesDir, "custom_covers").apply { mkdirs() }
+        StormUserStorage.resolveSubdir(context, "covers/custom")
 
     private fun downloadedIndexFile(context: Context, system: ConsoleSystem): File =
         File(libretroCacheDir(context), "gh_index_3do_${system.name.lowercase()}_v4.txt")

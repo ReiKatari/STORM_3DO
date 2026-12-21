@@ -1,5 +1,6 @@
 package com.storm3do.emulator.data
 
+import com.storm3do.emulator.utils.StormUserStorage
 import android.content.Context
 import android.net.Uri
 import androidx.annotation.StringRes
@@ -95,7 +96,7 @@ object ShaderRepository {
         }
     }
 
-    fun shadersDir(context: Context): File = File(context.filesDir, "shaders").apply { mkdirs() }
+    fun shadersDir(context: Context): File = StormUserStorage.resolveSubdir(context, "shaders")
     fun customShadersDir(context: Context): File = File(shadersDir(context), "custom").apply { mkdirs() }
 
     fun ensureExtracted(context: Context) {

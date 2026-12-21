@@ -1,9 +1,9 @@
 {
   "schema": "storm.emu.qa/1",
   "emulator": "STORM 3DO",
-  "version": "1.0.2",
-  "version_code": 10002,
-  "rules_version_audited": 316,
+  "version": "1.0.3",
+  "version_code": 10003,
+  "rules_version_audited": 317,
   "package_name": "com.storm3do.emulator",
   "native_prefix": "storm_3do",
   "platforms_verified": [
@@ -23,7 +23,7 @@
   "rcheevos_console_id": 43,
   "notes": "Initial Phase-2 scaffold cloned from certified STORM GBCA 2.13.7 (308 rules). Awaiting first build and SM-S938B live certification.",
   "package": "com.storm3do.emulator",
-  "verified_at_utc": "2026-12-21T10:42:18Z",
+  "verified_at_utc": "2026-12-21T11:59:22Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -32,23 +32,23 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "releases/STORM_3DO_1.0.2.apk",
-  "artifact_sha256": "a7337a3f146a1fac589d5efae8fbaf2dbee46c761f8106c81a7c6530c6beecf7",
+  "artifact_path": "releases/STORM_3DO_1.0.3.apk",
+  "artifact_sha256": "a3c7bb4eb6bd6acc2f392bd45f59c5c4c2b225d3da5087ae4b84bbd124a82d00",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_3DO_1.0.2.apk",
-      "sha256": "a7337a3f146a1fac589d5efae8fbaf2dbee46c761f8106c81a7c6530c6beecf7",
-      "size_bytes": 21122729
+      "path": "releases/STORM_3DO_1.0.3.apk",
+      "sha256": "a3c7bb4eb6bd6acc2f392bd45f59c5c4c2b225d3da5087ae4b84bbd124a82d00",
+      "size_bytes": 21123907
     },
     "windows_setup": {
-      "path": "releases/STORM_3DO_1.0.2_Setup.exe",
-      "sha256": "415b6a40a54bc240da920426e6a220e30bd058cb0921c8eaff3f7f35c5d78cc1",
-      "size_bytes": 127781792
+      "path": "releases/STORM_3DO_1.0.3_Setup.exe",
+      "sha256": "04506455eb05989361c21836d46334b2786298ad05952168893beaf1f7afbfc2",
+      "size_bytes": 127782304
     },
     "windows_zip": {
-      "path": "releases/STORM_3DO_1.0.2_Windows.zip",
-      "sha256": "9150a6295d66f9c4ad564b39760ddbbfe231f33546e8f0ed80cdc227dc0c1843",
-      "size_bytes": 75683797
+      "path": "releases/STORM_3DO_1.0.3_Windows.zip",
+      "sha256": "26144260f0480bf23667ed969604ad7fd6076e639fc6068372ba448761c99e71",
+      "size_bytes": 75683864
     }
   },
   "runtime_checks": {
@@ -67,6 +67,7 @@
     "ui_canonical_12_locale_verified": true,
     "zero_hscroll_and_overlap_verified": true,
     "compiler_simd_wx_verified": true,
-    "hotpath_zero_alloc_verified": true
+    "hotpath_zero_alloc_verified": true,
+    "internal_storage_storm_root_verified": true
   }
 }

@@ -6,12 +6,12 @@
 
 <p align="center">
   <strong>Флагманский кроссплатформенный эмулятор Panasonic 3DO Interactive Multiplayer для Android и Windows x64 (единое оптимизированное ядро STORM CORE на базе Opera + STORM COMPILER + Vulkan 1.1 + RetroArch librashader + 20 аутентичных 3D-скинов и безелов + RetroAchievements + каталог STORM GAMES WORLD + интерфейс Watermelon / AuroraFluid)</strong><br />
-  Версия <code>1.0.2</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
+  Версия <code>1.0.3</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
 </p>
 
 <p align="center">
   <a href="https://github.com/ReiKatari/STORM_3DO">GitHub Repository</a> -
-  <a href="https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.2">Релиз STORM 3DO 1.0.2</a> -
+  <a href="https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.3">Релиз STORM 3DO 1.0.3</a> -
   <a href="https://stormgamesworld.ru/programs?repo=STORM_3DO">Страница на STORM GAMES WORLD</a> -
   <a href="PRIVACY_POLICY.md">Политика конфиденциальности (Privacy Policy)</a> -
   <a href="THIRD_PARTY_LICENSES.md">Лицензии и компоненты (Third-Party Licenses)</a>
@@ -71,13 +71,13 @@
 
 ---
 
-## Релиз 1.0.2
+## Релиз 1.0.3
 
 | Файл релиза | Назначение | Ключевые возможности |
 | --- | --- | --- |
-| `STORM_3DO_1.0.2.apk` | Подписанная универсальная сборка для Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Уникальная неоновая иконка, полный русский `README.md`, ядро Opera (`HAVE_CHD`), 20 3D-скинов и безелов, RetroAchievements `RC_CONSOLE_3DO = 43`, каталог **STORM GAMES WORLD** и 12 языков |
-| `STORM_3DO_1.0.2_Windows.zip` | Портативная сборка для Windows 10/11 (x64) | Автономный `STORM 3DO.exe` + `storm_3do_core.dll`, единые настройки видео/звука/Dual-Stage DSP, ТВ-калибровка и живой фон, каталог **STORM GAMES WORLD** и 12 языков |
-| `STORM_3DO_1.0.2_Setup.exe` | Установщик для Windows 10/11 (x64) | Эталонный `STORM INSTALLER` (12 языков, 9 тем, 13 акцентов, Standard/Portable, Drag-and-Drop, подпись `STORM TEAM`), регистрация в Windows и чистое удаление |
+| `STORM_3DO_1.0.3.apk` | Подписанная универсальная сборка для Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Уникальная неоновая иконка, полный русский `README.md`, ядро Opera (`HAVE_CHD`), 20 3D-скинов и безелов, RetroAchievements `RC_CONSOLE_3DO = 43`, каталог **STORM GAMES WORLD** и 12 языков |
+| `STORM_3DO_1.0.3_Windows.zip` | Портативная сборка для Windows 10/11 (x64) | Автономный `STORM 3DO.exe` + `storm_3do_core.dll`, единые настройки видео/звука/Dual-Stage DSP, ТВ-калибровка и живой фон, каталог **STORM GAMES WORLD** и 12 языков |
+| `STORM_3DO_1.0.3_Setup.exe` | Установщик для Windows 10/11 (x64) | Эталонный `STORM INSTALLER` (12 языков, 9 тем, 13 акцентов, Standard/Portable, Drag-and-Drop, подпись `STORM TEAM`), регистрация в Windows и чистое удаление |
 
 ---
 
@@ -130,9 +130,9 @@ dotnet publish windows/src/Storm3do.Desktop/Storm3do.Desktop.csproj -c Release -
 ./gradlew :app:assembleRelease --max-workers=3 -Dorg.gradle.priority=low
 ```
 Готовые артефакты релиза сохраняются в папку `releases/`:
-- `releases/STORM_3DO_1.0.2.apk`
-- `releases/STORM_3DO_1.0.2_Windows.zip`
-- `releases/STORM_3DO_1.0.2_Setup.exe`
+- `releases/STORM_3DO_1.0.3.apk`
+- `releases/STORM_3DO_1.0.3_Windows.zip`
+- `releases/STORM_3DO_1.0.3_Setup.exe`
 
 ---
 

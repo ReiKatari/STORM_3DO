@@ -1,5 +1,6 @@
 package com.storm3do.emulator
 
+import com.storm3do.emulator.utils.StormUserStorage
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -44,6 +45,7 @@ class Storm3doApplication : Application() {
         ThreeDoPrefs.init(this)
         AppOrientationManager.registerLifecycleCallbacks(this)
         AppThemeManager.init(this)
+        StormUserStorage.ensureAndMigrateAsync(this)
         createNotificationChannels()
     }
 

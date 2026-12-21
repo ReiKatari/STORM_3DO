@@ -1,5 +1,45 @@
 # STORM 3DO - Release Notes
 
+## 1.0.3
+
+### Русский (ru)
+- **Единая папка в памяти устройства `/storage/emulated/0/STORM 3DO/` (E317, 317 правил):** при наличии разрешения доступа к файлам создаются все стандартные подпапки (`bios`, `saves`, `states`, `cheats`, `covers`, `screenshots`, `shaders`, `bezels`, `roms`, `logs`, `settings`, `drivers`, `cache`) с безопасным односторонним копированием существующих данных из кэша приложения и полным откатом к Scoped Storage при отказе.
+- Асинхронная инициализация выполняется в `Dispatchers.IO` при запуске и возврате на главный экран без блокировки UI; извлечение нативных `.so`-драйверов Vulkan остаётся в `filesDir/vulkan_drivers`.
+
+### English (en)
+- **Unified internal storage folder `/storage/emulated/0/STORM 3DO/` (E317, 317 rules):** creates all standard subfolders (`bios`, `saves`, `states`, `cheats`, `covers`, `screenshots`, `shaders`, `bezels`, `roms`, `logs`, `settings`, `drivers`, `cache`) when storage permission is granted, safely copies existing data one-way, and falls back to Scoped Storage when denied.
+- Runs asynchronously on `Dispatchers.IO` on startup and resume with zero UI blocking; Vulkan `.so` driver extraction stays inside `filesDir/vulkan_drivers`.
+
+### Español (es)
+- **STORM 3DO 1.0.3:** Carpeta unificada `/storage/emulated/0/STORM 3DO/` (E317, 317 reglas) con subcarpetas estandar, migracion segura unidireccional y respaldo Scoped Storage.
+
+### Français (fr)
+- **STORM 3DO 1.0.3 :** Dossier unifie `/storage/emulated/0/STORM 3DO/` (E317, 317 regles) avec sous-dossiers standard, copie sure a sens unique et repli Scoped Storage.
+
+### Deutsch (de)
+- **STORM 3DO 1.0.3:** Einheitlicher Ordner `/storage/emulated/0/STORM 3DO/` (E317, 317 Regeln) mit Standard-Unterordnern, sicherer Einweg-Migration und Scoped-Storage-Fallback.
+
+### Italiano (it)
+- **STORM 3DO 1.0.3:** Cartella unificata `/storage/emulated/0/STORM 3DO/` (E317, 317 regole) con sottocartelle standard, copia sicura unidirezionale e fallback Scoped Storage.
+
+### Português (pt)
+- **STORM 3DO 1.0.3:** Pasta unificada `/storage/emulated/0/STORM 3DO/` (E317, 317 regras) com subpastas padrao, copia segura unidirecional e fallback Scoped Storage.
+
+### Bahasa Indonesia (id)
+- **STORM 3DO 1.0.3:** Folder terpadu `/storage/emulated/0/STORM 3DO/` (E317, 317 aturan) dengan subfolder standar, migrasi satu arah aman, dan fallback Scoped Storage.
+
+### 日本語 (ja)
+- **STORM 3DO 1.0.3:** 統一ストレージフォルダ `/storage/emulated/0/STORM 3DO/`（E317、317ルール）に対応し、標準サブフォルダ作成・安全な片方向コピー・Scoped Storageフォールバックを実装しました。
+
+### 한국어 (ko)
+- **STORM 3DO 1.0.3:** 통합 저장소 폴더 `/storage/emulated/0/STORM 3DO/`(E317, 317개 규칙)를 지원하여 표준 하위 폴더 생성, 안전한 단방향 복사, Scoped Storage 폴백을 제공합니다.
+
+### 中文 (zh)
+- **STORM 3DO 1.0.3：** 新增统一内部存储目录 `/storage/emulated/0/STORM 3DO/`（E317，317 条规则），自动创建标准子目录、安全单向复制现有数据，并在无权限时回退 Scoped Storage。
+
+### हिन्दी (hi)
+- **STORM 3DO 1.0.3:** एकीकृत संग्रहण फ़ोल्डर `/storage/emulated/0/STORM 3DO/` (E317, 317 नियम), सभी मानक उपफ़ोल्डर, सुरक्षित एक-तरफ़ा कॉपी और Scoped Storage फ़ॉलबैक जोड़ा गया।
+
 ## 1.0.2
 
 ### Русский (ru)

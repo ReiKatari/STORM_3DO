@@ -1,5 +1,6 @@
 package com.storm3do.emulator.ui.library
 
+import com.storm3do.emulator.utils.StormUserStorage
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -640,6 +641,7 @@ class MainActivity : AppCompatActivity() {
         supportActionBar?.hide()
         AppThemeManager.applyImmersiveFullscreen(this)
         StormUpdateSession.retryPendingInstallIfPermitted(this)
+        StormUserStorage.ensureAndMigrateAsync(this, force = true)
         installedMetaByUriState.value = ThreeDoPrefs.getSgwInstalledMeta()
         if (ThreeDoPrefs.consumeRomFoldersDirty()) {
             if (!RomRepository.hasAnyScanSource(this)) {
