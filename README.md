@@ -1,96 +1,65 @@
-<p align="center">
-  <img src="logo.png" width="220" alt="STORM 3DO Logo" />
-</p>
-
+<p align="center"><img src="logo.png" width="220" alt="STORM 3DO Logo" /></p>
 <h1 align="center">STORM 3DO</h1>
+<img src="https://img.shields.io/badge/Platform-Panasonic%203DO%20%7C%20M2-00E5FF?style=flat-square" alt="Platform Panasonic 3DO M2" />
+<img src="https://img.shields.io/badge/Core-Opera%20(FreeDO)-7C3AED?style=flat-square" alt="Core Opera FreeDO" />
+<img src="https://img.shields.io/badge/Android-Kotlin%20%7C%20Jetpack%20Compose%20%7C%20API%2026%2B-3DDC84?style=flat-square" alt="Android Kotlin Jetpack Compose API 26+" />
+<img src="https://img.shields.io/badge/Desktop-.NET%2010%20%7C%20Avalonia%20UI%20%7C%20SkiaSharp-8B5CF6?style=flat-square" alt="Desktop .NET 10 Avalonia UI SkiaSharp" />
+<img src="https://img.shields.io/badge/Graphics-Vulkan%201.1%20%7C%20GLES%203.2%20%7C%20librashader-F97316?style=flat-square" alt="Graphics Vulkan 1.1 GLES 3.2 librashader" />
+<img src="https://img.shields.io/badge/License-LGPL--2.1%20%2F%20FreeDO-22C55E?style=flat-square" alt="License LGPL-2.1 FreeDO" />
 
-<p align="center">
-  <strong>Флагманский кроссплатформенный эмулятор Panasonic 3DO Interactive Multiplayer для Android и Windows x64 (единое оптимизированное ядро STORM CORE на базе Opera + STORM COMPILER + Vulkan 1.1 + RetroArch librashader + 20 аутентичных 3D-скинов и безелов + RetroAchievements + каталог STORM GAMES WORLD + интерфейс Watermelon / AuroraFluid)</strong><br />
-  Версия <code>1.0.3</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
-</p>
+> Флагманский кроссплатформенный эмулятор Panasonic 3DO Interactive Multiplayer для Android и Windows x64 на базе STORM CORE (Opera / FreeDO) с поддержкой CHD, 20 3D-скинами, RetroAchievements и единой папкой хранения.
 
-<p align="center">
-  <a href="https://github.com/ReiKatari/STORM_3DO">GitHub Repository</a> -
-  <a href="https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.3">Релиз STORM 3DO 1.0.3</a> -
-  <a href="https://stormgamesworld.ru/programs?repo=STORM_3DO">Страница на STORM GAMES WORLD</a> -
-  <a href="PRIVACY_POLICY.md">Политика конфиденциальности (Privacy Policy)</a> -
-  <a href="THIRD_PARTY_LICENSES.md">Лицензии и компоненты (Third-Party Licenses)</a>
-</p>
-
----
+**Версия:** `1.0.3` | **GitHub:** [STORM_3DO](https://github.com/ReiKatari/STORM_3DO) | **Релизы:** [Релиз 1.0.3](https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.3) | **STORM GAMES WORLD:** [Страница программы](https://stormgamesworld.ru/programs?repo=STORM_3DO) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
 ## О проекте
 
-**STORM 3DO** - это современный 100% бесплатный эмулятор с открытым исходным кодом (без рекламы, без платных подписок и без телеметрии) для **Panasonic 3DO Interactive Multiplayer** и семейства `3do_family` на **Android 8.0+ (API 26+)** и **Windows 10/11 (x64)**.
+**STORM 3DO** - это современный 100% бесплатный эмулятор с открытым исходным кодом (без рекламы, подписок и телеметрии) для **Panasonic 3DO Interactive Multiplayer** и семейства `3do_family` на **Android 8.0+ (API 26+)** и **Windows 10/11 (x64)**.
 
-Проект выполнен в фирменном визуальном стиле экосистемы **STORM** (единая дизайн-система **Watermelon** на Android и **AuroraFluid** на Windows), открывается мгновенно в полноэкранном режиме без системных панелей и стартовой заставки, работает на нативном ядре **STORM CORE** на базе **Opera (`libretro/opera-libretro`)** с ускорителем **STORM COMPILER**, поддержкой **Vulkan 1.1 / OpenGL ES 3.2**, **шейдеров RetroArch (`.glsl` / `.glslp` / `.slang` / `.slangp`)**, **20 процедурных 3D-корпусов и 20 системных безелов**, **7 аутентичных калибровочных ТВ-таблиц и режима живого фона**, **двухступенчатой стереопанорамы DSP**, **достижений RetroAchievements (`RC_CONSOLE_3DO = 43`)** и полной 12-язычной локализации.
+Приложение открывается в полноэкранном режиме без системных панелей и стартовой заставки, работает на нативном ядре **STORM CORE** на базе **Opera (`libretro/opera-libretro`)** с ускорителем **STORM COMPILER**, изолированным сканером образов `.chd/.iso/.cue/.bin`, источником обложек `The_3DO_Company_-_3DO`, **20 процедурными 3D-корпусами и безелами**, **RetroAchievements (`RC_CONSOLE_3DO = 43`)** и полной локализацией на 12 языков.
 
----
+## Технологический стек
 
-## Что нового в версии 1.0.2
+- **Ядро и компилятор**: C/C++20, Opera (libretro/opera-libretro), HAVE_CHD, STORM COMPILER (W^X JIT, SIMD)
+- **Android**: Kotlin, Jetpack Compose, Android NDK 28, Google Oboe, Coil, libadrenotools
+- **Windows x64**: .NET 10, Avalonia UI, SkiaSharp, WinMM Audio, STORM INSTALLER
+- **Графика и шейдеры**: Vulkan 1.1, OpenGL ES 3.2, librashader (.glsl, .glslp, .slang, .slangp)
+- **Онлайн и архивы**: RetroAchievements (rcheevos, RC_CONSOLE_3DO = 43), The_3DO_Company_-_3DO BoxArt, ZIP, 7Z
+- **Сборка и качество**: CMake, Ninja, Gradle, MSVC, 317 правил EQ8 Ultra (E001-E317)
 
-- **Исправлен заголовок бренда (`STORM 3DO` вместо `STORM THREEDO`)** на Android и Windows и заменена мини-иконка заголовка / пустой библиотеки на фирменный логотип `storm_3do_logo.png`.
-- **Изолирован сканер игр и автопоиск папок:** на Android, Windows и в нативном ядре `storm_3do_core` принимаются только форматы 3DO (`.chd`, `.iso`, `.cue`, `.bin` и архивы с ними); исключены чужие расширения и папки портативных систем, добавлена автоочистка устаревшего кэша при обновлении.
-- **Исправлены обложки игр:** добавлен быстрый ненулевой CRC32 в нативном ядре, устранён конфликт ключей кэша при `crc32 = 0`, источник обложек переведён на `The_3DO_Company_-_3DO` с изолированным кэшем `boxart_3do`.
+## Поддерживаемые платформы и форматы
 
-## Что нового в версии 1.0.1
-
-- **Уникальная неоновая иконка без границ (E020):** заменена на фирменную уникальную иконку **STORM 3DO** в едином стиле экосистемы STORM (`logo.png`, Android Adaptive Icon `mipmap-anydpi-v26`, legacy/round и Windows x64 `AppIcon.ico`).
-- **Полный русский `README.md` и раздел благодарностей (E022):** добавлено полное описание проекта, поддерживаемых платформ и форматов, горячих клавиш, команд сборки, ссылок на политику конфиденциальности и лицензии, а также полные благодарности авторам открытых проектов и тестировщикам.
-- **Полный паритет Block 24 (E309-E316, 316 правил EQ8 Ultra):** единая 12-язычная терминология без сокращений (`Выключено` вместо сокращений), перенос строк `FlowRow` и сетки вместо горизонтальных скроллов, проверенная геометрия кнопок без наложений (`OverlayGeometryBoundsTest`), выравнивание `alignas(64)` и устранение атомарной конкуренции в `FastMemCache`, релизные флаги `/Gy /OPT:REF /OPT:ICF` и `--gc-sections`, кэширование коэффициентов `std::exp` в стереопанораме Dual-Stage и тест паритета `StormCompilerParityTest`.
-
-## Что нового в версии 1.0.0
-
-- **Первый релиз STORM 3DO на базе ядра Opera:** поддержка образов `.chd`, `.iso`, `.cue`, `.bin` и файлов BIOS `panafz10.bin` (рекомендуется), `panafz1.bin` и `goldstar.bin`.
-- **Семейство `3do_family` и каталог STORM GAMES WORLD:** поддержка Panasonic 3DO (ID `105`), модульные экспериментальные слоты Panasonic M2 (ID `215`), Konami M2 (ID `513`) и Atari 3DO Prototype (ID `406`), проверка `md5`, `crc`, `fileSizeBytes` и `chdSha1`, приоритет прямых загрузок `/dl/<releaseId>`.
-- **Аудио DSP и ТВ-калибровка:** двухступенчатая стереопанорама (Выключено / 1-12, якорь баса 140 Гц, псевдостерео-декоррелятор >220 Гц, мягкий лимитер 0.85), 7 калибровочных ТВ-таблиц (включая RCA Indian Head) и белый шум CRT, безопасный диалог доступа к хранилищу на Android 13+.
-
----
-
-## Поддерживаемые платформы, форматы и BIOS
-
-| Платформа | Идентификатор SGW | Форматы | Статус и BIOS |
+| Платформа | ID SGW | Форматы | Статус и BIOS |
 | --- | --- | --- | --- |
 | **Panasonic 3DO Interactive Multiplayer** | `105` (`3do`) | `.chd`, `.iso`, `.cue`, `.bin` | Полная поддержка ядром Opera; BIOS: `panafz10.bin`, `panafz1.bin`, `goldstar.bin` |
-| **Panasonic M2** | `215` (`panasonic_m2`) | `.chd`, `.iso`, `.cue`, `.bin` | Экспериментальный модульный слот (корректно возвращает `-2` без падения) |
+| **Panasonic M2** | `215` (`panasonic_m2`) | `.chd`, `.iso`, `.cue`, `.bin` | Экспериментальный модульный слот (возвращает `-2` без падения) |
 | **Konami M2** | `513` (`konami_m2`) | `.chd`, `.iso`, `.cue`, `.bin` | Экспериментальный модульный слот |
 | **Atari 3DO Prototype** | `406` (`atari_3do_proto`) | `.chd`, `.iso`, `.cue`, `.bin` | Экспериментальный модульный слот |
 
----
-
-## Ключевые особенности и архитектура
-
-### 1. Нативное ядро `storm_3do_core` на базе Opera
-- **Точный libretro-хост Opera (`ad9d717a44076282f059830ddf52f716bbd844d2`)**: нативное чтение сжатых образов **CHD** (`HAVE_CHD`), `.iso`, `.cue` и `.bin`, оптимизации `STORM COMPILER` (`-O3` / `/O2 /Gy /OPT:REF /OPT:ICF`, `--gc-sections`, W^X JIT, `alignas(64)`).
-- **Графика и шейдеры**: Vulkan 1.1, OpenGL ES 3.2, пользовательские драйверы Qualcomm Adreno (`libadrenotools`), многопроходные шейдеры RetroArch (`.glsl` / `.glslp` / `.slang` / `.slangp` через `librashader`), режимы 3D-глубины и 7 калибровочных ТВ-таблиц с живым фоном.
-- **Звук и RetroAchievements**: низколатентный вывод через **Google Oboe** (Android) и WinMM (Windows), двухступенчатая стереопанорама Dual-Stage (с кэшированием коэффициентов `std::exp`), перемотка назад с переиспользуемым буфером без пер-кадровых аллокаций, официальная библиотека **rcheevos** (`RC_CONSOLE_3DO = 43`, режимы Softcore и Hardcore).
-
-### 2. Визуальная экосистема, 3D-скины и 12 языков
-- **20 аутентичных 3D-скинов и 20 системных безелов** (по 5 стилей для `3do`, `panasonic_m2`, `konami_m2`, `atari_3do_proto` на Android и Windows) с импортом пользовательских PNG-безелов.
-- **Единый интерфейс Watermelon / AuroraFluid**: 100% локализация на 12 языков (`ru`, `en`, `de`, `fr`, `es`, `it`, `pt`, `ja`, `zh`, `ko`, `hi`, `id`), ноль сокращений, адаптивные `FlowRow`-раскладки без горизонтальной прокрутки и живое переключение языка на Windows.
-
----
-
-## Релиз 1.0.3
-
-| Файл релиза | Назначение | Ключевые возможности |
+| Файл релиза | Платформа | Описание |
 | --- | --- | --- |
-| `STORM_3DO_1.0.3.apk` | Подписанная универсальная сборка для Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Уникальная неоновая иконка, полный русский `README.md`, ядро Opera (`HAVE_CHD`), 20 3D-скинов и безелов, RetroAchievements `RC_CONSOLE_3DO = 43`, каталог **STORM GAMES WORLD** и 12 языков |
-| `STORM_3DO_1.0.3_Windows.zip` | Портативная сборка для Windows 10/11 (x64) | Автономный `STORM 3DO.exe` + `storm_3do_core.dll`, единые настройки видео/звука/Dual-Stage DSP, ТВ-калибровка и живой фон, каталог **STORM GAMES WORLD** и 12 языков |
-| `STORM_3DO_1.0.3_Setup.exe` | Установщик для Windows 10/11 (x64) | Эталонный `STORM INSTALLER` (12 языков, 9 тем, 13 акцентов, Standard/Portable, Drag-and-Drop, подпись `STORM TEAM`), регистрация в Windows и чистое удаление |
+| `STORM_3DO_1.0.3.apk` | Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Подписанный APK с ядром Opera, 20 3D-скинами, `/storage/emulated/0/STORM 3DO/` и 12 языками |
+| `STORM_3DO_1.0.3_Windows.zip` | Windows 10/11 (x64) | Портативная сборка `STORM 3DO.exe` + `storm_3do_core.dll` |
+| `STORM_3DO_1.0.3_Setup.exe` | Windows 10/11 (x64) | Установщик `STORM INSTALLER` с подписью `STORM TEAM` и чистым удалением |
 
----
+## Ключевые возможности
+
+- **Нативное ядро `storm_3do_core` на базе Opera**: закреплённый коммит `ad9d717a44076282f059830ddf52f716bbd844d2`, нативное чтение CHD (`HAVE_CHD`), быстрый детерминированный ненулевой CRC32, строгий белый список расширений `.chd/.iso/.cue/.bin`, выравнивание `alignas(64)` и флаги `-O3` / `/O2 /Gy /OPT:REF /OPT:ICF`.
+- **Графика, Vulkan и шейдеры**: Vulkan 1.1, OpenGL ES 3.2, пользовательские драйверы Qualcomm Adreno (`libadrenotools`), шейдеры RetroArch (`librashader`), режимы 3D-глубины и 7 калибровочных ТВ-таблиц с живым фоном.
+- **20 3D-скинов и безелов**: по 5 аутентичных стилей для каждой из 4 платформ семейства на Android и Windows, импорт пользовательских PNG-безелов, проверенная геометрия кнопок без наложений (`OverlayGeometryBoundsTest`).
+- **Быстрое сохранение/загрузка и перемотка**: мгновенные слоты (`F5` / `F8`), автосохранение, перемотка времени назад (Rewind) с переиспользуемым буфером без пер-кадровых аллокаций и строгие блокировки режима RetroAchievements **Hardcore**.
+- **Аудио DSP и RetroAchievements**: низколатентный вывод через Google Oboe (Android) и WinMM (Windows), двухступенчатая стереопанорама Dual-Stage (якорь баса 140 Гц, псевдостерео >220 Гц, лимитер 0.85, кэш `std::exp`), официальная библиотека **rcheevos** (`RC_CONSOLE_3DO = 43`).
+- **Единая папка хранения `/storage/emulated/0/STORM 3DO/` (E317)**: при наличии разрешения доступа к файлам создаются все 13 стандартных подпапок (`bios`, `saves`, `states`, `cheats`, `covers`, `screenshots`, `shaders`, `bezels`, `roms`, `logs`, `settings`, `drivers`, `cache`) с безопасным односторонним копированием существующих данных и откатом к Scoped Storage; драйверы Vulkan `.so` остаются в `filesDir/vulkan_drivers`.
+- **Изолированные обложки, каталог SGW и 12 языков**: кэш `boxart_3do` без коллизий (`The_3DO_Company_-_3DO`), проверка `md5`, `crc`, `fileSizeBytes` и `chdSha1`, приоритет `/dl/<releaseId>`, безопасный диалог разрешений Android 13+, адаптивные `FlowRow`-раскладки и 12 языков (`ru`, `en`, `de`, `fr`, `es`, `it`, `pt`, `ja`, `zh`, `ko`, `hi`, `id`).
 
 ## Инструкция по использованию и горячие клавиши
 
 ### Быстрый старт (Android и Windows)
-1. Поместите BIOS (`panafz10.bin`, `panafz1.bin` или `goldstar.bin`) в каталог BIOS приложения и запустите **STORM 3DO**.
-2. Добавьте папку с образами игр (`.chd`, `.iso`, `.cue`, `.bin`) в **«Настройки -> Библиотека, обложки и бейджи -> Папки с ROM»** или загрузите образ из каталога **STORM GAMES WORLD**.
+1. Поместите BIOS (`panafz10.bin`, `panafz1.bin` или `goldstar.bin`) в каталог `bios` приложения и запустите **STORM 3DO**.
+2. Добавьте папку с образами (`.chd`, `.iso`, `.cue`, `.bin`) в **«Настройки -> Библиотека, обложки и бейджи -> Папки с ROM»** или загрузите игру через **STORM GAMES WORLD**.
 3. Выберите 3D-скин, системный безел, шейдер RetroArch, раскладку кнопок и уровень стереопанорамы Dual-Stage в настройках или в меню паузы.
-4. Для переназначения геймпада и клавиатуры откройте **«Настройки -> Управление, экраны и 3D-скины -> Физический геймпад и клавиши»**.
 
 ### Горячие клавиши (Windows)
-- **Управление**: Стрелки / `WASD` (D-Pad), `Z` / `J` (B), `X` / `K` (A), `C` (C), `A` / `Q` (L), `S` / `E` (R), `Enter` (Play/Start), `Backspace` (Stop/Select) + геймпады **XInput**.
+- **Управление**: Стрелки / `WASD` (D-Pad), `Z` / `J` (B), `X` / `K` (A), `C` (C), `A` / `Q` (L), `S` / `E` (R), `Enter` (Play/Start), `Backspace` (Stop/Select), геймпады **XInput**.
 - **`Ctrl+K`** - Быстрый поиск и запуск игры
 - **`Esc`** - Открыть / закрыть меню паузы
 - **`F5` / `F8`** - Быстрое сохранение / Быстрая загрузка
@@ -99,19 +68,11 @@
 - **`F11`** - Полноэкранный режим
 - **`F12`** - Сохранить скриншот в PNG (`%APPDATA%\STORM_3DO\screenshots`)
 
----
-
 ## Сборка из исходного кода
 
-### Требования (Android)
-- **JDK**: 21
-- **Android SDK**: Platform 36 (`compileSdk = 36`, `minSdk = 26`)
-- **Android NDK**: `28.0.13004108`
-- **CMake**: `3.22.1+` + **Ninja**
-
-### Требования (Windows x64)
-- **Visual Studio 2022 / Insiders (MSVC)** + **CMake** + **Ninja** + **Windows SDK 10.0** (для `storm_3do_core.dll`)
-- **.NET 10 SDK** (`10.0+`) (для клиента Avalonia UI и установщика)
+### Требования
+- **Android**: JDK 21, Android SDK Platform 36 (`compileSdk = 36`, `minSdk = 26`), Android NDK `28.0.13004108`, CMake `3.22.1+`, Ninja.
+- **Windows x64**: Visual Studio 2022 / Insiders (MSVC), CMake, Ninja, Windows SDK 10.0, .NET 10 SDK (`10.0+`).
 
 ### Команды сборки
 ```bash
@@ -124,17 +85,11 @@ cmake --build core/build_win --parallel 4
 ./core/build_win/core_smoke_test.exe
 
 # 2. Клиент Windows x64 (.NET 10 + Avalonia)
-dotnet publish windows/src/Storm3do.Desktop/Storm3do.Desktop.csproj -c Release -r win-x64 --self-contained true -m:4
+dotnet publish windows/src/Storm3do.Desktop/Storm3do.Desktop.csproj -c Release -r win-x64 --self-contained true -m:2
 
 # 3. Релизная сборка Android APK (низконагруженная сборка)
-./gradlew :app:assembleRelease --max-workers=3 -Dorg.gradle.priority=low
+./gradlew :app:assembleRelease --max-workers=2 -Dorg.gradle.priority=low
 ```
-Готовые артефакты релиза сохраняются в папку `releases/`:
-- `releases/STORM_3DO_1.0.3.apk`
-- `releases/STORM_3DO_1.0.3_Windows.zip`
-- `releases/STORM_3DO_1.0.3_Setup.exe`
-
----
 
 ## Благодарности и открытые проекты (Credits)
 
@@ -149,10 +104,6 @@ dotnet publish windows/src/Storm3do.Desktop/Storm3do.Desktop.csproj -c Release -
 - **[WatermelonDS](https://github.com/SapphireRhodonite/WatermelonDS)** (**SapphireRhodonite**) - референс визуальной дизайн-системы, структуры настроек, меню паузы, процедурных 3D-скинов и двойного зеркала обновлений.
 - **[Avalonia UI](https://avaloniaui.net/)**, **[SkiaSharp](https://github.com/mono/SkiaSharp)**, **Jetpack Compose**, **Coil** и **[Libretro Thumbnails](https://github.com/libretro-thumbnails)** - UI-фреймворки, процедурный 2D/3D-рендеринг и база обложек игр.
 
----
+## Лицензия, конфиденциальность и информация о бесплатности
 
-## Лицензия, конфиденциальность и раскрытие монетизации
-
-- **Монетизация:** STORM 3DO полностью бесплатен, без платных версий, встроенных покупок, подписок, рекламы и телеметрии. Коммерческое использование исходных кодов FreeDO требует предварительного согласия оригинальных правообладателей.
-- **Политика конфиденциальности:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) (ноль телеметрии, хранение только локальных файлов и токена RetroAchievements при явном входе).
-- **Сторонние лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) (полный перечень лицензий и закреплённых коммитов Opera / FreeDO, rcheevos, Google Oboe, libadrenotools, librashader, Avalonia UI и SkiaSharp).
+**STORM 3DO** полностью бесплатен и распространяется с открытым исходным кодом: **0** рекламы, **0** платных версий и подписок, **0** встроенных покупок и **0** телеметрии. Коммерческое использование исходных кодов FreeDO требует предварительного согласия оригинальных правообладателей. Подробные условия и перечень компонентов доступны в файлах [LICENSE](LICENSE), [PRIVACY_POLICY.md](PRIVACY_POLICY.md), [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) и на портале [stormgamesworld.ru](https://stormgamesworld.ru/programs?repo=STORM_3DO).
