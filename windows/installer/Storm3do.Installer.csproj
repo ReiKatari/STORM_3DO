@@ -13,13 +13,13 @@
     <RootNamespace>Storm3do.Installer</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
     <Product>STORM 3DO</Product>
     <Company>STORM TEAM</Company>
     <Copyright>Copyright (c) 2026 STORM TEAM. All rights reserved.</Copyright>
-    <Description>STORM 3DO - Game Boy, Game Boy Color, Game Boy Advance and Pokemon Mini Emulator</Description>
+    <Description>STORM 3DO - Panasonic 3DO Interactive Multiplayer Emulator</Description>
     <NoWarn>$(NoWarn);WFO1000;SYSLIB0057</NoWarn>
   </PropertyGroup>
 

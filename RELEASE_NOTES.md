@@ -1,5 +1,47 @@
 # STORM 3DO - Release Notes
 
+## 1.0.1
+
+### Русский (ru)
+- **Уникальная неоновая иконка без границ (E020):** добавлена фирменная уникальная иконка STORM 3DO в стиле экосистемы STORM (`logo.png`, Android Adaptive Icon / legacy / round и Windows x64 `AppIcon.ico`).
+- **Полный русский README и раздел благодарностей (E022):** документация полностью переписана на русском языке с описанием платформ, форматов, горячих клавиш, команд сборки, ссылок на политику конфиденциальности, лицензии и благодарностями (`master1274 (4PDA)`, авторы Opera / FreeDO, rcheevos, librashader, Google Oboe, libadrenotools, WatermelonDS, Avalonia UI, SkiaSharp, Jetpack Compose, Coil и Libretro Thumbnails).
+- **Полный паритет Block 24 (E309-E316, 316 правил EQ8 Ultra):** единая 12-язычная терминология без сокращений, ноль горизонтальных скроллов и наложений, оптимизированные STORM COMPILER и STORM CORE (W^X JIT, SIMD, `alignas(64)`, кэширование `std::exp`, нулевые аллокации в кадре).
+
+### English (en)
+- **Unique Borderless Neon Icon (E020):** replaced placeholder icon with a dedicated unique STORM 3DO neon icon matching the STORM ecosystem (`logo.png`, Android Adaptive Icon / legacy / round, and Windows x64 `AppIcon.ico`).
+- **Complete Russian README & Credits (E022):** rewrote documentation in full Russian covering supported platforms, formats, hotkeys, build instructions, privacy/license links, and full credits (`master1274 (4PDA)`, Opera / FreeDO authors, and open-source libraries).
+- **Full Block 24 Parity (E309-E316, 316 Rules EQ8 Ultra):** unified 12-locale UI with zero abbreviations, zero horizontal scroll lists or overlaps, and optimized STORM COMPILER and STORM CORE.
+
+### Español (es)
+- **STORM 3DO 1.0.1:** Nuevo icono neon unico sin bordes (E020), README completo en ruso con creditos y licencias (E022) y paridad total Block 24 (E309-E316, 316 reglas EQ8 Ultra) en Android y Windows x64.
+
+### Français (fr)
+- **STORM 3DO 1.0.1:** Nouvelle icone neon unique sans bordures (E020), README complet en russe avec credits et licences (E022) et parite complete Block 24 (E309-E316, 316 regles EQ8 Ultra) sur Android et Windows x64.
+
+### Deutsch (de)
+- **STORM 3DO 1.0.1:** Neues einzigartiges randloses Neon-Symbol (E020), vollstaendige russische README mit Danksagungen und Lizenzen (E022) sowie volle Block-24-Paritaet (E309-E316, 316 Regeln EQ8 Ultra) auf Android und Windows x64.
+
+### Italiano (it)
+- **STORM 3DO 1.0.1:** Nuova icona neon unica senza bordi (E020), README completo in russo con ringraziamenti e licenze (E022) e parita completa Block 24 (E309-E316, 316 regole EQ8 Ultra) su Android e Windows x64.
+
+### Português (pt)
+- **STORM 3DO 1.0.1:** Novo icone neon exclusivo sem bordas (E020), README completo em russo com creditos e licencas (E022) e paridade completa Block 24 (E309-E316, 316 regras EQ8 Ultra) no Android e Windows x64.
+
+### Bahasa Indonesia (id)
+- **STORM 3DO 1.0.1:** Ikon neon unik baru tanpa bingkai (E020), README lengkap berbahasa Rusia dengan kredit dan lisensi (E022), serta paritas penuh Block 24 (E309-E316, 316 aturan EQ8 Ultra) di Android dan Windows x64.
+
+### 日本語 (ja)
+- **STORM 3DO 1.0.1:** 枠なしの独自ネオンアイコン（E020）、クレジットとライセンスを網羅したロシア語README（E022）、AndroidとWindows x64のBlock 24完全パリティ（E309-E316、316ルールEQ8 Ultra）に対応しました。
+
+### 한국어 (ko)
+- **STORM 3DO 1.0.1:** 테두리 없는 고유 네온 아이콘(E020), 크레딧과 라이선스를 포함한 전체 러시아어 README(E022), Android 및 Windows x64 Block 24 완벽 대응(E309-E316, 316개 규칙 EQ8 Ultra)을 적용했습니다.
+
+### 中文 (zh)
+- **STORM 3DO 1.0.1:** 全新无边框专属霓虹图标（E020）、包含完整致谢与许可说明的俄语 README（E022），以及 Android 与 Windows x64 的 Block 24 完整对齐（E309-E316，316 条规则 EQ8 Ultra）。
+
+### हिन्दी (hi)
+- **STORM 3DO 1.0.1:** नया बिना बॉर्डर वाला विशिष्ट नियॉन आइकन (E020), आभार व लाइसेंस सहित पूर्ण रूसी README (E022), और Android व Windows x64 पर पूर्ण Block 24 समानता (E309-E316, 316 नियम EQ8 Ultra)।
+
 ## 1.0.0
 
 ### Русский (ru)

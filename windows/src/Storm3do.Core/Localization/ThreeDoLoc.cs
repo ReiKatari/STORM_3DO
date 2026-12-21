@@ -13,7 +13,7 @@ public sealed record ThreeDoLanguageInfo(string Code, string NativeName, string 
 /// </summary>
 public static class ThreeDoLoc
 {
-    public const string AppVersion = "2.13.5";
+    public const string AppVersion = "1.0.1";
 
     public static event Action<string>? LanguageChanged;
 
