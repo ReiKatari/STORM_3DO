@@ -1,8 +1,8 @@
 {
   "schema": "storm.emu.qa/1",
   "emulator": "STORM 3DO",
-  "version": "1.0.1",
-  "version_code": 10001,
+  "version": "1.0.2",
+  "version_code": 10002,
   "rules_version_audited": 316,
   "package_name": "com.storm3do.emulator",
   "native_prefix": "storm_3do",
@@ -23,7 +23,7 @@
   "rcheevos_console_id": 43,
   "notes": "Initial Phase-2 scaffold cloned from certified STORM GBCA 2.13.7 (308 rules). Awaiting first build and SM-S938B live certification.",
   "package": "com.storm3do.emulator",
-  "verified_at_utc": "2026-12-21T09:37:55Z",
+  "verified_at_utc": "2026-12-21T10:42:18Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -32,23 +32,23 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "releases/STORM_3DO_1.0.1.apk",
-  "artifact_sha256": "4587c5793552a093dbdf962f3a438a0b7d52ddd8a0b387b8b77fbf4702b45b65",
+  "artifact_path": "releases/STORM_3DO_1.0.2.apk",
+  "artifact_sha256": "a7337a3f146a1fac589d5efae8fbaf2dbee46c761f8106c81a7c6530c6beecf7",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_3DO_1.0.1.apk",
-      "sha256": "4587c5793552a093dbdf962f3a438a0b7d52ddd8a0b387b8b77fbf4702b45b65",
-      "size_bytes": 20867083
+      "path": "releases/STORM_3DO_1.0.2.apk",
+      "sha256": "a7337a3f146a1fac589d5efae8fbaf2dbee46c761f8106c81a7c6530c6beecf7",
+      "size_bytes": 21122729
     },
     "windows_setup": {
-      "path": "releases/STORM_3DO_1.0.1_Setup.exe",
-      "sha256": "60d4c2c8ece4ddb6c2c5d48e1d9c6536655310c3634c431bf91f6fb04ac6027b",
+      "path": "releases/STORM_3DO_1.0.2_Setup.exe",
+      "sha256": "415b6a40a54bc240da920426e6a220e30bd058cb0921c8eaff3f7f35c5d78cc1",
       "size_bytes": 127781792
     },
     "windows_zip": {
-      "path": "releases/STORM_3DO_1.0.1_Windows.zip",
-      "sha256": "5c9b9d585083f43f0f194ab225f84098fe01760fd1aa1a6d050b7c04ce802498",
-      "size_bytes": 75683376
+      "path": "releases/STORM_3DO_1.0.2_Windows.zip",
+      "sha256": "9150a6295d66f9c4ad564b39760ddbbfe231f33546e8f0ed80cdc227dc0c1843",
+      "size_bytes": 75683797
     }
   },
   "runtime_checks": {

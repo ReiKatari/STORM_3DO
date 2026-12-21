@@ -1,5 +1,47 @@
 # STORM 3DO - Release Notes
 
+## 1.0.2
+
+### Русский (ru)
+- **Исправлен заголовок бренда (`STORM 3DO` вместо `STORM THREEDO`)** на Android и Windows, мини-иконка в заголовке и на экране пустой библиотеки заменена на фирменный логотип `storm_3do_logo.png`.
+- **Исправлен сканер ROM и автопоиск папок:** принимаются строго образы 3DO (`.chd`, `.iso`, `.cue`, `.bin` и архивы с ними), убраны папки и расширения портативных консолей на Android, Windows и в ядре `storm_3do_core`, добавлена автоочистка устаревшего кэша при обновлении с `1.0.1`.
+- **Исправлен кэш и источник обложек:** добавлен быстрый ненулевой CRC32 в ядре, устранена коллизия ключей кэша при `crc32 = 0`, репозиторий обложек переключён на `The_3DO_Company_-_3DO` с отдельной папкой `boxart_3do`.
+
+### English (en)
+- **Fixed header brand (`STORM 3DO` instead of `STORM THREEDO`)** on Android and Windows and replaced the cloned handheld header/empty-library mark with the authentic `storm_3do_logo.png` icon.
+- **Fixed ROM scanner & auto-discovery:** strictly accepts Panasonic 3DO formats (`.chd`, `.iso`, `.cue`, `.bin` and archives containing them), removes cloned handheld folders/extensions across Android, Windows, and `storm_3do_core`, and auto-purges stale cached entries on upgrade from `1.0.1`.
+- **Fixed cover cache & source:** added fast deterministic non-zero CRC32 in native core, fixed `crc32 == 0` cover key collision, and switched boxart lookup to `The_3DO_Company_-_3DO` with isolated `boxart_3do` cache.
+
+### Español (es)
+- **STORM 3DO 1.0.2:** Marca corregida (`STORM 3DO`), icono autentico en cabecera, escaner limitado a formatos 3DO (`.chd`, `.iso`, `.cue`, `.bin`) con limpieza de cache y solucion de colision de portadas (`The_3DO_Company_-_3DO`).
+
+### Français (fr)
+- **STORM 3DO 1.0.2 :** Marque corrigee (`STORM 3DO`), icone authentique en en-tete, scanner limite aux formats 3DO (`.chd`, `.iso`, `.cue`, `.bin`) avec purge du cache et correction des jaquettes (`The_3DO_Company_-_3DO`).
+
+### Deutsch (de)
+- **STORM 3DO 1.0.2:** Markenname korrigiert (`STORM 3DO`), echtes Kopfzeilen-Symbol, Scanner auf 3DO-Formate (`.chd`, `.iso`, `.cue`, `.bin`) beschraenkt, Cache-Bereinigung und Cover-Kollision behoben (`The_3DO_Company_-_3DO`).
+
+### Italiano (it)
+- **STORM 3DO 1.0.2:** Marchio corretto (`STORM 3DO`), icona autentica nell'intestazione, scanner limitato ai formati 3DO (`.chd`, `.iso`, `.cue`, `.bin`) con pulizia cache e correzione copertine (`The_3DO_Company_-_3DO`).
+
+### Português (pt)
+- **STORM 3DO 1.0.2:** Marca corrigida (`STORM 3DO`), icone autentico no cabecalho, scanner limitado a formatos 3DO (`.chd`, `.iso`, `.cue`, `.bin`) com limpeza de cache e correcao de capas (`The_3DO_Company_-_3DO`).
+
+### Bahasa Indonesia (id)
+- **STORM 3DO 1.0.2:** Merek diperbaiki (`STORM 3DO`), ikon asli di header, pemindai dibatasi ke format 3DO (`.chd`, `.iso`, `.cue`, `.bin`) dengan pembersihan cache dan perbaikan sampul (`The_3DO_Company_-_3DO`).
+
+### 日本語 (ja)
+- **STORM 3DO 1.0.2:** ヘッダー表記を `STORM 3DO` に修正し、ロゴを差し替え。スキャン対象を3DO形式（`.chd`, `.iso`, `.cue`, `.bin`）に限定して古いキャッシュを自動消去し、カバー画像の衝突を解消しました（`The_3DO_Company_-_3DO`）。
+
+### 한국어 (ko)
+- **STORM 3DO 1.0.2:** 헤더 브랜드를 `STORM 3DO`로 수정하고 로고를 교체했습니다. 스캔 대상을 3DO 형식(`.chd`, `.iso`, `.cue`, `.bin`)으로 제한하고 캐시를 자동 정리하며 표지 충돌을 해결했습니다(`The_3DO_Company_-_3DO`).
+
+### 中文 (zh)
+- **STORM 3DO 1.0.2：** 修复标题品牌为 `STORM 3DO` 并替换图标，扫描仅限 3DO 格式（`.chd`, `.iso`, `.cue`, `.bin`）并自动清理旧缓存，修复封面冲突并切换至 `The_3DO_Company_-_3DO`。
+
+### हिन्दी (hi)
+- **STORM 3DO 1.0.2:** हेडर ब्रांड `STORM 3DO` और आइकन ठीक किया गया, स्कैनर को 3DO फ़ॉर्मैट (`.chd`, `.iso`, `.cue`, `.bin`) तक सीमित कर पुराना कैश साफ़ किया गया और कवर टकराव (`The_3DO_Company_-_3DO`) ठीक किया गया।
+
 ## 1.0.1
 
 ### Русский (ru)

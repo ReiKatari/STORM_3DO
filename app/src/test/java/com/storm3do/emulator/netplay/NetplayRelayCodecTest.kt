@@ -37,8 +37,8 @@ class NetplayRelayCodecTest {
     @Test
     fun jsonBuildersProduceExactSgwRelaySchemas() {
         val createJson = NetplayRelayCodec.buildCreateRoomJson(
-            emulator = "THREEDO",
-            platform = "THREEDO",
+            emulator = "3DO",
+            platform = "3DO",
             mode = "local_over_internet",
             gameTitle = "Co-Op Test",
             hostName = "HostPlayer",
@@ -46,11 +46,11 @@ class NetplayRelayCodecTest {
             roomCode = "ab12cd",
         )
         assertTrue(createJson.contains("\"action\":\"CREATE_ROOM\""))
-        assertTrue(createJson.contains("\"emulator\":\"THREEDO\""))
+        assertTrue(createJson.contains("\"emulator\":\"3DO\""))
         assertTrue(createJson.contains("\"mode\":\"local_over_internet\""))
         assertTrue(createJson.contains("\"roomCode\":\"AB12CD\""))
 
-        val listJson = NetplayRelayCodec.buildListRoomsJson("THREEDO")
+        val listJson = NetplayRelayCodec.buildListRoomsJson("3DO")
         assertTrue(listJson.contains("\"action\":\"LIST_ROOMS\""))
 
         val joinJson = NetplayRelayCodec.buildJoinRoomJson("ab12cd", "guest-9", "P2")
@@ -85,7 +85,7 @@ class NetplayRelayCodecTest {
         assertEquals("internet", UnifiedMultiplayerMode.INTERNET.relayModeName)
         assertEquals("local_over_internet", UnifiedMultiplayerMode.LOCAL_OVER_INTERNET.relayModeName)
 
-        val roomsRaw = """{"success":true,"rooms":[{"code":"XYZ999","emulator":"THREEDO","platform":"THREEDO","mode":"internet","gameTitle":"Test","hostName":"Host","playerCount":2,"status":"connected"}]}"""
+        val roomsRaw = """{"success":true,"rooms":[{"code":"XYZ999","emulator":"3DO","platform":"3DO","mode":"internet","gameTitle":"Test","hostName":"Host","playerCount":2,"status":"connected"}]}"""
         val rooms = NetplayRelayCodec.parseRoomList(roomsRaw)
         assertEquals(1, rooms.size)
         assertEquals("XYZ999", rooms[0].code)

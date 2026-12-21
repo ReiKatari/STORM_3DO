@@ -661,11 +661,11 @@ class StormDsParityAndUpdaterTest {
         val repoRoot = resolveRepoRoot()
 
         val gradle = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradle.contains("versionCode = 10001"))
-        assertTrue(gradle.contains("versionName = \"1.0.1\""))
+        assertTrue(gradle.contains("versionCode = 10002"))
+        assertTrue(gradle.contains("versionName = \"1.0.2\""))
 
         val coreHeader = File(repoRoot, "core/include/storm_3do_core.h").readText(Charsets.UTF_8)
-        assertTrue(coreHeader.contains("#define STORM_3DO_VERSION_STRING \"1.0.1\""))
+        assertTrue(coreHeader.contains("#define STORM_3DO_VERSION_STRING \"1.0.2\""))
 
         val installerPs1 = File(repoRoot, "windows/Build_Installer.ps1").readText(Charsets.UTF_8)
         assertTrue(Regex("\\\$appVersion\\s*=\\s*\"\\d+\\.\\d+\\.\\d+\"").containsMatchIn(installerPs1))
@@ -738,7 +738,7 @@ class StormDsParityAndUpdaterTest {
         val resRoot = File(repoRoot, "app/src/main/res")
         resRoot.listFiles { f -> f.isDirectory && f.name.startsWith("values") }?.forEach { dir ->
             val xml = File(dir, "strings.xml").readText(Charsets.UTF_8)
-            assertTrue("${dir.name}/strings.xml missing sgw_tab_pokemon_mini", Regex("""name="sgw_tab_pokemon_mini">[^<]*Nintendo Pokemon Mini<""").containsMatchIn(xml))
+            assertTrue("${dir.name}/strings.xml missing sgw_tab_pokemon_mini", Regex("""name="sgw_tab_pokemon_mini">[^<]*Atari 3DO Prototype<""").containsMatchIn(xml))
             assertTrue("${dir.name}/strings.xml missing sgw_tab_pocket", xml.contains("sgw_tab_pocket"))
             assertFalse("${dir.name}/strings.xml must not contain sgw_tab_gb_studio", xml.contains("sgw_tab_gb_studio"))
         }
@@ -875,11 +875,11 @@ class StormDsParityAndUpdaterTest {
     fun storm_3do_single_core_arm64_wx_jit_and_vulkan_portability_contracts_hold() {
         val repoRoot = resolveRepoRoot()
         val gradleText = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradleText.contains("versionName = \"1.0.1\""))
+        assertTrue(gradleText.contains("versionName = \"1.0.2\""))
         assertTrue(gradleText.contains("targets(\"storm_3do_core\")"))
 
         val headerText = File(repoRoot, "core/include/storm_3do_core.h").readText(Charsets.UTF_8)
-        assertTrue(headerText.contains("STORM_3DO_VERSION_STRING \"1.0.1\""))
+        assertTrue(headerText.contains("STORM_3DO_VERSION_STRING \"1.0.2\""))
 
         val compilerHpp = File(repoRoot, "core/src/storm_compiler.hpp").readText(Charsets.UTF_8)
         assertTrue(compilerHpp.contains("FASTMEM_SLOT_COUNT = 16"))

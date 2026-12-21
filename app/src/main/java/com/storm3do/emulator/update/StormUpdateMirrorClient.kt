@@ -81,7 +81,7 @@ object StormUpdateMirrorClient {
     private const val GITHUB_RELEASES_HTML = "https://github.com/ReiKatari/STORM_3DO/releases"
     private const val SGW_API = "https://stormgamesworld.ru/api/programs/releases?repo=STORM_3DO"
     private val USER_AGENT: String
-        get() = "STORM-THREEDO-Updater/${BuildConfig.VERSION_NAME.trim().removePrefix("v").removePrefix("V")}"
+        get() = "STORM-3DO-Updater/${BuildConfig.VERSION_NAME.removePrefix("v").removePrefix("V")}"
 
     private val client by lazy {
         SgwSmartDns.createHttpClient()

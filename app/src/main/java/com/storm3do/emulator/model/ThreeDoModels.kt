@@ -8,12 +8,12 @@ enum class ConsoleSystem(
     val fullName: String,
     val linkedGroup: String,
 ) {
-    GB("Nintendo Game Boy", "Nintendo Game Boy", "gb_family"),
-    SGB("Super Game Boy", "Super Game Boy", "sgb"),
-    ANALOGUE_POCKET("Analogue Pocket", "Analogue Pocket", "gb_family"),
-    GBC("Nintendo Game Boy Color", "Nintendo Game Boy Color", "gbc"),
-    GBA("Nintendo Game Boy Advance", "Nintendo Game Boy Advance", "gba"),
-    POKEMON_MINI("Nintendo Pokemon Mini", "Nintendo Pokemon Mini", "pokemon_mini");
+    GB("Panasonic 3DO", "Panasonic 3DO Interactive Multiplayer", "3do_family"),
+    SGB("Panasonic 3DO (FZ-10)", "Panasonic 3DO (FZ-10)", "3do_family"),
+    ANALOGUE_POCKET("Panasonic 3DO (GoldStar)", "Panasonic 3DO (GoldStar)", "3do_family"),
+    GBC("Panasonic M2", "Panasonic M2", "panasonic_m2"),
+    GBA("Konami M2", "Konami M2", "konami_m2"),
+    POKEMON_MINI("Atari 3DO Prototype", "Atari 3DO Prototype", "atari_3do_proto");
 
     val isArcadeSystem: Boolean
         get() = false

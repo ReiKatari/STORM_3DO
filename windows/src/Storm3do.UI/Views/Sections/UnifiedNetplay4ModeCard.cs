@@ -18,7 +18,7 @@ namespace Storm3do.UI.Views.Sections;
 
 public sealed class UnifiedNetplay4ModeCard : AuroraGlassCard
 {
-    private static readonly StormInternetRelayClient s_sharedRelay = new("THREEDO");
+    private static readonly StormInternetRelayClient s_sharedRelay = new("3DO");
     private readonly StormInternetRelayClient _relay = s_sharedRelay;
     private readonly TextBlock _titleBlock;
     private readonly TextBlock _statusBlock;
@@ -75,7 +75,7 @@ public sealed class UnifiedNetplay4ModeCard : AuroraGlassCard
         stack.Children.Add(_modeCombo);
         stack.Children.Add(_descBlock);
 
-        _roomNameBox = new TextBox { Text = "STORM-THREEDO", Width = 280, HorizontalAlignment = HorizontalAlignment.Right };
+        _roomNameBox = new TextBox { Text = "STORM-3DO", Width = 280, HorizontalAlignment = HorizontalAlignment.Right };
         _playerNameBox = new TextBox { Text = "Player 1", Width = 280, HorizontalAlignment = HorizontalAlignment.Right };
         _roomCodeBox = new TextBox { Text = string.Empty, Width = 280, HorizontalAlignment = HorizontalAlignment.Right };
         _hostIpBox = new TextBox { Text = "192.168.1.100", Width = 280, HorizontalAlignment = HorizontalAlignment.Right };
@@ -122,7 +122,7 @@ public sealed class UnifiedNetplay4ModeCard : AuroraGlassCard
     private static string GetGameTitle()
     {
         string key = Storm3doUiState.Instance.Emulator.ActiveRomKey;
-        return string.IsNullOrWhiteSpace(key) ? "THREEDO Session" : Path.GetFileNameWithoutExtension(key);
+        return string.IsNullOrWhiteSpace(key) ? "3DO Session" : Path.GetFileNameWithoutExtension(key);
     }
 
     private void ApplyLocalization()
@@ -208,7 +208,7 @@ public sealed class UnifiedNetplay4ModeCard : AuroraGlassCard
     {
         _relay.StopRelayLoop();
         ushort port = ushort.TryParse(_portBox.Text, out ushort p) ? p : (ushort)55435;
-        string room = string.IsNullOrWhiteSpace(_roomNameBox.Text) ? "STORM-THREEDO" : _roomNameBox.Text.Trim();
+        string room = string.IsNullOrWhiteSpace(_roomNameBox.Text) ? "STORM-3DO" : _roomNameBox.Text.Trim();
         nint ctx = GetNativeCtx();
         if (ctx != nint.Zero) NativeCoreBindings.NetplayStartLanHost(ctx, GetGameTitle(), room, port);
         _localRelayConnected = true;
@@ -259,7 +259,7 @@ public sealed class UnifiedNetplay4ModeCard : AuroraGlassCard
         string hostName = string.IsNullOrWhiteSpace(_playerNameBox.Text) ? "Player 1" : _playerNameBox.Text.Trim();
         string? customCode = string.IsNullOrWhiteSpace(_roomCodeBox.Text) ? null : _roomCodeBox.Text.Trim();
 
-        var (ok, session, err) = await _relay.CreateRoomAsync(gameTitle, hostName, localTunnel, "THREEDO", customCode);
+        var (ok, session, err) = await _relay.CreateRoomAsync(gameTitle, hostName, localTunnel, "3DO", customCode);
         await Dispatcher.UIThread.InvokeAsync(() =>
         {
             if (!ok)
@@ -322,7 +322,7 @@ public sealed class UnifiedNetplay4ModeCard : AuroraGlassCard
 
     private async void RefreshInternetRoomsAsync()
     {
-        var (ok, rooms, err) = await _relay.ListRoomsAsync("THREEDO");
+        var (ok, rooms, err) = await _relay.ListRoomsAsync("3DO");
         await Dispatcher.UIThread.InvokeAsync(() =>
         {
             _roomsStack.Children.Clear();

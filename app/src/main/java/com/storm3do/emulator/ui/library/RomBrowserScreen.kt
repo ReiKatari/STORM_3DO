@@ -1133,7 +1133,7 @@ private fun WatermelonLibraryHeader(
                                     fontWeight = FontWeight.Bold,
                                 ),
                             ) {
-                                append("THREEDO")
+                                append("3DO")
                             }
                         },
                         fontFamily = SpaceGrotesk,

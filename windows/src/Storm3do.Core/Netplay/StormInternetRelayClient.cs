@@ -65,7 +65,7 @@ public sealed class StormInternetRelayClient : IDisposable
     public int LastPingMs { get; private set; }
     public int LastPlayerCount { get; private set; } = 1;
 
-    public StormInternetRelayClient(string defaultEmulator = "THREEDO", HttpClient? httpClient = null)
+    public StormInternetRelayClient(string defaultEmulator = "3DO", HttpClient? httpClient = null)
     {
         _defaultEmulator = defaultEmulator;
         _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(8) };

@@ -29,7 +29,7 @@ internal static class Program
             return RunSmokeTest();
         }
 
-        using var singleInstance = new AuroraSingleInstanceService("THREEDO");
+        using var singleInstance = new AuroraSingleInstanceService("3DO");
         bool isPrimary = singleInstance.TryAcquireOrNotifyExisting(() =>
         {
             Dispatcher.UIThread.Post(() =>

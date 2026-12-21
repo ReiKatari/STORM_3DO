@@ -17,9 +17,9 @@
     <string name="off_label">Desligado</string>
     <string name="hint_search_roms">Buscar jogos...</string>
     <string name="filter_all">Todos</string>
-    <string name="filter_gb">Nintendo Game Boy</string>
-    <string name="filter_gbc">Nintendo Game Boy Color</string>
-    <string name="filter_gba">Nintendo Game Boy Advance</string>
+    <string name="filter_gb">Panasonic 3DO</string>
+    <string name="filter_gbc">Panasonic M2</string>
+    <string name="filter_gba">Konami M2</string>
     <string name="filter_favorites">Favoritos</string>
     <string name="sort_title">Por título</string>
     <string name="sort_recent">Recentes</string>
@@ -80,10 +80,10 @@
     <string name="sec_covers">Fontes de capas</string>
     <string name="sec_badges">Emblemas nos cards</string>
     <string name="toggle_libretro_covers">Capas Libretro BoxArt</string>
-    <string name="toggle_libretro_covers_sub">Capas oficiais de 9.132 títulos GB/GBC/GBA (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">Official boxart from The 3DO Company - 3DO index (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">Insígnias do RetroAchievements</string>
     <string name="toggle_ra_covers_sub">Baixar insígnias oficiais de jogos do RetroAchievements por hash da ROM</string>
-    <string name="toggle_platform_badge">Emblema de plataforma (GB / GBC / GBA / Mini)</string>
+    <string name="toggle_platform_badge">Platform Badge (3DO / M2 / Proto)</string>
     <string name="toggle_region_badge">Emblema de região (USA / EUR / JPN / RUS)</string>
     <string name="toggle_hw_badges">Emblemas de hardware (RTC / SOLAR / RUMBLE / GYRO)</string>
     <string name="toggle_ra_badge">Emblema troféu RetroAchievements</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">Nenhum quadro para retroceder</string>
     <string name="toast_solar_fmt">Sol: %d/10</string>
     <string name="overlay_title">Tela, overlay e shaders</string>
-    <string name="overlay_subtitle">Perfis independentes para GB, GBC, GBA e Pokemon Mini</string>
+    <string name="overlay_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
     <string name="overlay_editor_btn_fmt">Editor de tela e botões (%s)</string>
     <string name="overlay_ra_shader_fmt">Shader RetroArch .slangp (%s)</string>
     <string name="overlay_librashader_active">librashader ativo (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">Gravado %1$d em %2$s</string>
     <string name="ram_cheat_added_fmt">Trapaça adicionada: %s</string>
     <string name="skin_title">Carcaça do console (Skin 3D)</string>
-    <string name="skin_subtitle">Perfis independentes para GB, GBC, GBA e Pokemon Mini</string>
+    <string name="skin_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
     <string name="skin_brightness_fmt">Brilho da carcaça (%s)</string>
     <string name="skin_none">Sem carcaça (Tela cheia)</string>
     <string name="boot_initializing">Inicializando STORM 3DO...</string>
@@ -408,9 +408,9 @@
     <string name="layout_stick">Analógico</string>
     <string name="rom_folders_empty">Nenhuma pasta ROM adicionada. Toque abaixo para adicionar.</string>
     <string name="remove_rom_folder">Remover pasta</string>
-    <string name="ctrl_section_gb">Nintendo Game Boy</string>
-    <string name="ctrl_section_gbc">Nintendo Game Boy Color</string>
-    <string name="ctrl_section_gba">Nintendo Game Boy Advance</string>
+    <string name="ctrl_section_gb">Panasonic 3DO</string>
+    <string name="ctrl_section_gbc">Panasonic M2</string>
+    <string name="ctrl_section_gba">Konami M2</string>
     <string name="ra_mode_hardcore">Modo Hardcore</string>
     <string name="ra_mode_casual">Modo Casual</string>
     <string name="ra_banner_hardcore">RetroAchievements (Hardcore)</string>
@@ -575,11 +575,11 @@
     <string name="sgw_trans_type_voice">Voz</string>
     <string name="sgw_trans_type_full">Tradução completa</string>
     <string name="sgw_trans_type_subtitles">Legendas</string>
-    <string name="sgw_tab_gb">Nintendo Game Boy</string>
-    <string name="sgw_tab_sgb">Super Game Boy</string>
-    <string name="sgw_tab_pocket">Analogue Pocket</string>
-    <string name="sgw_tab_gbc">Nintendo Game Boy Color</string>
-    <string name="sgw_tab_gba">Nintendo Game Boy Advance</string>
+    <string name="sgw_tab_gb">Panasonic 3DO</string>
+    <string name="sgw_tab_sgb">Panasonic 3DO (FZ-10)</string>
+    <string name="sgw_tab_pocket">Panasonic 3DO (GoldStar)</string>
+    <string name="sgw_tab_gbc">Panasonic M2</string>
+    <string name="sgw_tab_gba">Konami M2</string>
     <string name="library_filter_rus">Traduções</string>
     <string name="library_filter_recent">Jogados recentemente</string>
     <string name="library_filter_unplayed">Não jogados</string>
@@ -598,7 +598,7 @@
 
     <!-- STORM DS / 3DS UI Parity Strings -->
     <string name="sgw_trans_type_text">Texto</string>
-    <string name="sgw_catalog_count_summary">%1$d jogos (Nintendo Game Boy: %2$d, Nintendo Game Boy Color: %3$d, Nintendo Game Boy Advance: %4$d)</string>
+    <string name="sgw_catalog_count_summary">%1$d (Panasonic 3DO: %2$d, Panasonic M2: %3$d, Konami M2: %4$d)</string>
     <string name="sgw_filter_all">Todos</string>
     <string name="sgw_filter_installed">Instalado</string>
     <string name="sgw_filter_region_all">Todas regioes</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">Falha no download</string>
     <string name="err_no_writable_rom_dir">Nenhuma pasta ROM gravável configurada</string>
     <string name="err_cancelled">Cancelado pelo usuário</string>
-    <string name="err_invalid_rom">O arquivo baixado não é uma ROM GB/GBC/GBA válida</string>
+    <string name="err_invalid_rom">Downloaded file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_rom_failed">Falha ao gravar arquivo ROM</string>
     <string name="err_rom_dir_readonly">Pasta ROM somente leitura ou indisponível</string>
-    <string name="err_invalid_replacement_rom">A ROM substituta não é um arquivo GB/GBC/GBA válido</string>
+    <string name="err_invalid_replacement_rom">Replacement file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_replacement_failed">Falha ao gravar ROM substituta</string>
     <string name="err_zip_no_rom">O arquivo ZIP não contém ROM .gb/.gbc/.gba/.sgb</string>
     <string name="err_7z_no_rom">O arquivo 7z não contém ROM .gb/.gbc/.gba/.sgb</string>
@@ -1028,15 +1028,15 @@
     <string name="aud_latency_ms_fmt">%d ms (latência)</string>
     <string name="aud_latency_title">Latência do áudio</string>
     <string name="aud_mute_ff">Silenciar no avanço rápido</string>
-    <string name="bios_min_label">BIOS Pokemon Mini</string>
+    <string name="bios_min_label">BIOS GoldStar (goldstar.bin)</string>
     <string name="bios_min_optional">Opcional (se não selecionado, o FreeBIOS integrado é usado automaticamente)</string>
     <string name="btn_style_gbs_studio_cyan">GBS Ciano Studio</string>
     <string name="btn_style_pm_chikorita_leaf">PM Folha Chikorita</string>
     <string name="btn_style_pm_wooper_blue">PM Wooper Azul</string>
     <string name="btn_style_pocket_minimal_black">Pocket Preto Minimal</string>
     <string name="btn_style_pocket_smoked_glass">Pocket Vidro fumê</string>
-    <string name="ctrl_section_pokemini">Nintendo Pokemon Mini</string>
-    <string name="filter_pokemon_mini">Nintendo Pokemon Mini</string>
+    <string name="ctrl_section_pokemini">Atari 3DO Prototype</string>
+    <string name="filter_pokemon_mini">Atari 3DO Prototype</string>
     <string name="fps_counter_sub">Exibir FPS ao vivo e tempo de quadro sobre a tela do jogo</string>
     <string name="fps_counter_title">Mostrar contador de FPS</string>
     <string name="fps_pos_bottom_left">Inferior esquerdo</string>
@@ -1134,7 +1134,7 @@
     <string name="update_source_github">Lançamentos GitHub</string>
     <string name="use_global_setting">Usar configuração global</string>
     <!-- 2.1.0 STORM DS 1:1 Parity -->
-    <string name="about_app_desc">Emulador principal GB / GBC / GBA / Pokemon Mini</string>
+    <string name="about_app_desc">Flagship Panasonic 3DO Interactive Multiplayer emulator</string>
     <string name="about_cat_credits">Créditos e agradecimentos</string>
     <string name="about_device_info_title">Dispositivo e hardware</string>
     <string name="about_version_title">Versão</string>
@@ -1265,7 +1265,7 @@
     <string name="filter_sharp_bilinear_desc">Escala bilinear nítida sem desfoque</string>
     <string name="filter_fsr1_desc">AMD FidelityFX Super Resolution 1 (EASU de 12 pontos + nitidez RCAS)</string>
     <string name="filter_fsr3_desc">AMD FSR 3.1 com máscara reativa, jitter de 16 fases, recorte YCoCg e RCAS</string>
-    <string name="sgw_tab_pokemon_mini">Nintendo Pokemon Mini</string>
+    <string name="sgw_tab_pokemon_mini">Atari 3DO Prototype</string>
     <string name="ctrl_skin_enabled">Carcaça 3D do console</string>
     <string name="ctrl_skin_enabled_sub">Exibir moldura 3D ao redor da tela (desativada por padrão)</string>
     <string name="ctrl_turbo_section">Disparo automático Turbo</string>

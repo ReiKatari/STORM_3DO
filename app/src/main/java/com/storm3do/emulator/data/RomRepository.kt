@@ -27,15 +27,21 @@ import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 
 object RomRepository {
-    private val ROM_EXTENSIONS = setOf("gb", "gbc", "gba", "sgb", "min", "pocket")
+    private val ROM_EXTENSIONS = setOf("chd", "iso", "cue", "bin")
     private val ARCHIVE_EXTENSIONS = setOf("zip", "7z")
+    private val GENERIC_ROM_BASENAMES = setOf("disc", "disk", "game", "rom", "cdrom", "track01", "track 01", "image", "data")
     private val AUTO_DISCOVERY_SUBDIRS = listOf(
-        "HANDHELDS/Nintendo Game Boy",
-        "HANDHELDS/Nintendo Super Game Boy",
-        "HANDHELDS/Nintendo Game Boy Color",
-        "HANDHELDS/Nintendo Game Boy Advance",
-        "HANDHELDS/Nintendo Pokemon Mini",
+        "CONSOLES/Panasonic 3DO",
+        "CONSOLES/3DO",
+        "CONSOLES/Panasonic M2",
+        "CONSOLES/Konami M2",
+        "CONSOLES/Atari 3DO Prototype",
     )
+
+    fun isSupportedRomFileName(fileName: String): Boolean {
+        val ext = fileName.substringAfterLast('.', "").lowercase()
+        return ext in ROM_EXTENSIONS || ext in ARCHIVE_EXTENSIONS
+    }
     private const val SGW_STREAM_CACHE_MAX_BYTES = 128L * 1024L * 1024L
     private val VALID_PLATFORMS = setOf(
         NativeCore.PLATFORM_GB,
@@ -263,6 +269,25 @@ object RomRepository {
         }
     }
 
+    fun resolveDisplayTitleFromParent(rawTitle: String, uri: Uri, fileName: String): String {
+        val base = fileName.substringBeforeLast('.').trim()
+        val isGeneric = base.lowercase() in GENERIC_ROM_BASENAMES ||
+            Regex("""^(?:disc|disk|track)\s*\d+$""", RegexOption.IGNORE_CASE).matches(base)
+        if (!isGeneric && rawTitle.isNotBlank()) return rawTitle
+        val parent = when (uri.scheme) {
+            "file" -> uri.path?.let { File(it).parentFile?.name }
+            "content" -> runCatching {
+                DocumentsContract.getDocumentId(uri).substringAfter(':', "").substringBeforeLast('/', "").substringAfterLast('/')
+            }.getOrNull()
+            else -> null
+        }?.trim()
+        return if (!parent.isNullOrBlank() && parent.lowercase() !in setOf("roms", "3do", "panasonic 3do", "download", "downloads")) {
+            parent
+        } else {
+            rawTitle.ifBlank { base }
+        }
+    }
+
     fun inspectUri(
         context: Context,
         uri: Uri,
@@ -270,15 +295,40 @@ object RomRepository {
     ): RomEntry? {
         val name = fileNameHint ?: resolveFileName(context, uri)
         val ext = name.substringAfterLast('.', "").lowercase()
-        val romBytesPair = runCatching { extractRomBytes(context, uri, name, ext) }.getOrNull() ?: return null
-        val (bytes, innerName) = romBytesPair
-        val info = NativeCore.inspectRomBuffer(bytes, innerName) ?: return null
+        val info = if (ext !in ARCHIVE_EXTENSIONS && uri.scheme == "file") {
+            val path = uri.path ?: return null
+            if (!File(path).isFile) return null
+            NativeCore.inspectRomFile(path) ?: return null
+        } else if (ext !in ARCHIVE_EXTENSIONS) {
+            val headerBytes = runCatching {
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    val buf = ByteArray(131072)
+                    var off = 0
+                    while (off < buf.size) {
+                        val n = input.read(buf, off, buf.size - off)
+                        if (n <= 0) break
+                        off += n
+                    }
+                    if (off == buf.size) buf else buf.copyOf(off)
+                }
+            }.getOrNull() ?: return null
+            NativeCore.inspectRomBuffer(headerBytes, name) ?: return null
+        } else {
+            val romBytesPair = runCatching { extractRomBytes(context, uri, name, ext) }.getOrNull() ?: return null
+            val (bytes, innerName) = romBytesPair
+            NativeCore.inspectRomBuffer(bytes, innerName) ?: return null
+        }
         if (info.platform == NativeCore.PLATFORM_NONE) return null
 
+        val resolvedTitle = resolveDisplayTitleFromParent(
+            rawTitle = info.title.ifBlank { name.substringBeforeLast('.') },
+            uri = uri,
+            fileName = name,
+        )
         return RomEntry(
             uriString = uri.toString(),
             fileName = name,
-            internalTitle = info.title.ifBlank { name.substringBeforeLast('.') },
+            internalTitle = resolvedTitle,
             platform = info.platform,
             gameCode = info.gameCode,
             region = resolveNormalizedRomRegion(info.region, name),
@@ -291,7 +341,7 @@ object RomRepository {
 
     fun resolveFileName(context: Context, uri: Uri): String {
         DocumentFile.fromSingleUri(context, uri)?.name?.let { return it }
-        return uri.lastPathSegment?.substringAfterLast('/') ?: "game.gba"
+        return uri.lastPathSegment?.substringAfterLast('/') ?: "game.chd"
     }
 
     suspend fun materializeRomToCache(context: Context, rom: RomEntry): File? = withContext(Dispatchers.IO) {

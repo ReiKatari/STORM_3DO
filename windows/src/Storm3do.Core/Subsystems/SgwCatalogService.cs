@@ -191,7 +191,7 @@ public sealed class SgwCatalogService
     public const string PrimaryHost = "https://stormgamesworld.ru";
     public const string SgwHostname = "stormgamesworld.ru";
     public const string SgwFallbackIp = "87.255.6.63";
-    public const string UserAgentHeader = "STORM-THREEDO/2.12.0 (Windows)";
+    public const string UserAgentHeader = "STORM-3DO/1.0.2 (Windows)";
     public const int FallbackGbPlatformId = 105;
     public const int FallbackGbcPlatformId = 215;
     public const int FallbackGbaPlatformId = 513;
@@ -1799,7 +1799,7 @@ public sealed class SgwCatalogService
             {
                 finalRomFileName = SanitizeFileName(baseFileName);
                 string ext = Path.GetExtension(finalRomFileName).ToLowerInvariant();
-                if (ext is not (".gb" or ".gbc" or ".gba" or ".sgb" or ".min" or ".pocket"))
+                if (ext is not (".chd" or ".iso" or ".cue" or ".bin"))
                 {
                     finalRomFileName = Path.GetFileNameWithoutExtension(finalRomFileName) + preferredExt;
                 }
@@ -2368,7 +2368,7 @@ public sealed class SgwCatalogService
                         .FirstOrDefault(f =>
                         {
                             string ext = Path.GetExtension(f).ToLowerInvariant();
-                            return ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket" && new FileInfo(f).Length > 512;
+                            return ext is ".chd" or ".iso" or ".cue" or ".bin" && new FileInfo(f).Length > 512;
                         });
                     if (!string.IsNullOrWhiteSpace(foundRom))
                     {
@@ -2399,7 +2399,7 @@ public sealed class SgwCatalogService
     private static bool ExtractFirstRomEntrySafe(string zipPath, string stagedOutputPath, string targetDir, out string entryFileName)
     {
         entryFileName = string.Empty;
-        const long maxRomBytes = 128L * 1024 * 1024;
+        const long maxRomBytes = 1024L * 1024 * 1024;
         string fullTargetDir = Path.GetFullPath(targetDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
 
         using var archive = ZipFile.OpenRead(zipPath);
@@ -2408,7 +2408,7 @@ public sealed class SgwCatalogService
         {
             if (string.IsNullOrWhiteSpace(entry.Name) || entry.Length <= 0 || entry.Length > maxRomBytes) continue;
             string ext = Path.GetExtension(entry.Name).ToLowerInvariant();
-            if (ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket")
+            if (ext is ".chd" or ".iso" or ".cue" or ".bin")
             {
                 match = entry;
                 break;
@@ -2943,14 +2943,7 @@ public sealed class SgwCatalogService
         return u;
     }
 
-    private static string DefaultExtensionForPlatform(StormPlatform platform) => platform switch
-    {
-        StormPlatform.Gb => ".gb",
-        StormPlatform.Gbc => ".gbc",
-        StormPlatform.Sgb => ".sgb",
-        StormPlatform.PokemonMini => ".min",
-        _ => ".gba",
-    };
+    private static string DefaultExtensionForPlatform(StormPlatform platform) => ".chd";
 
     private static string SanitizeFileName(string raw)
     {

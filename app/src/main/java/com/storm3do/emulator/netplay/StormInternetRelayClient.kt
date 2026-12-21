@@ -284,7 +284,7 @@ object NetplayRelayCodec {
 
 class StormInternetRelayClient(
     private val endpointUrl: String = SGW_NETPLAY_API_URL,
-    private val defaultEmulator: String = "THREEDO",
+    private val defaultEmulator: String = "3DO",
 ) {
     companion object {
         const val SGW_NETPLAY_API_URL = "https://stormgamesworld.ru/api/emulator/netplay"
@@ -531,5 +531,5 @@ class StormInternetRelayClient(
 
 object StormNetplaySessionManager {
     val scope = CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO)
-    val relayClient = StormInternetRelayClient(defaultEmulator = "THREEDO")
+    val relayClient = StormInternetRelayClient(defaultEmulator = "3DO")
 }

@@ -98,7 +98,7 @@ public sealed class RetroAchievementsService
     {
         _ = coreName;
         string appVer = ThreeDoLoc.AppVersion.Trim().TrimStart('v', 'V');
-        string next = $"storm-threedo/{appVer}";
+        string next = $"storm-3do/{appVer}";
         if (!string.Equals(s_activeCoreSegment, next, StringComparison.Ordinal))
         {
             s_activeCoreSegment = next;
@@ -112,9 +112,9 @@ public sealed class RetroAchievementsService
         var osVer = Environment.OSVersion.Version;
         if (!string.IsNullOrWhiteSpace(coreOverride))
         {
-            return $"STORM-THREEDO/{appVer} (Windows {osVer.Major}.{osVer.Minor}) {coreOverride.Trim()}";
+            return $"STORM-3DO/{appVer} (Windows {osVer.Major}.{osVer.Minor}) {coreOverride.Trim()}";
         }
-        return $"STORM-THREEDO/{appVer} (Windows {osVer.Major}.{osVer.Minor})";
+        return $"STORM-3DO/{appVer} (Windows {osVer.Major}.{osVer.Minor})";
     }
 
     private void RefreshDefaultUserAgent()

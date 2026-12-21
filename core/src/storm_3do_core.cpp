@@ -88,6 +88,65 @@ bool is_m2_or_proto_path(const std::string& path) {
            low.find(".m2") != std::string::npos;
 }
 
+bool is_supported_3do_ext(const char* path) {
+    if (!path || path[0] == '\0') return false;
+    const std::string ext = to_lower_copy(fs::path(path).extension().string());
+    return ext == ".chd" || ext == ".iso" || ext == ".cue" || ext == ".bin" || ext == ".m2";
+}
+
+uint32_t crc32_update(uint32_t crc, const uint8_t* data, size_t len) {
+    for (size_t i = 0; i < len; ++i) {
+        crc ^= data[i];
+        for (int b = 0; b < 8; ++b) {
+            crc = (crc & 1u) ? ((crc >> 1) ^ 0xEDB88320u) : (crc >> 1);
+        }
+    }
+    return crc;
+}
+
+uint32_t compute_fast_crc32_buffer(const uint8_t* data, size_t size, const char* path) {
+    uint32_t crc = 0xFFFFFFFFu;
+    if (data && size > 0) {
+        const size_t head = std::min<size_t>(size, 65536u);
+        crc = crc32_update(crc, data, head);
+        if (size > head) {
+            const size_t tail = std::min<size_t>(size - head, 65536u);
+            crc = crc32_update(crc, data + (size - tail), tail);
+        }
+    }
+    if (path && path[0] != '\0') {
+        std::string name = fs::path(path).filename().string();
+        crc = crc32_update(crc, reinterpret_cast<const uint8_t*>(name.data()), name.size());
+    }
+    uint32_t sz = static_cast<uint32_t>(size);
+    crc = crc32_update(crc, reinterpret_cast<const uint8_t*>(&sz), sizeof(sz));
+    const uint32_t out = ~crc;
+    return out != 0u ? out : 0x3D000001u;
+}
+
+uint32_t compute_fast_crc32_file(const char* path, uint32_t size) {
+    uint32_t crc = 0xFFFFFFFFu;
+    std::ifstream ifs(path, std::ios::binary);
+    if (ifs) {
+        std::vector<uint8_t> buf(65536u);
+        ifs.read(reinterpret_cast<char*>(buf.data()), static_cast<std::streamsize>(buf.size()));
+        const auto got = static_cast<size_t>(ifs.gcount());
+        if (got > 0) crc = crc32_update(crc, buf.data(), got);
+        if (size > 65536u) {
+            ifs.clear();
+            ifs.seekg(static_cast<std::streamoff>(size - 65536u), std::ios::beg);
+            ifs.read(reinterpret_cast<char*>(buf.data()), static_cast<std::streamsize>(buf.size()));
+            const auto tgot = static_cast<size_t>(ifs.gcount());
+            if (tgot > 0) crc = crc32_update(crc, buf.data(), tgot);
+        }
+    }
+    std::string name = fs::path(path).filename().string();
+    crc = crc32_update(crc, reinterpret_cast<const uint8_t*>(name.data()), name.size());
+    crc = crc32_update(crc, reinterpret_cast<const uint8_t*>(&size), sizeof(size));
+    const uint32_t out = ~crc;
+    return out != 0u ? out : 0x3D000001u;
+}
+
 void opera_log_cb(enum retro_log_level, const char*, ...) {}
 
 bool opera_env_cb(unsigned cmd, void* data) {
@@ -305,10 +364,20 @@ void derive_dirs_from_config(Storm3doContext* ctx, const char* rom_path) {
     if (ctx->save_dir.empty()) ctx->save_dir = ctx->system_dir;
 }
 
-void fill_rom_info(Storm3doRomInfo* out, const char* path, uint32_t size_bytes) {
+void fill_rom_info(Storm3doRomInfo* out, const char* path, uint32_t size_bytes, uint32_t crc32_val = 0u) {
     std::memset(out, 0, sizeof(*out));
-    out->platform = STORM_PLATFORM_GBA;
+    const std::string low = path ? to_lower_copy(path) : std::string();
+    if (low.find("konami m2") != std::string::npos) {
+        out->platform = STORM_PLATFORM_GBA;
+    } else if (low.find("panasonic m2") != std::string::npos || low.find(".m2") != std::string::npos) {
+        out->platform = STORM_PLATFORM_GBC;
+    } else if (low.find("atari 3do proto") != std::string::npos) {
+        out->platform = STORM_PLATFORM_POKEMON_MINI;
+    } else {
+        out->platform = STORM_PLATFORM_GB;
+    }
     out->rom_size = size_bytes;
+    out->crc32 = crc32_val;
     std::strncpy(out->active_core, "opera", sizeof(out->active_core) - 1);
     std::strncpy(out->region, "WW", sizeof(out->region) - 1);
     if (path) {
@@ -496,17 +565,18 @@ void storm_3do_unload_rom(Storm3doContext* ctx) {
 }
 
 int storm_3do_inspect_rom_file(const char* rom_path, Storm3doRomInfo* out_info) {
-    if (!rom_path || !out_info) return -1;
+    if (!rom_path || !out_info || !is_supported_3do_ext(rom_path)) return -1;
     std::error_code ec;
     const uint32_t fsz = static_cast<uint32_t>(fs::file_size(rom_path, ec));
     if (ec) return -1;
-    fill_rom_info(out_info, rom_path, fsz);
+    fill_rom_info(out_info, rom_path, fsz, compute_fast_crc32_file(rom_path, fsz));
     return 0;
 }
 
-int storm_3do_inspect_rom_buffer(const void*, size_t size, const char* virtual_name, Storm3doRomInfo* out_info) {
-    if (!out_info || size == 0) return -1;
-    fill_rom_info(out_info, virtual_name, static_cast<uint32_t>(size));
+int storm_3do_inspect_rom_buffer(const void* data, size_t size, const char* virtual_name, Storm3doRomInfo* out_info) {
+    if (!out_info || size == 0 || !is_supported_3do_ext(virtual_name)) return -1;
+    fill_rom_info(out_info, virtual_name, static_cast<uint32_t>(size),
+                  compute_fast_crc32_buffer(static_cast<const uint8_t*>(data), size, virtual_name));
     return 0;
 }
 

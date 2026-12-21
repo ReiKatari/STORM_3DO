@@ -130,11 +130,11 @@ object RetroAchievementsClient {
 
     /**
      * RetroAchievements Section C compliant 3-segment User-Agent:
-     * STORM-THREEDO/<version> (Android <release>) <core>/<coreVersion>
+     * STORM-3DO/<version> (Android <release>) <core>/<coreVersion>
      */
     fun buildUserAgent(@Suppress("UNUSED_PARAMETER") activeCoreName: String? = currentCoreName): String {
         val cleanVersion = BuildConfig.VERSION_NAME.trim().removePrefix("v").removePrefix("V")
-        return "STORM-THREEDO/$cleanVersion (Android ${Build.VERSION.RELEASE}) storm-threedo/$cleanVersion"
+        return "STORM-3DO/$cleanVersion (Android ${Build.VERSION.RELEASE}) storm-3do/$cleanVersion"
     }
 
     fun isLoggedIn(): Boolean =

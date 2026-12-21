@@ -25,7 +25,7 @@ import java.util.zip.ZipInputStream
 object RomFileReplacementManager {
     private const val TAG = "RomFileReplacement"
     private const val MIN_VALID_ROM_BYTES = 512L
-    private val romExtensions = setOf("gb", "gbc", "gba", "sgb", "min", "pocket")
+    private val romExtensions = setOf("chd", "iso", "cue", "bin")
 
     suspend fun downloadNewRom(
         context: Context,

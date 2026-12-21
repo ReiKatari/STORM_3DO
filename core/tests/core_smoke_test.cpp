@@ -4,7 +4,7 @@
 
 int main() {
     const char* ver = storm_3do_version();
-    if (!ver || std::strcmp(ver, "1.0.1") != 0) {
+    if (!ver || std::strcmp(ver, "1.0.2") != 0) {
         std::fprintf(stderr, "FAIL: unexpected version: %s\n", ver ? ver : "(null)");
         return 1;
     }

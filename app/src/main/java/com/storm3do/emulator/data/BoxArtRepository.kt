@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Dual-source boxart repository (STORM 3DO parity):
- * 1. Libretro Thumbnails via bundled 9,132-title offline index (GB / GBC / GBA)
+ * 1. Libretro Thumbnails (The_3DO_Company_-_3DO)
  *    with raw.githubusercontent.com primary + cdn.jsdelivr.net mirror fallback.
  * 2. RetroAchievements official boxart / title art via independent toggle.
  * 3. Custom user-selected cover image.
@@ -44,13 +44,10 @@ import java.util.concurrent.TimeUnit
  */
 object BoxArtRepository {
     private const val TAG = "BoxArtRepository"
-    private const val USER_AGENT = "STORM-THREEDO/2.10.1 (Android)"
+    private const val USER_AGENT = "STORM-3DO/1.0.2 (Android)"
     private const val FUZZY_MATCH_THRESHOLD = 0.58
 
-    private const val REPO_GB = "Nintendo_-_Game_Boy"
-    private const val REPO_GBC = "Nintendo_-_Game_Boy_Color"
-    private const val REPO_GBA = "Nintendo_-_Game_Boy_Advance"
-    private const val REPO_POKEMON_MINI = "Nintendo_-_Pokemon_Mini"
+    private const val REPO_3DO = "The_3DO_Company_-_3DO"
 
     private data class IndexEntry(
         val fileName: String,
@@ -89,7 +86,7 @@ object BoxArtRepository {
     private val failedSgw = ConcurrentHashMap<String, Long>()
 
     private fun libretroCacheDir(context: Context): File =
-        File(context.filesDir, "boxart").apply { mkdirs() }
+        File(context.filesDir, "boxart_3do").apply { mkdirs() }
 
     private fun sgwCoverCacheDir(context: Context): File =
         File(context.cacheDir, "sgw_covers").apply { mkdirs() }
@@ -101,26 +98,17 @@ object BoxArtRepository {
         File(context.filesDir, "custom_covers").apply { mkdirs() }
 
     private fun downloadedIndexFile(context: Context, system: ConsoleSystem): File =
-        File(libretroCacheDir(context), "gh_index_${system.name.lowercase()}_v3.txt")
+        File(libretroCacheDir(context), "gh_index_3do_${system.name.lowercase()}_v4.txt")
 
     private fun coverKey(rom: RomEntry): String {
-        val base = rom.md5.ifBlank { rom.crc32.toString(16) }.ifBlank { rom.fileName.hashCode().toString() }
-        return "${rom.consoleSystem.name.lowercase()}_${base.replace(Regex("[^a-zA-Z0-9_-]"), "_")}"
+        val crcHex = if (rom.crc32 != 0L) rom.crc32.toString(16) else ""
+        val base = rom.md5.ifBlank { crcHex }.ifBlank { rom.fileName.hashCode().toUInt().toString(16) }
+        return "3do_${rom.consoleSystem.name.lowercase()}_${base.replace(Regex("[^a-zA-Z0-9_-]"), "_")}"
     }
 
-    private fun repoNameFor(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> REPO_GB
-        ConsoleSystem.GBC -> REPO_GBC
-        ConsoleSystem.GBA -> REPO_GBA
-        ConsoleSystem.POKEMON_MINI -> REPO_POKEMON_MINI
-    }
+    private fun repoNameFor(system: ConsoleSystem): String = REPO_3DO
 
-    private fun assetNameFor(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> "boxart_index/gb.txt"
-        ConsoleSystem.GBC -> "boxart_index/gbc.txt"
-        ConsoleSystem.GBA -> "boxart_index/gba.txt"
-        ConsoleSystem.POKEMON_MINI -> "boxart_index/pokemini.txt"
-    }
+    private fun assetNameFor(system: ConsoleSystem): String = "boxart_index/3do.txt"
 
     private fun buildImageUrls(system: ConsoleSystem, fileName: String, folder: String = "Named_Boxarts"): List<String> {
         val repo = repoNameFor(system)

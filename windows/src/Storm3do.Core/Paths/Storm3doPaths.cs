@@ -171,22 +171,14 @@ public static class Storm3doPaths
 
             string[] candidates =
             [
-                Path.Combine(downloads, "GBA"),
-                Path.Combine(downloads, "GBC"),
-                Path.Combine(downloads, "GB"),
-                Path.Combine(downloads, "Game Boy"),
-                Path.Combine(downloads, "Game Boy Advance"),
-                Path.Combine(documents, "ROMs", "GBA"),
-                Path.Combine(documents, "ROMs", "GBC"),
-                Path.Combine(documents, "ROMs", "GB"),
-                Path.Combine(userProfile, "Emulation", "roms", "gba"),
-                Path.Combine(userProfile, "Emulation", "roms", "gbc"),
-                Path.Combine(userProfile, "Emulation", "roms", "gb"),
-                @"D:\ROMs\GBA",
-                @"D:\ROMs\GBC",
-                @"D:\ROMs\GB",
-                @"E:\ROMs\GBA",
-                @"F:\ROMs\GBA"
+                Path.Combine(downloads, "3DO"),
+                Path.Combine(downloads, "Panasonic 3DO"),
+                Path.Combine(documents, "ROMs", "3DO"),
+                Path.Combine(documents, "ROMs", "Panasonic 3DO"),
+                Path.Combine(userProfile, "Emulation", "roms", "3do"),
+                @"D:\ROMs\3DO",
+                @"E:\ROMs\3DO",
+                @"F:\ROMs\3DO"
             ];
 
             foreach (string candidate in candidates)
@@ -201,14 +193,13 @@ public static class Storm3doPaths
             {
                 string[] subPaths =
                 [
-                    Path.Combine("GAMES", "HANDHELDS", "Nintendo Game Boy"),
-                    Path.Combine("GAMES", "HANDHELDS", "Nintendo Super Game Boy"),
-                    Path.Combine("GAMES", "HANDHELDS", "Nintendo Game Boy Color"),
-                    Path.Combine("GAMES", "HANDHELDS", "Nintendo Game Boy Advance"),
-                    Path.Combine("GAMES", "HANDHELDS", "Nintendo Pokemon Mini"),
-                    Path.Combine("ROMs", "GBA"),
-                    Path.Combine("ROMs", "GBC"),
-                    Path.Combine("ROMs", "GB"),
+                    Path.Combine("GAMES", "CONSOLES", "Panasonic 3DO"),
+                    Path.Combine("GAMES", "CONSOLES", "3DO"),
+                    Path.Combine("GAMES", "CONSOLES", "Panasonic M2"),
+                    Path.Combine("GAMES", "CONSOLES", "Konami M2"),
+                    Path.Combine("GAMES", "CONSOLES", "Atari 3DO Prototype"),
+                    Path.Combine("ROMs", "3DO"),
+                    Path.Combine("ROMs", "Panasonic 3DO"),
                 ];
                 foreach (var drv in DriveInfo.GetDrives())
                 {

@@ -74,7 +74,7 @@ fun UnifiedNetplay4ModeSection(
     val relayScope = StormNetplaySessionManager.scope
 
     var selectedMode by remember { mutableStateOf(UnifiedMultiplayerMode.LOCAL) }
-    var roomName by remember { mutableStateOf("STORM-THREEDO") }
+    var roomName by remember { mutableStateOf("STORM-3DO") }
     var playerName by remember { mutableStateOf("Player 1") }
     var roomCode by remember { mutableStateOf("") }
     var hostIp by remember { mutableStateOf("192.168.1.100") }
@@ -87,7 +87,7 @@ fun UnifiedNetplay4ModeSection(
     var relayPlayers by remember { mutableIntStateOf(1) }
     var relayPing by remember { mutableIntStateOf(0) }
 
-    val titleForNetplay = romTitle?.takeIf { it.isNotBlank() } ?: "THREEDO Session"
+    val titleForNetplay = romTitle?.takeIf { it.isNotBlank() } ?: "3DO Session"
 
     LaunchedEffect(nativeHandle) {
         while (isActive) {

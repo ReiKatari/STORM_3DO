@@ -88,7 +88,7 @@ public sealed partial class ThreeDoRomLibrary
 
     public ThreeDoRomLibrary()
     {
-        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("STORM-THREEDO/2.13.5 (Windows)");
+        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("STORM-3DO/1.0.2 (Windows)");
         try
         {
             var initial = ThreeDoSettingsStore.Load();
@@ -153,7 +153,7 @@ public sealed partial class ThreeDoRomLibrary
     public static bool IsSupportedRomExtension(string filePath)
     {
         string ext = Path.GetExtension(filePath).ToLowerInvariant();
-        return ext is ".gb" or ".gbc" or ".gba" or ".sgb" or ".min" or ".pocket" or ".zip" or ".7z";
+        return ext is ".chd" or ".iso" or ".cue" or ".bin" or ".zip" or ".7z";
     }
 
     public async Task ScanDirectoriesAsync(IEnumerable<string>? userFolders, CancellationToken ct = default)
@@ -242,7 +242,7 @@ public sealed partial class ThreeDoRomLibrary
             foreach (var f in Directory.EnumerateFiles(tmp, "*.*", SearchOption.AllDirectories))
             {
                 string ext = Path.GetExtension(f).ToLowerInvariant();
-                if (ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket")
+                if (ext is ".chd" or ".iso" or ".cue" or ".bin")
                 {
                     romBytes = File.ReadAllBytes(f);
                     innerEntryName = Path.GetFileName(f);
@@ -259,7 +259,7 @@ public sealed partial class ThreeDoRomLibrary
     {
         romBytes = [];
         innerEntryName = string.Empty;
-        const long maxRomBytes = 64L * 1024 * 1024;
+        const long maxRomBytes = 1024L * 1024 * 1024;
 
         if (string.IsNullOrWhiteSpace(zipPath) || !File.Exists(zipPath)) return false;
 
@@ -271,7 +271,7 @@ public sealed partial class ThreeDoRomLibrary
             {
                 if (string.IsNullOrEmpty(entry.Name) || entry.Length <= 0 || entry.Length > maxRomBytes) continue;
                 string ext = Path.GetExtension(entry.Name).ToLowerInvariant();
-                if (ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket")
+                if (ext is ".chd" or ".iso" or ".cue" or ".bin")
                 {
                     match = entry;
                     break;
@@ -395,32 +395,10 @@ public sealed partial class ThreeDoRomLibrary
         string ext = Path.GetExtension(innerName).ToLowerInvariant();
         StormPlatform plat = ext switch
         {
-            ".gba" => StormPlatform.Gba,
-            ".gbc" => StormPlatform.Gbc,
-            ".sgb" => StormPlatform.Sgb,
-            ".gb" => StormPlatform.Gb,
-            ".min" => StormPlatform.PokemonMini,
-            ".pocket" => (data.Length >= 0x150 && (data[0x143] & 0x80) != 0) ? StormPlatform.Gbc : StormPlatform.Gb,
+            ".chd" or ".iso" or ".cue" or ".bin" => StormPlatform.Gb,
+            ".m2" => StormPlatform.Gbc,
             _ => StormPlatform.None,
         };
-
-        if (plat == StormPlatform.None)
-        {
-            if (data.Length > 0x21B8 && data[0x2100] == (byte)'M' && data[0x2101] == (byte)'N')
-            {
-                plat = StormPlatform.PokemonMini;
-            }
-            else if (data.Length >= 0xC0 && data[0xB2] == 0x96 && data[3] == 0xEA)
-            {
-                plat = StormPlatform.Gba;
-            }
-            else if (data.Length >= 0x150)
-            {
-                if ((data[0x143] & 0x80) != 0) plat = StormPlatform.Gbc;
-                else if (data[0x146] == 0x03 && data[0x14B] == 0x33) plat = StormPlatform.Sgb;
-                else plat = StormPlatform.Gb;
-            }
-        }
         if (plat == StormPlatform.None) return false;
 
         info.platform = (int)plat;
@@ -1114,13 +1092,7 @@ public sealed partial class ThreeDoRomLibrary
         return string.Empty;
     }
 
-    private static string RepoNameForKey(string sysKey) => sysKey switch
-    {
-        "gb" => "Nintendo_-_Game_Boy",
-        "gbc" => "Nintendo_-_Game_Boy_Color",
-        "pokemini" => "Nintendo_-_Pokemon_Mini",
-        _ => "Nintendo_-_Game_Boy_Advance",
-    };
+    private static string RepoNameForKey(string sysKey) => "The_3DO_Company_-_3DO";
 
     private static string[] BuildLibretroImageUrls(string sysKey, string fileName, string folder = "Named_Boxarts")
     {

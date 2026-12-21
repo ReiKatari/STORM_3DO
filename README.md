@@ -6,12 +6,12 @@
 
 <p align="center">
   <strong>Флагманский кроссплатформенный эмулятор Panasonic 3DO Interactive Multiplayer для Android и Windows x64 (единое оптимизированное ядро STORM CORE на базе Opera + STORM COMPILER + Vulkan 1.1 + RetroArch librashader + 20 аутентичных 3D-скинов и безелов + RetroAchievements + каталог STORM GAMES WORLD + интерфейс Watermelon / AuroraFluid)</strong><br />
-  Версия <code>1.0.1</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
+  Версия <code>1.0.2</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
 </p>
 
 <p align="center">
   <a href="https://github.com/ReiKatari/STORM_3DO">GitHub Repository</a> -
-  <a href="https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.1">Релиз STORM 3DO 1.0.1</a> -
+  <a href="https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.2">Релиз STORM 3DO 1.0.2</a> -
   <a href="https://stormgamesworld.ru/programs?repo=STORM_3DO">Страница на STORM GAMES WORLD</a> -
   <a href="PRIVACY_POLICY.md">Политика конфиденциальности (Privacy Policy)</a> -
   <a href="THIRD_PARTY_LICENSES.md">Лицензии и компоненты (Third-Party Licenses)</a>
@@ -26,6 +26,12 @@
 Проект выполнен в фирменном визуальном стиле экосистемы **STORM** (единая дизайн-система **Watermelon** на Android и **AuroraFluid** на Windows), открывается мгновенно в полноэкранном режиме без системных панелей и стартовой заставки, работает на нативном ядре **STORM CORE** на базе **Opera (`libretro/opera-libretro`)** с ускорителем **STORM COMPILER**, поддержкой **Vulkan 1.1 / OpenGL ES 3.2**, **шейдеров RetroArch (`.glsl` / `.glslp` / `.slang` / `.slangp`)**, **20 процедурных 3D-корпусов и 20 системных безелов**, **7 аутентичных калибровочных ТВ-таблиц и режима живого фона**, **двухступенчатой стереопанорамы DSP**, **достижений RetroAchievements (`RC_CONSOLE_3DO = 43`)** и полной 12-язычной локализации.
 
 ---
+
+## Что нового в версии 1.0.2
+
+- **Исправлен заголовок бренда (`STORM 3DO` вместо `STORM THREEDO`)** на Android и Windows и заменена мини-иконка заголовка / пустой библиотеки на фирменный логотип `storm_3do_logo.png`.
+- **Изолирован сканер игр и автопоиск папок:** на Android, Windows и в нативном ядре `storm_3do_core` принимаются только форматы 3DO (`.chd`, `.iso`, `.cue`, `.bin` и архивы с ними); исключены чужие расширения и папки портативных систем, добавлена автоочистка устаревшего кэша при обновлении.
+- **Исправлены обложки игр:** добавлен быстрый ненулевой CRC32 в нативном ядре, устранён конфликт ключей кэша при `crc32 = 0`, источник обложек переведён на `The_3DO_Company_-_3DO` с изолированным кэшем `boxart_3do`.
 
 ## Что нового в версии 1.0.1
 
@@ -65,13 +71,13 @@
 
 ---
 
-## Релиз 1.0.1
+## Релиз 1.0.2
 
 | Файл релиза | Назначение | Ключевые возможности |
 | --- | --- | --- |
-| `STORM_3DO_1.0.1.apk` | Подписанная универсальная сборка для Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Уникальная неоновая иконка, полный русский `README.md`, ядро Opera (`HAVE_CHD`), 20 3D-скинов и безелов, RetroAchievements `RC_CONSOLE_3DO = 43`, каталог **STORM GAMES WORLD** и 12 языков |
-| `STORM_3DO_1.0.1_Windows.zip` | Портативная сборка для Windows 10/11 (x64) | Автономный `STORM 3DO.exe` + `storm_3do_core.dll`, единые настройки видео/звука/Dual-Stage DSP, ТВ-калибровка и живой фон, каталог **STORM GAMES WORLD** и 12 языков |
-| `STORM_3DO_1.0.1_Setup.exe` | Установщик для Windows 10/11 (x64) | Эталонный `STORM INSTALLER` (12 языков, 9 тем, 13 акцентов, Standard/Portable, Drag-and-Drop, подпись `STORM TEAM`), регистрация в Windows и чистое удаление |
+| `STORM_3DO_1.0.2.apk` | Подписанная универсальная сборка для Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Уникальная неоновая иконка, полный русский `README.md`, ядро Opera (`HAVE_CHD`), 20 3D-скинов и безелов, RetroAchievements `RC_CONSOLE_3DO = 43`, каталог **STORM GAMES WORLD** и 12 языков |
+| `STORM_3DO_1.0.2_Windows.zip` | Портативная сборка для Windows 10/11 (x64) | Автономный `STORM 3DO.exe` + `storm_3do_core.dll`, единые настройки видео/звука/Dual-Stage DSP, ТВ-калибровка и живой фон, каталог **STORM GAMES WORLD** и 12 языков |
+| `STORM_3DO_1.0.2_Setup.exe` | Установщик для Windows 10/11 (x64) | Эталонный `STORM INSTALLER` (12 языков, 9 тем, 13 акцентов, Standard/Portable, Drag-and-Drop, подпись `STORM TEAM`), регистрация в Windows и чистое удаление |
 
 ---
 
@@ -124,9 +130,9 @@ dotnet publish windows/src/Storm3do.Desktop/Storm3do.Desktop.csproj -c Release -
 ./gradlew :app:assembleRelease --max-workers=3 -Dorg.gradle.priority=low
 ```
 Готовые артефакты релиза сохраняются в папку `releases/`:
-- `releases/STORM_3DO_1.0.1.apk`
-- `releases/STORM_3DO_1.0.1_Windows.zip`
-- `releases/STORM_3DO_1.0.1_Setup.exe`
+- `releases/STORM_3DO_1.0.2.apk`
+- `releases/STORM_3DO_1.0.2_Windows.zip`
+- `releases/STORM_3DO_1.0.2_Setup.exe`
 
 ---
 

@@ -666,7 +666,8 @@ object ThreeDoPrefs {
         if (!::prefs.isInitialized) return emptyList()
         synchronized(romCacheLock) {
             val raw = prefs.getString("cached_roms_json", null) ?: return emptyList()
-            return runCatching { json.decodeFromString<List<RomEntry>>(raw) }.getOrDefault(emptyList())
+            val decoded = runCatching { json.decodeFromString<List<RomEntry>>(raw) }.getOrDefault(emptyList())
+            return decoded.filter { it.isCloudSgw || RomRepository.isSupportedRomFileName(it.fileName) }
         }
     }
 

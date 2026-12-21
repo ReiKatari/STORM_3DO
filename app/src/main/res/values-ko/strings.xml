@@ -17,9 +17,9 @@
     <string name="off_label">꺼짐</string>
     <string name="hint_search_roms">게임 검색...</string>
     <string name="filter_all">전체</string>
-    <string name="filter_gb">Nintendo Game Boy</string>
-    <string name="filter_gbc">Nintendo Game Boy Color</string>
-    <string name="filter_gba">Nintendo Game Boy Advance</string>
+    <string name="filter_gb">Panasonic 3DO</string>
+    <string name="filter_gbc">Panasonic M2</string>
+    <string name="filter_gba">Konami M2</string>
     <string name="filter_favorites">즐겨찾기</string>
     <string name="sort_title">이름순</string>
     <string name="sort_recent">최근 플레이</string>
@@ -80,10 +80,10 @@
     <string name="sec_covers">표지 소스</string>
     <string name="sec_badges">카드 배지</string>
     <string name="toggle_libretro_covers">Libretro 박스아트 표지</string>
-    <string name="toggle_libretro_covers_sub">9,132개 GB/GBC/GBA 타이틀 공식 표지 다운로드</string>
+    <string name="toggle_libretro_covers_sub">Official boxart from The 3DO Company - 3DO index (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">RetroAchievements 배지</string>
     <string name="toggle_ra_covers_sub">ROM 해시로 RetroAchievements에서 공식 게임 배지 다운로드</string>
-    <string name="toggle_platform_badge">플랫폼 배지 (GB / GBC / GBA / Mini)</string>
+    <string name="toggle_platform_badge">Platform Badge (3DO / M2 / Proto)</string>
     <string name="toggle_region_badge">지역 배지 (USA / EUR / JPN / RUS)</string>
     <string name="toggle_hw_badges">하드웨어 배지 (RTC / SOLAR / RUMBLE / GYRO)</string>
     <string name="toggle_ra_badge">RetroAchievements 트로피 배지</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">되감을 프레임이 없습니다</string>
     <string name="toast_solar_fmt">태양광: %d/10</string>
     <string name="overlay_title">화면, 오버레이 및 셰이더</string>
-    <string name="overlay_subtitle">GB, GBC, GBA, Pokemon Mini별 독립 프로필</string>
+    <string name="overlay_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
     <string name="overlay_editor_btn_fmt">화면 및 버튼 편집기 (%s)</string>
     <string name="overlay_ra_shader_fmt">RetroArch .slangp 셰이더 (%s)</string>
     <string name="overlay_librashader_active">librashader 활성 (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">%2$s에 %1$d 기록됨</string>
     <string name="ram_cheat_added_fmt">치트 추가됨: %s</string>
     <string name="skin_title">콘솔 외형 (3D 스킨)</string>
-    <string name="skin_subtitle">GB, GBC, GBA, Pokemon Mini별 독립 프로필</string>
+    <string name="skin_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
     <string name="skin_brightness_fmt">외형 밝기 (%s)</string>
     <string name="skin_none">스킨 없음 (전체 화면)</string>
     <string name="boot_initializing">STORM 3DO 초기화 중...</string>
@@ -408,9 +408,9 @@
     <string name="layout_stick">스틱</string>
     <string name="rom_folders_empty">추가된 ROM 폴더가 없습니다. 아래를 눌러 추가하세요.</string>
     <string name="remove_rom_folder">폴더 제거</string>
-    <string name="ctrl_section_gb">Nintendo Game Boy</string>
-    <string name="ctrl_section_gbc">Nintendo Game Boy Color</string>
-    <string name="ctrl_section_gba">Nintendo Game Boy Advance</string>
+    <string name="ctrl_section_gb">Panasonic 3DO</string>
+    <string name="ctrl_section_gbc">Panasonic M2</string>
+    <string name="ctrl_section_gba">Konami M2</string>
     <string name="ra_mode_hardcore">하드코어</string>
     <string name="ra_mode_casual">캐주얼</string>
     <string name="ra_banner_hardcore">RetroAchievements - 하드코어</string>
@@ -575,11 +575,11 @@
     <string name="sgw_trans_type_voice">음성</string>
     <string name="sgw_trans_type_full">완전 번역</string>
     <string name="sgw_trans_type_subtitles">자막</string>
-    <string name="sgw_tab_gb">Nintendo Game Boy</string>
-    <string name="sgw_tab_sgb">Super Game Boy</string>
-    <string name="sgw_tab_pocket">Analogue Pocket</string>
-    <string name="sgw_tab_gbc">Nintendo Game Boy Color</string>
-    <string name="sgw_tab_gba">Nintendo Game Boy Advance</string>
+    <string name="sgw_tab_gb">Panasonic 3DO</string>
+    <string name="sgw_tab_sgb">Panasonic 3DO (FZ-10)</string>
+    <string name="sgw_tab_pocket">Panasonic 3DO (GoldStar)</string>
+    <string name="sgw_tab_gbc">Panasonic M2</string>
+    <string name="sgw_tab_gba">Konami M2</string>
     <string name="library_filter_rus">번역됨</string>
     <string name="library_filter_recent">최근 플레이</string>
     <string name="library_filter_unplayed">미플레이</string>
@@ -598,7 +598,7 @@
 
     <!-- STORM DS / 3DS UI Parity Strings -->
     <string name="sgw_trans_type_text">텍스트</string>
-    <string name="sgw_catalog_count_summary">%1$d개 게임 (Nintendo Game Boy: %2$d, Nintendo Game Boy Color: %3$d, Nintendo Game Boy Advance: %4$d)</string>
+    <string name="sgw_catalog_count_summary">%1$d (Panasonic 3DO: %2$d, Panasonic M2: %3$d, Konami M2: %4$d)</string>
     <string name="sgw_filter_all">전체</string>
     <string name="sgw_filter_installed">설치됨</string>
     <string name="sgw_filter_region_all">모든 지역</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">다운로드 실패</string>
     <string name="err_no_writable_rom_dir">쓰기 가능한 ROM 폴더가 설정되지 않음</string>
     <string name="err_cancelled">사용자가 취소함</string>
-    <string name="err_invalid_rom">유효한 GB/GBC/GBA ROM이 아닙니다</string>
+    <string name="err_invalid_rom">Downloaded file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_rom_failed">ROM 파일 쓰기 실패</string>
     <string name="err_rom_dir_readonly">ROM 폴더가 읽기 전용이거나 사용할 수 없음</string>
-    <string name="err_invalid_replacement_rom">교체용 ROM이 유효한 GB/GBC/GBA 파일이 아닙니다</string>
+    <string name="err_invalid_replacement_rom">Replacement file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_replacement_failed">교체용 ROM 쓰기 실패</string>
     <string name="err_zip_no_rom">ZIP 압축 파일에 .gb/.gbc/.gba/.sgb ROM이 없습니다</string>
     <string name="err_7z_no_rom">7z 압축 파일에 .gb/.gbc/.gba/.sgb ROM이 없습니다</string>
@@ -1028,15 +1028,15 @@
     <string name="aud_latency_ms_fmt">%d 밀리초</string>
     <string name="aud_latency_title">오디오 지연 시간</string>
     <string name="aud_mute_ff">빨리 감기 시 음소거</string>
-    <string name="bios_min_label">BIOS Pokemon Mini</string>
+    <string name="bios_min_label">BIOS GoldStar (goldstar.bin)</string>
     <string name="bios_min_optional">선택 사항 (지정하지 않으면 내장 FreeBIOS가 자동 사용됩니다)</string>
     <string name="btn_style_gbs_studio_cyan">GBS 스튜디오 시안</string>
     <string name="btn_style_pm_chikorita_leaf">PM 치코리타 리프</string>
     <string name="btn_style_pm_wooper_blue">PM 우파 블루</string>
     <string name="btn_style_pocket_minimal_black">Pocket 미니멀 블랙</string>
     <string name="btn_style_pocket_smoked_glass">Pocket 스모크 글래스</string>
-    <string name="ctrl_section_pokemini">Nintendo Pokemon Mini</string>
-    <string name="filter_pokemon_mini">Nintendo Pokemon Mini</string>
+    <string name="ctrl_section_pokemini">Atari 3DO Prototype</string>
+    <string name="filter_pokemon_mini">Atari 3DO Prototype</string>
     <string name="fps_counter_sub">게임 화면 위에 실시간 FPS와 프레임 시간 표시</string>
     <string name="fps_counter_title">FPS 카운터 표시</string>
     <string name="fps_pos_bottom_left">왼쪽 하단</string>
@@ -1134,7 +1134,7 @@
     <string name="update_source_github">GitHub 릴리스</string>
     <string name="use_global_setting">전역 설정 사용</string>
     <!-- 2.1.0 STORM DS 1:1 Parity -->
-    <string name="about_app_desc">플래그십 GB / GBC / GBA / Pokemon Mini 에뮬레이터</string>
+    <string name="about_app_desc">Flagship Panasonic 3DO Interactive Multiplayer emulator</string>
     <string name="about_cat_credits">크레딧 및 감사의 글</string>
     <string name="about_device_info_title">기기 및 하드웨어</string>
     <string name="about_version_title">버전</string>
@@ -1265,7 +1265,7 @@
     <string name="filter_sharp_bilinear_desc">흐림을 최소화한 선명한 이중선형 스케일링</string>
     <string name="filter_fsr1_desc">AMD FidelityFX Super Resolution 1 (12탭 EASU + RCAS 선명화)</string>
     <string name="filter_fsr3_desc">반응형 마스크, 16위상 지터, YCoCg 클리핑 및 RCAS를 포함한 AMD FSR 3.1</string>
-    <string name="sgw_tab_pokemon_mini">Nintendo Pokemon Mini</string>
+    <string name="sgw_tab_pokemon_mini">Atari 3DO Prototype</string>
     <string name="ctrl_skin_enabled">3D 본체 셸</string>
     <string name="ctrl_skin_enabled_sub">화면 주위에 3D 콘솔 프레임 표시 (기본값 꺼짐)</string>
     <string name="ctrl_turbo_section">터보 연사</string>

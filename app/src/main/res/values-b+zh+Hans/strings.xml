@@ -17,9 +17,9 @@
     <string name="off_label">关</string>
     <string name="hint_search_roms">搜索游戏...</string>
     <string name="filter_all">全部</string>
-    <string name="filter_gb">Nintendo Game Boy</string>
-    <string name="filter_gbc">Nintendo Game Boy Color</string>
-    <string name="filter_gba">Nintendo Game Boy Advance</string>
+    <string name="filter_gb">Panasonic 3DO</string>
+    <string name="filter_gbc">Panasonic M2</string>
+    <string name="filter_gba">Konami M2</string>
     <string name="filter_favorites">收藏</string>
     <string name="sort_title">按名称</string>
     <string name="sort_recent">最近游玩</string>
@@ -80,10 +80,10 @@
     <string name="sec_covers">封面来源</string>
     <string name="sec_badges">卡片角标</string>
     <string name="toggle_libretro_covers">Libretro 官方封面</string>
-    <string name="toggle_libretro_covers_sub">从内置 9,132 款 GB/GBC/GBA 索引下载官方封面</string>
+    <string name="toggle_libretro_covers_sub">Official boxart from The 3DO Company - 3DO index (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">RetroAchievements 徽章</string>
     <string name="toggle_ra_covers_sub">根据 ROM 哈希值从 RetroAchievements 下载官方游戏徽章</string>
-    <string name="toggle_platform_badge">平台角标 (GB / GBC / GBA / Mini)</string>
+    <string name="toggle_platform_badge">Platform Badge (3DO / M2 / Proto)</string>
     <string name="toggle_region_badge">地区角标 (USA / EUR / JPN / RUS)</string>
     <string name="toggle_hw_badges">硬件特性角标 (RTC / SOLAR / RUMBLE / GYRO)</string>
     <string name="toggle_ra_badge">RetroAchievements 奖杯角标</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">没有可倒带的帧</string>
     <string name="toast_solar_fmt">光照强度: %d/10</string>
     <string name="overlay_title">屏幕、按键与着色器</string>
-    <string name="overlay_subtitle">GB、GBC、GBA 与 Pokemon Mini 各自独立配置</string>
+    <string name="overlay_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
     <string name="overlay_editor_btn_fmt">屏幕与按键布局编辑器 (%s)</string>
     <string name="overlay_ra_shader_fmt">RetroArch .slangp 着色器 (%s)</string>
     <string name="overlay_librashader_active">librashader 已激活 (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">已将 %1$d 写入 %2$s</string>
     <string name="ram_cheat_added_fmt">已添加金手指: %s</string>
     <string name="skin_title">主机外壳 (3D 机身)</string>
-    <string name="skin_subtitle">GB、GBC、GBA 与 Pokemon Mini 各自独立配置</string>
+    <string name="skin_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
     <string name="skin_brightness_fmt">机身亮度 (%s)</string>
     <string name="skin_none">无外壳（全屏）</string>
     <string name="boot_initializing">正在初始化 STORM 3DO...</string>
@@ -408,9 +408,9 @@
     <string name="layout_stick">摇杆</string>
     <string name="rom_folders_empty">尚未添加 ROM 文件夹。点击下方按钮添加。</string>
     <string name="remove_rom_folder">移除文件夹</string>
-    <string name="ctrl_section_gb">Nintendo Game Boy</string>
-    <string name="ctrl_section_gbc">Nintendo Game Boy Color</string>
-    <string name="ctrl_section_gba">Nintendo Game Boy Advance</string>
+    <string name="ctrl_section_gb">Panasonic 3DO</string>
+    <string name="ctrl_section_gbc">Panasonic M2</string>
+    <string name="ctrl_section_gba">Konami M2</string>
     <string name="ra_mode_hardcore">硬核模式</string>
     <string name="ra_mode_casual">休闲模式</string>
     <string name="ra_banner_hardcore">RetroAchievements - 硬核模式</string>
@@ -575,11 +575,11 @@
     <string name="sgw_trans_type_voice">配音</string>
     <string name="sgw_trans_type_full">完整汉化</string>
     <string name="sgw_trans_type_subtitles">字幕</string>
-    <string name="sgw_tab_gb">Nintendo Game Boy</string>
-    <string name="sgw_tab_sgb">Super Game Boy</string>
-    <string name="sgw_tab_pocket">Analogue Pocket</string>
-    <string name="sgw_tab_gbc">Nintendo Game Boy Color</string>
-    <string name="sgw_tab_gba">Nintendo Game Boy Advance</string>
+    <string name="sgw_tab_gb">Panasonic 3DO</string>
+    <string name="sgw_tab_sgb">Panasonic 3DO (FZ-10)</string>
+    <string name="sgw_tab_pocket">Panasonic 3DO (GoldStar)</string>
+    <string name="sgw_tab_gbc">Panasonic M2</string>
+    <string name="sgw_tab_gba">Konami M2</string>
     <string name="library_filter_rus">汉化/翻译</string>
     <string name="library_filter_recent">最近游玩</string>
     <string name="library_filter_unplayed">未运行过</string>
@@ -598,7 +598,7 @@
 
     <!-- STORM DS / 3DS UI Parity Strings -->
     <string name="sgw_trans_type_text">文本</string>
-    <string name="sgw_catalog_count_summary">%1$d 款游戏 (Nintendo Game Boy: %2$d, Nintendo Game Boy Color: %3$d, Nintendo Game Boy Advance: %4$d)</string>
+    <string name="sgw_catalog_count_summary">%1$d (Panasonic 3DO: %2$d, Panasonic M2: %3$d, Konami M2: %4$d)</string>
     <string name="sgw_filter_all">全部</string>
     <string name="sgw_filter_installed">已安装</string>
     <string name="sgw_filter_region_all">全部地区</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">下载失败</string>
     <string name="err_no_writable_rom_dir">未配置可写入的 ROM 文件夹</string>
     <string name="err_cancelled">用户已取消</string>
-    <string name="err_invalid_rom">下载的文件不是有效的 GB/GBC/GBA ROM</string>
+    <string name="err_invalid_rom">Downloaded file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_rom_failed">写入 ROM 文件失败</string>
     <string name="err_rom_dir_readonly">ROM 文件夹只读或不可用</string>
-    <string name="err_invalid_replacement_rom">替换 ROM 不是有效的 GB/GBC/GBA 文件</string>
+    <string name="err_invalid_replacement_rom">Replacement file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_replacement_failed">写入替换 ROM 失败</string>
     <string name="err_zip_no_rom">ZIP 压缩包中没有 .gb/.gbc/.gba/.sgb ROM 文件</string>
     <string name="err_7z_no_rom">7z 压缩包中没有 .gb/.gbc/.gba/.sgb ROM 文件</string>
@@ -1028,15 +1028,15 @@
     <string name="aud_latency_ms_fmt">%d 毫秒</string>
     <string name="aud_latency_title">音频延迟</string>
     <string name="aud_mute_ff">快进时静音</string>
-    <string name="bios_min_label">BIOS Pokemon Mini</string>
+    <string name="bios_min_label">BIOS GoldStar (goldstar.bin)</string>
     <string name="bios_min_optional">可选（未选择时将自动使用内置 FreeBIOS）</string>
     <string name="btn_style_gbs_studio_cyan">GBS 工作室青</string>
     <string name="btn_style_pm_chikorita_leaf">PM 菊草叶绿</string>
     <string name="btn_style_pm_wooper_blue">PM 乌波蓝</string>
     <string name="btn_style_pocket_minimal_black">Pocket 极简黑</string>
     <string name="btn_style_pocket_smoked_glass">Pocket 烟熏玻璃</string>
-    <string name="ctrl_section_pokemini">Nintendo Pokemon Mini</string>
-    <string name="filter_pokemon_mini">Nintendo Pokemon Mini</string>
+    <string name="ctrl_section_pokemini">Atari 3DO Prototype</string>
+    <string name="filter_pokemon_mini">Atari 3DO Prototype</string>
     <string name="fps_counter_sub">在游戏画面上方显示实时 FPS 与帧时间</string>
     <string name="fps_counter_title">显示 FPS 计数器</string>
     <string name="fps_pos_bottom_left">左下角</string>
@@ -1134,7 +1134,7 @@
     <string name="update_source_github">GitHub 发布页</string>
     <string name="use_global_setting">使用全局设置</string>
     <!-- 2.1.0 STORM DS 1:1 Parity -->
-    <string name="about_app_desc">旗舰级 GB / GBC / GBA / Pokemon Mini 模拟器</string>
+    <string name="about_app_desc">Flagship Panasonic 3DO Interactive Multiplayer emulator</string>
     <string name="about_cat_credits">致谢与鸣谢</string>
     <string name="about_device_info_title">设备与硬件</string>
     <string name="about_version_title">版本</string>
@@ -1265,7 +1265,7 @@
     <string name="filter_sharp_bilinear_desc">低模糊的锐利双线性缩放</string>
     <string name="filter_fsr1_desc">AMD FidelityFX Super Resolution 1 (12抽头 EASU + RCAS 锐化)</string>
     <string name="filter_fsr3_desc">支持响应遮罩、16相位抖动、YCoCg 裁剪和 RCAS 的 AMD FSR 3.1</string>
-    <string name="sgw_tab_pokemon_mini">Nintendo Pokemon Mini</string>
+    <string name="sgw_tab_pokemon_mini">Atari 3DO Prototype</string>
     <string name="ctrl_skin_enabled">3D 主机外壳</string>
     <string name="ctrl_skin_enabled_sub">在屏幕周围显示 3D 掌机外壳 (默认关闭)</string>
     <string name="ctrl_turbo_section">连发 Turbo</string>
