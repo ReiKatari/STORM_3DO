@@ -73,6 +73,30 @@ static bool test_real_3do_chd_boot() {
             return false;
         }
     }
+    // E328: Exercise full 3DO controller bitmask (A, B, C, L, R, P/START, X/SELECT) and E331 multi-line cheat split
+    storm_3do_set_player_keys(ctx, 0, STORM_KEY_A | STORM_KEY_START);
+    for (int i = 0; i < 2; ++i) {
+        if (storm_3do_run_frame(ctx) != 0) {
+            std::fprintf(stderr, "FAIL: storm_3do_run_frame failed with A|START pressed\n");
+            storm_3do_destroy(ctx);
+            return false;
+        }
+    }
+    storm_3do_set_keys(ctx, STORM_KEY_B | STORM_KEY_C | STORM_KEY_L | STORM_KEY_R | STORM_KEY_SELECT);
+    for (int i = 0; i < 2; ++i) {
+        if (storm_3do_run_frame(ctx) != 0) {
+            std::fprintf(stderr, "FAIL: storm_3do_run_frame failed with B|C|L|R|SELECT pressed\n");
+            storm_3do_destroy(ctx);
+            return false;
+        }
+    }
+    storm_3do_set_keys(ctx, 0);
+    if (storm_3do_cheat_add(ctx, "MultiLine", "00000000 0000\r\n11111111 1111\n   \n", 1) != 0) {
+        std::fprintf(stderr, "FAIL: storm_3do_cheat_add multi-line failed\n");
+        storm_3do_destroy(ctx);
+        return false;
+    }
+    storm_3do_cheats_clear(ctx);
     int w = 0, h = 0;
     float fps = 0.0f;
     storm_3do_get_video_info(ctx, &w, &h, &fps);
@@ -97,7 +121,7 @@ static bool test_real_3do_chd_boot() {
 
 int main() {
     const char* ver = storm_3do_version();
-    if (!ver || std::strcmp(ver, "1.0.4") != 0) {
+    if (!ver || std::strcmp(ver, "1.0.5") != 0) {
         std::fprintf(stderr, "FAIL: unexpected version: %s\n", ver ? ver : "(null)");
         return 1;
     }

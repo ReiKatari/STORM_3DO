@@ -153,12 +153,13 @@ public sealed unsafe class XInputGamepadService
         uint mask = 0;
         uint turboMask = 0;
 
-        // Nintendo layout: Xbox B -> A, Xbox A -> B; X/Y -> Turbo A/B (or alt A/B if xyAsTurbo == false)
+        // 3DO layout: Xbox B -> A, Xbox A -> B, Xbox X -> C; Y -> Turbo B (or B if xyAsTurbo == false)
         if ((b & XINPUT_GAMEPAD_B) != 0) mask |= (uint)StormKeyMask.A;
         if ((b & XINPUT_GAMEPAD_A) != 0) mask |= (uint)StormKeyMask.B;
         if ((b & XINPUT_GAMEPAD_X) != 0)
         {
-            if (xyAsTurbo) turboMask |= (uint)StormKeyMask.A;
+            if (CurrentPlatform != StormPlatform.PokemonMini) mask |= (uint)StormKeyMask.C;
+            else if (xyAsTurbo) turboMask |= (uint)StormKeyMask.A;
             else mask |= (uint)StormKeyMask.A;
         }
         if ((b & XINPUT_GAMEPAD_Y) != 0)

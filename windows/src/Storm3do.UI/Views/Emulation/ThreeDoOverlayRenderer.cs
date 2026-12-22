@@ -115,7 +115,13 @@ public static class ThreeDoOverlayRenderer
             boxes.Add(new(StormKeyMask.Select, new Rect(Math.Max(14, dpadCx - pillW * 0.5), pillY, pillW, pillH)));
             boxes.Add(new(StormKeyMask.Start, new Rect(Math.Min(width - pillW - 14, abBaseX - pillW * 0.5), pillY, pillW, pillH)));
 
-            // L & R shoulder triggers cleanly above D-Pad and TA/TB
+            // 3DO C button cleanly above A/B row
+            double cDia = Math.Clamp(32 * s, 24, 44);
+            double cY = Math.Max(8, topRowY - cDia - 8);
+            boxes.Add(new(StormKeyMask.C, new Rect(width - cDia - 20, cY, cDia, cDia)));
+            topRowY = cY;
+
+            // L & R shoulder triggers cleanly above D-Pad and C/TA/TB
             if (profile.ShowLR)
             {
                 double trigW = Math.Clamp(66 * s, 48, 94);
@@ -303,9 +309,9 @@ public static class ThreeDoOverlayRenderer
                 SKColor fill = pressed ? pal.GlowColor : pal.StartSelectFill;
                 string label = box.Key switch
                 {
-                    StormKeyMask.Start => "START",
+                    StormKeyMask.Start => "P",
                     StormKeyMask.Power => "PWR",
-                    _ => "SELECT",
+                    _ => "X",
                 };
                 DrawPillButton(canvas, r, fill.WithAlpha(alpha), pal.GlyphColor.WithAlpha(alpha), label, pressed, pal.GlowColor);
             }

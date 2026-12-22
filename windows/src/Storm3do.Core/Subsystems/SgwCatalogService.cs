@@ -191,7 +191,7 @@ public sealed class SgwCatalogService
     public const string PrimaryHost = "https://stormgamesworld.ru";
     public const string SgwHostname = "stormgamesworld.ru";
     public const string SgwFallbackIp = "87.255.6.63";
-    public const string UserAgentHeader = "STORM-3DO/1.0.4 (Windows)";
+    public const string UserAgentHeader = "STORM-3DO/1.0.5 (Windows)";
     public const int FallbackGbPlatformId = 105;
     public const int FallbackGbcPlatformId = 215;
     public const int FallbackGbaPlatformId = 513;

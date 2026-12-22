@@ -53,6 +53,7 @@ struct Storm3doContext {
     int frame_skip = 0;
     float fast_forward_mult = 1.0f;
     uint32_t pad_masks[2] = {0, 0};
+    unsigned cheat_next_index = 0;
 
     std::string loaded_path;
     std::string rom_dir;
@@ -234,6 +235,10 @@ bool opera_env_cb(unsigned cmd, void* data) {
                 var->value = "disabled";
                 return true;
             }
+            if (std::strcmp(var->key, "opera_active_devices") == 0) {
+                var->value = "2";
+                return true;
+            }
             return false;
         }
         case RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE: {
@@ -377,14 +382,14 @@ int16_t opera_input_state_cb(unsigned port, unsigned device, unsigned, unsigned 
         case RETRO_DEVICE_ID_JOYPAD_DOWN:   return (m & STORM_KEY_DOWN) ? 1 : 0;
         case RETRO_DEVICE_ID_JOYPAD_LEFT:   return (m & STORM_KEY_LEFT) ? 1 : 0;
         case RETRO_DEVICE_ID_JOYPAD_RIGHT:  return (m & STORM_KEY_RIGHT) ? 1 : 0;
-        case RETRO_DEVICE_ID_JOYPAD_A:      return (m & STORM_KEY_A) ? 1 : 0;
-        case RETRO_DEVICE_ID_JOYPAD_B:      return (m & STORM_KEY_B) ? 1 : 0;
-        case RETRO_DEVICE_ID_JOYPAD_X:      return (m & STORM_KEY_C) ? 1 : 0;
-        case RETRO_DEVICE_ID_JOYPAD_Y:      return (m & STORM_KEY_C) ? 1 : 0;
+        case RETRO_DEVICE_ID_JOYPAD_Y:      return (m & STORM_KEY_A) ? 1 : 0;      /* Opera jp.a */
+        case RETRO_DEVICE_ID_JOYPAD_B:      return (m & STORM_KEY_B) ? 1 : 0;      /* Opera jp.b */
+        case RETRO_DEVICE_ID_JOYPAD_A:      return (m & STORM_KEY_C) ? 1 : 0;      /* Opera jp.c */
+        case RETRO_DEVICE_ID_JOYPAD_X:      return 0;                              /* Opera ORs X into jp.p */
         case RETRO_DEVICE_ID_JOYPAD_L:      return (m & STORM_KEY_L) ? 1 : 0;
         case RETRO_DEVICE_ID_JOYPAD_R:      return (m & STORM_KEY_R) ? 1 : 0;
-        case RETRO_DEVICE_ID_JOYPAD_START:  return (m & STORM_KEY_START) ? 1 : 0;
-        case RETRO_DEVICE_ID_JOYPAD_SELECT: return (m & STORM_KEY_SELECT) ? 1 : 0;
+        case RETRO_DEVICE_ID_JOYPAD_START:  return (m & STORM_KEY_START) ? 1 : 0;  /* Opera jp.p (Play/Pause) */
+        case RETRO_DEVICE_ID_JOYPAD_SELECT: return (m & STORM_KEY_SELECT) ? 1 : 0; /* Opera jp.x (Stop) */
         default: return 0;
     }
 }
@@ -399,6 +404,8 @@ void ensure_opera_callbacks(Storm3doContext* ctx) {
         retro_set_input_poll(opera_input_poll_cb);
         retro_set_input_state(opera_input_state_cb);
         retro_init();
+        retro_set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+        retro_set_controller_port_device(1, RETRO_DEVICE_JOYPAD);
         ctx->opera_inited = true;
     }
 }
@@ -613,6 +620,8 @@ int storm_3do_load_rom_file(Storm3doContext* ctx, const char* rom_path) {
         ctx->last_error = "Opera failed to load 3DO image (verify panafz10.bin/panafz1.bin BIOS and disc format).";
         return -1;
     }
+    retro_set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+    retro_set_controller_port_device(1, RETRO_DEVICE_JOYPAD);
     ctx->rom_loaded = true;
     ctx->loaded_path = rom_path;
     std::error_code ec;
@@ -647,6 +656,8 @@ int storm_3do_load_rom_buffer(Storm3doContext* ctx, const void* data, size_t siz
         ctx->temp_rom_buf.clear();
         return -1;
     }
+    retro_set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+    retro_set_controller_port_device(1, RETRO_DEVICE_JOYPAD);
     ctx->rom_loaded = true;
     ctx->loaded_path = info.path;
     fill_rom_info(&ctx->rom_info, info.path, static_cast<uint32_t>(size));
@@ -666,6 +677,7 @@ void storm_3do_unload_rom(Storm3doContext* ctx) {
     ctx->loaded_path.clear();
     ctx->temp_rom_buf.clear();
     ctx->loaded_ra_hash.clear();
+    ctx->cheat_next_index = 0;
     ctx->audio_dsp.clear_ring();
     ctx->rewind.reset();
     std::memset(&ctx->rom_info, 0, sizeof(ctx->rom_info));
@@ -911,14 +923,31 @@ void storm_3do_set_rtc(Storm3doContext*, int, int64_t) {}
 void storm_3do_cheats_clear(Storm3doContext* ctx) {
     if (!ctx) return;
     std::lock_guard<std::mutex> host_lock(g_opera_host_mutex);
+    ctx->cheat_next_index = 0;
     retro_cheat_reset();
 }
 int storm_3do_cheat_add(Storm3doContext* ctx, const char*, const char* code, int enabled) {
     if (!ctx || !code) return -1;
     if (ctx->hardcore_mode) return STORM_ERR_HARDCORE_BLOCKED;
     std::lock_guard<std::mutex> host_lock(g_opera_host_mutex);
-    retro_cheat_set(0, enabled != 0, code);
-    return 0;
+    int added = 0;
+    const std::string raw(code);
+    size_t pos = 0;
+    while (pos <= raw.size()) {
+        const size_t nl = raw.find('\n', pos);
+        std::string line = (nl == std::string::npos) ? raw.substr(pos) : raw.substr(pos, nl - pos);
+        while (!line.empty() && (line.back() == '\r' || line.back() == ' ' || line.back() == '\t')) line.pop_back();
+        size_t lead = 0;
+        while (lead < line.size() && (line[lead] == ' ' || line[lead] == '\t')) ++lead;
+        if (lead > 0) line.erase(0, lead);
+        if (!line.empty()) {
+            retro_cheat_set(ctx->cheat_next_index++, enabled != 0, line.c_str());
+            ++added;
+        }
+        if (nl == std::string::npos) break;
+        pos = nl + 1;
+    }
+    return added > 0 ? 0 : -1;
 }
 
 size_t storm_3do_read_memory(const Storm3doContext* ctx, int, uint32_t addr, uint8_t* dst, size_t len) {

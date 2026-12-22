@@ -85,31 +85,34 @@ object ThreeDoPrefs {
 
     fun defaultOverlayFor(system: ConsoleSystem): SystemOverlayProfile = when (system) {
         ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> SystemOverlayProfile(
-            layoutVersion = 9,
+            layoutVersion = 10,
             buttonStyle = "dmg_magenta",
             shaderOverlay = NativeCore.FILTER_NEAREST,
-            showShoulders = false,
-            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
+            showShoulders = true,
+            showTurboButtons = false,
+            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
         ConsoleSystem.GBC -> SystemOverlayProfile(
-            layoutVersion = 9,
+            layoutVersion = 10,
             buttonStyle = "gbc_atomic_purple",
             shaderOverlay = NativeCore.FILTER_NEAREST,
-            showShoulders = false,
-            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
+            showShoulders = true,
+            showTurboButtons = false,
+            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
         ConsoleSystem.GBA -> SystemOverlayProfile(
-            layoutVersion = 9,
+            layoutVersion = 10,
             buttonStyle = "gba_indigo",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = true,
+            showTurboButtons = false,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
         ConsoleSystem.POKEMON_MINI -> SystemOverlayProfile(
-            layoutVersion = 9,
+            layoutVersion = 10,
             buttonStyle = "pm_wooper_blue",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = false,
@@ -455,8 +458,8 @@ object ThreeDoPrefs {
         if (!raw.isNullOrBlank()) {
             val decoded = runCatching { json.decodeFromString<SystemOverlayProfile>(raw) }.getOrNull()
             if (decoded != null) {
-                if (decoded.layoutVersion < 9) {
-                    val hasLR = system != ConsoleSystem.POKEMON_MINI && (decoded.showShoulders || system == ConsoleSystem.GBA)
+                if (decoded.layoutVersion < 10) {
+                    val hasLR = system != ConsoleSystem.POKEMON_MINI
                     val migrated = if (decoded.layoutVersion < 6) {
                         val isCustom = decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)
                         val nextPortraitScreen = if (!decoded.portraitScreen.useCustom) {
@@ -515,16 +518,20 @@ object ThreeDoPrefs {
                         }
                     } else if (system == ConsoleSystem.POKEMON_MINI && !decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)) {
                         decoded.copy(
-                            layoutVersion = 9,
+                            layoutVersion = 10,
                             showShoulders = false,
                             portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
                             landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
                         )
                     } else {
                         decoded.copy(
-                            layoutVersion = 9,
+                            layoutVersion = 10,
                             showShoulders = hasLR,
+                            showTurboButtons = if (system != ConsoleSystem.POKEMON_MINI && decoded.layoutVersion < 10) false else decoded.showTurboButtons,
                             portraitControls = decoded.portraitControls.copy(
+                                lPos = if (hasLR) CustomControlPos(0.170f, 0.560f, 1.0f) else decoded.portraitControls.lPos,
+                                rPos = if (hasLR) CustomControlPos(0.830f, 0.560f, 1.0f) else decoded.portraitControls.rPos,
+                                btnCPos = if (hasLR) CustomControlPos(0.885f, 0.660f, 1.0f) else decoded.portraitControls.btnCPos,
                                 rewindBtnPos = CustomControlPos(0.090f, 0.048f, 1.0f),
                                 fastForwardBtnPos = CustomControlPos(0.254f, 0.048f, 1.0f),
                                 menuBtnPos = CustomControlPos(0.418f, 0.048f, 1.0f),
@@ -533,6 +540,7 @@ object ThreeDoPrefs {
                                 screenshotBtnPos = CustomControlPos(0.910f, 0.048f, 1.0f),
                             ),
                             landscapeControls = decoded.landscapeControls.copy(
+                                btnCPos = if (hasLR) CustomControlPos(0.865f, 0.480f, 0.85f) else decoded.landscapeControls.btnCPos,
                                 menuBtnPos = CustomControlPos(0.046f, 0.105f, 1.0f),
                                 rewindBtnPos = CustomControlPos(0.105f, 0.105f, 1.0f),
                                 fastForwardBtnPos = CustomControlPos(0.164f, 0.105f, 1.0f),

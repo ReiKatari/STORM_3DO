@@ -1,5 +1,83 @@
 # STORM 3DO - Release Notes
 
+## 1.0.5
+
+### Русский (ru)
+- **Полное управление Panasonic 3DO (E328):** в ядре Opera включены `opera_active_devices=2` и привязка `retro_set_controller_port_device` после `retro_init()` и `retro_load_game()`, исправлен маппинг кнопок `A/B/C/L/R/P/X` по `lr_input.c`, а на виртуальном геймпаде (Android и Windows) добавлена кнопка `C`, включены `L/R` и переименованы пилюли в `P` и `X`.
+- **Единый фильтр платформ в SGW (E323):** в первом выпадающем списке платформ указано «Все платформы» со счётчиком справа без сокращения до «Все».
+- **Унифицированное меню паузы (E330):** убран лишний баннер фильтра видео из меню паузы, увеличена высота сетки кнопок с нижним отступом, чтобы нижняя строка не обрезалась.
+- **Многострочные чит-коды (E331):** поле ввода чита переведено в многострочный режим с моноширинным шрифтом и кнопкой «Добавить к коду» рядом с «Добавить» (Android и Windows); многострочные коды построчно применяются в ядре.
+- **Полноцветный рендер Panasonic 3DO (исправление ч/б фильтра):** в `EmulatorActivity.kt` убрано ошибочное включение оттенков серого (`u_lcd_is_grayscale = 1.0f`) для игр Panasonic 3DO на GLES3 и Vulkan. Игры (`Doctor Hauzer` и др.) теперь отображаются в полном оригинальном цвете.
+
+### English (en)
+- **Full Panasonic 3DO controls fix (E328):** enabled `opera_active_devices=2` and `retro_set_controller_port_device` after `retro_init()` and `retro_load_game()`, fixed `A/B/C/L/R/P/X` mapping against `lr_input.c`, added the `C` button, enabled `L/R` shoulders by default, and relabeled pills to `P` and `X` on Android and Windows overlays.
+- **Unified SGW platform filter (E323):** Row 1 platform dropdown now reads 'All platforms' with count badge on the right.
+- **Unified Pause Menu (E330):** removed the inline video filter banner from Pause Menu and expanded the portrait tile grid height with bottom padding so the bottom row never clips.
+- **Multi-line cheat codes (E331):** cheat input is now multi-line with monospace typography and an 'Add to code' button alongside 'Add' (Android and Windows); cores apply multi-line codes line by line.
+- **Full-Color Panasonic 3DO Rendering Fix:** removed the inherited monochrome grayscale flag (`isGray = activeSystem == ConsoleSystem.GB`) in `EmulatorActivity.kt` for both GLES3 and Vulkan paths so Panasonic 3DO titles render in full original color.
+
+### Español (es)
+- **Controles de Panasonic 3DO corregidos (E328):** activados `opera_active_devices=2` y `retro_set_controller_port_device`, mapeo `A/B/C/L/R/P/X` alineado con `lr_input.c`, botón `C` añadido, `L/R` habilitados y etiquetas `P`/`X`.
+- **Filtro de plataformas SGW unificado (E323):** el primer desplegable muestra 'Todas las plataformas' con el contador a la derecha.
+- **Menú de pausa unificado (E330):** se eliminó el banner de filtro de vídeo y se amplió la altura de la cuadrícula con relleno inferior.
+- **Códigos de trucos multilínea (E331):** campo multilínea monoespaciado con botón 'Añadir al código' junto a 'Añadir'.
+- **STORM 3DO 1.0.5:** Correccion de renderizado a todo color para Panasonic 3DO en GLES3 y Vulkan (se elimino el filtro accidental en escala de grises).
+
+### Français (fr)
+- **Contrôles Panasonic 3DO corrigés (E328) :** `opera_active_devices=2` et `retro_set_controller_port_device` activés, mapping `A/B/C/L/R/P/X` aligné sur `lr_input.c`, ajout de `C`, activation de `L/R` et étiquettes `P`/`X`.
+- **Filtre de plateformes SGW unifié (E323) :** le menu principal affiche 'Toutes les plateformes' avec le compteur à droite.
+- **Menu pause unifié (E330) :** bannière de filtre vidéo retirée du menu pause et hauteur de la grille augmentée avec marge inférieure.
+- **Codes de triche multilignes (E331) :** champ multiligne à chasse fixe avec le bouton 'Ajouter au code' à côté de 'Ajouter'.
+- **STORM 3DO 1.0.5 :** Correctif de rendu en couleurs pour Panasonic 3DO sous GLES3 et Vulkan (suppression du filtre niveaux de gris involontaire).
+
+### Deutsch (de)
+- **Panasonic 3DO Steuerung behoben (E328):** `opera_active_devices=2` und `retro_set_controller_port_device` aktiviert, `A/B/C/L/R/P/X`-Belegung gemäß `lr_input.c` korrigiert sowie `C`, `L/R`, `P` und `X` im Overlay ergänzt.
+- **Einheitlicher SGW-Plattformfilter (E323):** Das erste Plattform-Menü zeigt 'Alle Plattformen' mit Zähler rechts.
+- **Einheitliches Pausenmenü (E330):** Der Video-Filterbanner wurde entfernt und das Hochformat-Raster mit unterem Abstand vergrößert.
+- **Mehrzeilige Cheat-Codes (E331):** Das Eingabefeld ist mehrzeilig mit Monospace-Schrift und der Schaltfläche 'Zum Code hinzufügen' neben 'Hinzufügen'.
+- **STORM 3DO 1.0.5:** Vollfarb-Rendering fuer Panasonic 3DO unter GLES3 und Vulkan behoben (unbeabsichtigter Graustufenfilter entfernt).
+
+### Italiano (it)
+- **Controlli Panasonic 3DO corretti (E328):** abilitati `opera_active_devices=2` e `retro_set_controller_port_device`, mappatura `A/B/C/L/R/P/X` allineata a `lr_input.c`, aggiunto `C`, abilitati `L/R` ed etichette `P`/`X`.
+- **Filtro piattaforme SGW unificato (E323):** il primo menu a discesa mostra 'Tutte le piattaforme' con il contatore a destra.
+- **Menu pausa unificato (E330):** rimosso il banner del filtro video e aumentata l'altezza della griglia verticale con spazio inferiore.
+- **Codici trucco multilinea (E331):** campo multilinea monospazio con il pulsante 'Aggiungi al codice' accanto ad 'Aggiungi'.
+- **STORM 3DO 1.0.5:** Corretto il rendering a colori completi per Panasonic 3DO su GLES3 e Vulkan (rimosso il filtro in scala di grigi accidentale).
+
+### Português (pt)
+- **STORM 3DO 1.0.5:** Correcao de renderizacao colorida para Panasonic 3DO em GLES3 e Vulkan (removido o filtro acidental em escala de cinza).
+
+### Bahasa Indonesia (id)
+- **Perbaikan kontrol Panasonic 3DO (E328):** mengaktifkan `opera_active_devices=2` dan `retro_set_controller_port_device`, memperbaiki pemetaan `A/B/C/L/R/P/X` sesuai `lr_input.c`, menambahkan tombol `C`, mengaktifkan `L/R`, serta label `P`/`X`.
+- **Filter platform SGW terpadu (E323):** dropdown platform baris pertama menampilkan 'Semua Platform' dengan lencana jumlah di kanan.
+- **Menu jeda terpadu (E330):** spanduk filter video dihapus dari menu jeda dan tinggi kisi potret diperbesar dengan bantalan bawah.
+- **Kode cheat multi-baris (E331):** input cheat mendukung multi-baris dengan font monospace dan tombol 'Tambah ke kode' di samping 'Tambah'.
+- **STORM 3DO 1.0.5:** Perbaikan rendering warna penuh untuk Panasonic 3DO pada GLES3 dan Vulkan (menghapus filter skala abu-abu yang tidak disengaja).
+
+### 日本語 (ja)
+- **Panasonic 3DO 操作修正 (E328):** `opera_active_devices=2` と `retro_set_controller_port_device` を有効化し、`lr_input.c` に合わせた `A/B/C/L/R/P/X` マッピング、`C` ボタン、`L/R` 有効化、`P`/`X` ラベルを追加しました。
+- **SGWプラットフォーム絞り込み統一 (E323):** 最初のドロップダウン表記を「すべてのプラットフォーム」にし、件数を右側に表示しました。
+- **ポーズメニュー統一 (E330):** ポーズメニュー内のビデオフィルタバナーを削除し、縦画面グリッドの高さと下部余白を拡張しました。
+- **複数行チートコード (E331):** 等幅フォントの複数行入力と「コードに追加」ボタンをAndroidおよびWindowsに追加し、行ごとに適用するよう対応しました。
+- **STORM 3DO 1.0.5:** GLES3およびVulkanでのPanasonic 3DOフルカラー描画を修正（意図しないグレースケール化を解除）。
+
+### 한국어 (ko)
+- **Panasonic 3DO 컨트롤 수정 (E328):** `opera_active_devices=2` 및 `retro_set_controller_port_device`를 활성화하고 `lr_input.c` 기준 `A/B/C/L/R/P/X` 매핑, `C` 버튼, `L/R` 기본 표시 및 `P`/`X` 라벨을 적용했습니다.
+- **SGW 플랫폼 필터 통일 (E323):** 첫 번째 플랫폼 드롭다운에 '모든 플랫폼'과 우측 개수 배지를 표시합니다.
+- **일시정지 메뉴 통일 (E330):** 일시정지 메뉴에서 비디오 필터 배너를 제거하고 세로 그리드 높이와 하단 여백을 확장했습니다.
+- **여러 줄 치트 코드 (E331):** 고정폭 여러 줄 입력과 '코드에 추가' 버튼을 Android 및 Windows에 추가하고 줄 단위로 적용합니다.
+- **STORM 3DO 1.0.5:** GLES3 및 Vulkan에서 Panasonic 3DO 풀컬러 렌더링 수정(불필요한 흑백 필터 제거).
+
+### 中文 (zh)
+- **STORM 3DO 1.0.5：** 修复 Panasonic 3DO 在 GLES3 与 Vulkan 下的全彩渲染（移除误启用的灰度滤镜）。
+
+### हिन्दी (hi)
+- **Panasonic 3DO नियंत्रण सुधार (E328):** `opera_active_devices=2` और `retro_set_controller_port_device` सक्षम किए गए, `lr_input.c` के अनुसार `A/B/C/L/R/P/X` मैपिंग ठीक की गई और `C`, `L/R`, `P`/`X` जोड़े गए।
+- **एकीकृत SGW प्लेटफ़ॉर्म फ़िल्टर (E323):** पहले ड्रॉपडाउन में दाईं ओर गिनती बैज के साथ 'सभी प्लेटफॉर्म' दिखता है।
+- **एकीकृत पॉज़ मेनू (E330):** पॉज़ मेनू से वीडियो फ़िल्टर बैनर हटाया गया और नीचे पैडिंग के साथ पोर्ट्रेट ग्रिड की ऊँचाई बढ़ाई गई।
+- **मल्टी-लाइन चीट कोड (E331):** मोनोस्पेस मल्टी-लाइन इनपुट और 'कोड में जोड़ें' बटन Android और Windows में जोड़ा गया; कोड पंक्ति-दर-पंक्ति लागू होते हैं।
+- **STORM 3DO 1.0.5:** GLES3 और Vulkan में Panasonic 3DO के लिए फुल-कलर रेंडरिंग सुधार (गलती से सक्रिय ग्रेस्केल फ़िल्टर हटाया गया)।
+
 ## 1.0.4
 
 ### Русский (ru)

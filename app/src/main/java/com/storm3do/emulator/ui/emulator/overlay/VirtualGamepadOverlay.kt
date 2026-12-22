@@ -282,7 +282,7 @@ fun computeOverlayControlRects(
             startC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.935f else 0.670f), safeTopPx + safeH * (if (isLandscape) 0.910f else 0.922f))
             lC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.065f else 0.170f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.560f))
             rC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.935f else 0.830f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.560f))
-            cPos = Offset(safeLeftPx + safeW * (if (isLandscape) 0.935f else 0.830f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.585f))
+            cPos = Offset(safeLeftPx + safeW * (if (isLandscape) 0.865f else 0.580f), safeTopPx + safeH * (if (isLandscape) 0.480f else 0.610f))
             pwrC = selectC
             shkC = startC
         }
@@ -291,9 +291,9 @@ fun computeOverlayControlRects(
             abBase = Offset(safeLeftPx + safeW * (if (isLandscape) 0.928f else 0.815f), safeTopPx + safeH * (if (isLandscape) 0.710f else 0.760f))
             selectC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.072f else 0.340f), safeTopPx + safeH * (if (isLandscape) 0.915f else 0.930f))
             startC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.928f else 0.660f), safeTopPx + safeH * (if (isLandscape) 0.915f else 0.930f))
-            lC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.072f else 0.185f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.580f))
-            rC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.928f else 0.815f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.580f))
-            cPos = Offset(safeLeftPx + safeW * (if (isLandscape) 0.928f else 0.825f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.600f))
+            lC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.072f else 0.185f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.560f))
+            rC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.928f else 0.815f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.560f))
+            cPos = Offset(safeLeftPx + safeW * (if (isLandscape) 0.865f else 0.580f), safeTopPx + safeH * (if (isLandscape) 0.480f else 0.610f))
             pwrC = selectC
             shkC = startC
         }
@@ -302,9 +302,9 @@ fun computeOverlayControlRects(
             abBase = Offset(safeLeftPx + safeW * (if (isLandscape) 0.925f else 0.810f), safeTopPx + safeH * (if (isLandscape) 0.700f else 0.745f))
             selectC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.075f else 0.335f), safeTopPx + safeH * (if (isLandscape) 0.905f else 0.920f))
             startC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.925f else 0.665f), safeTopPx + safeH * (if (isLandscape) 0.905f else 0.920f))
-            lC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.075f else 0.190f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.565f))
-            rC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.925f else 0.810f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.565f))
-            cPos = Offset(safeLeftPx + safeW * (if (isLandscape) 0.925f else 0.820f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.585f))
+            lC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.075f else 0.190f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.560f))
+            rC = Offset(safeLeftPx + safeW * (if (isLandscape) 0.925f else 0.810f), safeTopPx + safeH * (if (isLandscape) 0.340f else 0.560f))
+            cPos = Offset(safeLeftPx + safeW * (if (isLandscape) 0.865f else 0.580f), safeTopPx + safeH * (if (isLandscape) 0.480f else 0.610f))
             pwrC = selectC
             shkC = startC
         }
@@ -391,12 +391,12 @@ fun computeOverlayControlRects(
         rawTurboB.y.coerceIn(safeTopPx + turboBR + 8f, (h - safeBottomPx - turboBR - 8f).coerceAtLeast(safeTopPx + turboBR + 8f)),
     )
 
-    // Keep C clear of Turbo A / Turbo B on Pokemon Mini if both are visible
+    // Keep C clear of Turbo A / Turbo B on 3DO / Pokemon Mini if both are visible
     val clampedC = Offset(
         cPos.x.coerceIn(safeLeftPx + btnCR + 8f, (w - safeRightPx - btnCR - 8f).coerceAtLeast(safeLeftPx + btnCR + 8f)),
         cPos.y.coerceIn(safeTopPx + btnCR + 8f, (h - safeBottomPx - btnCR - 8f).coerceAtLeast(safeTopPx + btnCR + 8f)),
     )
-    val finalC = if (isPokemonMini && profile.showTurboButtons && !isLandscape) {
+    val finalC = if (profile.showTurboButtons && !isLandscape) {
         val minYAllowed = minOf(turboA.y - turboAR, turboB.y - turboBR) - btnCR - 10f
         if (clampedC.y + btnCR > turboA.y - turboAR - 4f && clampedC.x + btnCR > turboB.x - turboBR - 4f) {
             clampedC.copy(y = minYAllowed.coerceAtLeast(safeTopPx + btnCR + 8f))
@@ -833,11 +833,11 @@ fun VirtualGamepadOverlay(
             fun insideRect(c: Offset, rw: Float, rh: Float): Boolean {
                 return abs(pt.x - c.x) <= rw * 0.60f && abs(pt.y - c.y) <= rh * 0.85f
             }
+            if (profile.showABButtons) {
+                val cHitR2 = (rects.btnCRadius * 1.18f) * (rects.btnCRadius * 1.18f)
+                if (distSqTo(rects.btnCCenter) <= cHitR2) return NativeCore.KEY_C
+            }
             if (isPokemonMini) {
-                if (profile.showABButtons) {
-                    val cHitR2 = (rects.btnCRadius * 1.18f) * (rects.btnCRadius * 1.18f)
-                    if (distSqTo(rects.btnCCenter) <= cHitR2) return NativeCore.KEY_C
-                }
                 if (profile.showStartSelect) {
                     if (insideRect(rects.powerCenter, rects.powerW, rects.powerH)) return NativeCore.KEY_POWER
                     if (insideRect(rects.shakeCenter, rects.shakeW, rects.shakeH)) return NativeCore.KEY_SHAKE
@@ -1209,20 +1209,21 @@ fun VirtualGamepadOverlay(
                 )
             }
 
+            if (profile.showABButtons) {
+                ConcaveCircleButton(
+                    label = "C",
+                    center = rects.btnCCenter,
+                    radius = rects.btnCRadius,
+                    topColor = style.shoulderTop,
+                    bottomColor = style.shoulderBottom,
+                    borderGlow = style.glow,
+                    textColor = style.labelColor,
+                    keyBit = NativeCore.KEY_C,
+                    touchMaskProvider = touchMaskProvider,
+                )
+            }
+
             if (isPokemonMini) {
-                if (profile.showABButtons) {
-                    ConcaveCircleButton(
-                        label = "C",
-                        center = rects.btnCCenter,
-                        radius = rects.btnCRadius,
-                        topColor = style.shoulderTop,
-                        bottomColor = style.shoulderBottom,
-                        borderGlow = style.glow,
-                        textColor = style.labelColor,
-                        keyBit = NativeCore.KEY_C,
-                        touchMaskProvider = touchMaskProvider,
-                    )
-                }
                 if (profile.showStartSelect) {
                     PillButton(
                         label = "PWR",
@@ -1252,7 +1253,7 @@ fun VirtualGamepadOverlay(
             } else {
                 if (profile.showStartSelect) {
                     PillButton(
-                        label = "SELECT",
+                        label = "X",
                         center = rects.selectCenter,
                         widthPx = rects.selectW,
                         heightPx = rects.selectH,
@@ -1264,7 +1265,7 @@ fun VirtualGamepadOverlay(
                         touchMaskProvider = touchMaskProvider,
                     )
                     PillButton(
-                        label = "START",
+                        label = "P",
                         center = rects.startCenter,
                         widthPx = rects.startW,
                         heightPx = rects.startH,
