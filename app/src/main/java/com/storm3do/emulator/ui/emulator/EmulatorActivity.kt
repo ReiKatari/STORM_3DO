@@ -126,7 +126,7 @@ import androidx.compose.animation.core.tween
 class EmulatorActivity : AppCompatActivity(), SensorEventListener {
     companion object {
         const val EXTRA_ROM_JSON = "extra_rom_json"
-        private const val FRAME_DURATION_NS = 16_742_706L // 59.7275 Hz exact GB/GBA refresh
+        private const val FRAME_DURATION_NS = 16_666_667L // 60 Hz Panasonic 3DO NTSC refresh
     }
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -248,8 +248,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
     private var raBannerJob: Job? = null
     private var raUnlockToastJob: Job? = null
     private var raMeasuredPillJob: Job? = null
-    private val videoWidthState = androidx.compose.runtime.mutableIntStateOf(240)
-    private val videoHeightState = androidx.compose.runtime.mutableIntStateOf(160)
+    private val videoWidthState = androidx.compose.runtime.mutableIntStateOf(320)
+    private val videoHeightState = androidx.compose.runtime.mutableIntStateOf(240)
     private val fpsValueState = androidx.compose.runtime.mutableIntStateOf(60)
 
     private val patchPickerLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -304,16 +304,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
             return
         }
         activeSystem = rom.consoleSystem
-        videoWidthState.intValue = when (activeSystem) {
-            ConsoleSystem.GBA -> 240
-            ConsoleSystem.POKEMON_MINI -> 96
-            else -> 160
-        }
-        videoHeightState.intValue = when (activeSystem) {
-            ConsoleSystem.GBA -> 160
-            ConsoleSystem.POKEMON_MINI -> 64
-            else -> 144
-        }
+        videoWidthState.intValue = 320
+        videoHeightState.intValue = 240
 
         ShaderRepository.ensureExtracted(this)
         shaderSource = runCatching {
@@ -1658,7 +1650,10 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
             cfg.audioHighpassMode, cfg.audioInterpMode,
             cfg.channelVolumes.toFloatArray(), cfg.masterVolume,
             effRunAhead, effRewindEnabled, cfg.rewindBufferMb, cfg.rewindInterval,
-            cfg.biosGbPath, cfg.biosGbcPath, cfg.biosGbaPath, cfg.biosSgbPath,
+            cfg.biosGbPath.ifBlank { StormUserStorage.resolveSubdir(this, "bios").absolutePath },
+            cfg.biosGbcPath.ifBlank { StormUserStorage.resolveSubdir(this, "bios").absolutePath },
+            cfg.biosGbaPath.ifBlank { StormUserStorage.resolveSubdir(this, "bios").absolutePath },
+            cfg.biosSgbPath.ifBlank { StormUserStorage.resolveSubdir(this, "bios").absolutePath },
             cfg.skipBiosIntro, cfg.dynamicRateControl, cfg.drcMaxSkew,
         )
         NativeCore.nativeSetPokemonMiniConfig(h, cfg.biosMinPath, cfg.pokeminiPaletteIndex)
@@ -1757,8 +1752,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                 }
                 val wh = IntArray(2)
                 NativeCore.nativeGetVideoInfo(nativeHandle, wh)
-                val w = wh[0].coerceAtLeast(160)
-                val h = wh[1].coerceAtLeast(144)
+                val w = if (wh[0] > 0) wh[0] else 320
+                val h = if (wh[1] > 0) wh[1] else 240
                 val px = IntArray(w * h)
                 if (NativeCore.nativeCopyFrame(nativeHandle, px, w, NativeCore.PIXEL_FORMAT_RGBA8888) == 0) {
                     for (i in px.indices) {
@@ -1785,8 +1780,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
             if (nativeHandle == 0L) return@withLock null
             val wh = IntArray(2)
             NativeCore.nativeGetVideoInfo(nativeHandle, wh)
-            val w = wh[0].coerceAtLeast(160)
-            val h = wh[1].coerceAtLeast(144)
+            val w = if (wh[0] > 0) wh[0] else 320
+            val h = if (wh[1] > 0) wh[1] else 240
             val px = IntArray(w * h)
             if (NativeCore.nativeCopyFrame(nativeHandle, px, w, NativeCore.PIXEL_FORMAT_RGBA8888) != 0) {
                 return@withLock null
@@ -1812,8 +1807,8 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
             if (nativeHandle == 0L) return
             val wh = IntArray(2)
             NativeCore.nativeGetVideoInfo(nativeHandle, wh)
-            val w = wh[0].coerceAtLeast(160)
-            val h = wh[1].coerceAtLeast(144)
+            val w = if (wh[0] > 0) wh[0] else 320
+            val h = if (wh[1] > 0) wh[1] else 240
             val px = IntArray(w * h)
             if (NativeCore.nativeCopyFrame(nativeHandle, px, w, NativeCore.PIXEL_FORMAT_RGBA8888) == 0) {
                 for (i in px.indices) {

@@ -57,7 +57,8 @@ public readonly record struct ThreeDoFrameMetrics(
 /// </summary>
 public sealed unsafe class ThreeDoEmulatorSession : IDisposable
 {
-    public const double NominalGbaFps = 59.7275;
+    public const double Nominal3doFps = 60.0;
+    public const double NominalGbaFps = Nominal3doFps;
     public const int SavestateSlotCount = 10;
 
     private readonly object _coreLock = new();
@@ -96,10 +97,10 @@ public sealed unsafe class ThreeDoEmulatorSession : IDisposable
     private bool _fastForwardActive;
     private volatile bool _muteAudioOnFastForward;
 
-    private byte[] _frameBgra = new byte[240 * 160 * 4];
-    private byte[] _prevFrameBgra = new byte[240 * 160 * 4];
-    private int _frameWidth = 240;
-    private int _frameHeight = 160;
+    private byte[] _frameBgra = new byte[320 * 240 * 4];
+    private byte[] _prevFrameBgra = new byte[320 * 240 * 4];
+    private int _frameWidth = 320;
+    private int _frameHeight = 240;
     private float _targetFps = (float)NominalGbaFps;
     private long _frameCounter;
     private long _frameSeq;

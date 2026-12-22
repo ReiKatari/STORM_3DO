@@ -9,7 +9,7 @@
 
 > Флагманский кроссплатформенный эмулятор Panasonic 3DO Interactive Multiplayer для Android и Windows x64 на базе STORM CORE (Opera / FreeDO) с поддержкой CHD, 20 3D-скинами, RetroAchievements и единой папкой хранения.
 
-**Версия:** `1.0.3` | **GitHub:** [STORM_3DO](https://github.com/ReiKatari/STORM_3DO) | **Релизы:** [Релиз 1.0.3](https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.3) | **STORM GAMES WORLD:** [Страница программы](https://stormgamesworld.ru/programs?repo=STORM_3DO) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
+**Версия:** `1.0.4` | **GitHub:** [STORM_3DO](https://github.com/ReiKatari/STORM_3DO) | **Релизы:** [Релиз 1.0.4](https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.4) | **STORM GAMES WORLD:** [Страница программы](https://stormgamesworld.ru/programs?repo=STORM_3DO) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
 ## О проекте
 
@@ -37,9 +37,9 @@
 
 | Файл релиза | Платформа | Описание |
 | --- | --- | --- |
-| `STORM_3DO_1.0.3.apk` | Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Подписанный APK с ядром Opera, 20 3D-скинами, `/storage/emulated/0/STORM 3DO/` и 12 языками |
-| `STORM_3DO_1.0.3_Windows.zip` | Windows 10/11 (x64) | Портативная сборка `STORM 3DO.exe` + `storm_3do_core.dll` |
-| `STORM_3DO_1.0.3_Setup.exe` | Windows 10/11 (x64) | Установщик `STORM INSTALLER` с подписью `STORM TEAM` и чистым удалением |
+| `STORM_3DO_1.0.4.apk` | Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Подписанный APK с ядром Opera, 20 3D-скинами, `/storage/emulated/0/STORM 3DO/` и 12 языками |
+| `STORM_3DO_1.0.4_Windows.zip` | Windows 10/11 (x64) | Портативная сборка `STORM 3DO.exe` + `storm_3do_core.dll` |
+| `STORM_3DO_1.0.4_Setup.exe` | Windows 10/11 (x64) | Установщик `STORM INSTALLER` с подписью `STORM TEAM` и чистым удалением |
 
 ## Ключевые возможности
 

@@ -1362,32 +1362,32 @@ private fun LibraryPlatformDropdown(
             com.storm3do.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.GB,
                 label = com.storm3do.emulator.model.ConsoleSystem.GB.label,
-                iconRes = R.drawable.ic_plat_gb,
+                iconRes = R.drawable.ic_plat_3do,
             ),
             com.storm3do.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.SGB,
                 label = com.storm3do.emulator.model.ConsoleSystem.SGB.label,
-                iconRes = R.drawable.ic_plat_sgb,
+                iconRes = R.drawable.ic_plat_3do_fz10,
             ),
             com.storm3do.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.ANALOGUE_POCKET,
                 label = com.storm3do.emulator.model.ConsoleSystem.ANALOGUE_POCKET.label,
-                iconRes = R.drawable.ic_plat_analogue_pocket,
+                iconRes = R.drawable.ic_plat_3do_goldstar,
             ),
             com.storm3do.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.GBC,
                 label = com.storm3do.emulator.model.ConsoleSystem.GBC.label,
-                iconRes = R.drawable.ic_plat_gbc,
+                iconRes = R.drawable.ic_plat_panasonic_m2,
             ),
             com.storm3do.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.GBA,
                 label = com.storm3do.emulator.model.ConsoleSystem.GBA.label,
-                iconRes = R.drawable.ic_plat_gba,
+                iconRes = R.drawable.ic_plat_konami_m2,
             ),
             com.storm3do.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.POKEMON_MINI,
                 label = com.storm3do.emulator.model.ConsoleSystem.POKEMON_MINI.label,
-                iconRes = R.drawable.ic_plat_pokemon_mini,
+                iconRes = R.drawable.ic_plat_atari_3do_proto,
             ),
         )
     }

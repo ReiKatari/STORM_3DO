@@ -1553,12 +1553,12 @@ val POKEMINI_PALETTE_RES_IDS: List<Int> = listOf(
 
 fun platformIconRes(system: ConsoleSystem?): Int = when (system) {
     null -> R.drawable.ic_plat_all
-    ConsoleSystem.GB -> R.drawable.ic_plat_gb
-    ConsoleSystem.SGB -> R.drawable.ic_plat_sgb
-    ConsoleSystem.ANALOGUE_POCKET -> R.drawable.ic_plat_analogue_pocket
-    ConsoleSystem.GBC -> R.drawable.ic_plat_gbc
-    ConsoleSystem.GBA -> R.drawable.ic_plat_gba
-    ConsoleSystem.POKEMON_MINI -> R.drawable.ic_plat_pokemon_mini
+    ConsoleSystem.GB -> R.drawable.ic_plat_3do
+    ConsoleSystem.SGB -> R.drawable.ic_plat_3do_fz10
+    ConsoleSystem.ANALOGUE_POCKET -> R.drawable.ic_plat_3do_goldstar
+    ConsoleSystem.GBC -> R.drawable.ic_plat_panasonic_m2
+    ConsoleSystem.GBA -> R.drawable.ic_plat_konami_m2
+    ConsoleSystem.POKEMON_MINI -> R.drawable.ic_plat_atari_3do_proto
 }
 
 data class StormDropdownItem<T>(

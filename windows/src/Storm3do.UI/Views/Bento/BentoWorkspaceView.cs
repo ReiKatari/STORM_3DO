@@ -327,12 +327,12 @@ public class BentoWorkspaceView : Grid
         var items = new List<BitmapHelper.IconDropdownItem>
         {
             new((int)WorkspaceFilterKind.All, ThreeDoLoc.T("FilterAllPlatforms"), "ic_plat_all"),
-            new((int)WorkspaceFilterKind.Gb, StormPlatform.Gb.GetDisplayName(), "ic_plat_gb"),
-            new((int)WorkspaceFilterKind.Sgb, StormPlatform.Sgb.GetDisplayName(), "ic_plat_sgb"),
-            new((int)WorkspaceFilterKind.AnaloguePocket, StormPlatform.AnaloguePocket.GetDisplayName(), "ic_plat_analogue_pocket"),
-            new((int)WorkspaceFilterKind.Gbc, StormPlatform.Gbc.GetDisplayName(), "ic_plat_gbc"),
-            new((int)WorkspaceFilterKind.Gba, StormPlatform.Gba.GetDisplayName(), "ic_plat_gba"),
-            new((int)WorkspaceFilterKind.Mini, StormPlatform.PokemonMini.GetDisplayName(), "ic_plat_pokemon_mini"),
+            new((int)WorkspaceFilterKind.Gb, StormPlatform.Gb.GetDisplayName(), "ic_plat_3do"),
+            new((int)WorkspaceFilterKind.Sgb, StormPlatform.Sgb.GetDisplayName(), "ic_plat_3do_fz10"),
+            new((int)WorkspaceFilterKind.AnaloguePocket, StormPlatform.AnaloguePocket.GetDisplayName(), "ic_plat_3do_goldstar"),
+            new((int)WorkspaceFilterKind.Gbc, StormPlatform.Gbc.GetDisplayName(), "ic_plat_panasonic_m2"),
+            new((int)WorkspaceFilterKind.Gba, StormPlatform.Gba.GetDisplayName(), "ic_plat_konami_m2"),
+            new((int)WorkspaceFilterKind.Mini, StormPlatform.PokemonMini.GetDisplayName(), "ic_plat_atari_3do_proto"),
         };
         int curKey = _activeWorkspaceFilter is WorkspaceFilterKind.Gb or WorkspaceFilterKind.Sgb or WorkspaceFilterKind.AnaloguePocket or WorkspaceFilterKind.Gbc or WorkspaceFilterKind.Gba or WorkspaceFilterKind.Mini
             ? (int)_activeWorkspaceFilter

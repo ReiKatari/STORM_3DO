@@ -52,12 +52,12 @@ public class ThreeDoSkinAndOverlayViews : Grid
         _tabsRow = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         _tabsRow.Children.Add(BitmapHelper.CreateIconDropdown(
         [
-            new(0, StormPlatform.Gb.GetDisplayName(), "ic_plat_gb"),
-            new(4, StormPlatform.Sgb.GetDisplayName(), "ic_plat_sgb"),
-            new(5, StormPlatform.AnaloguePocket.GetDisplayName(), "ic_plat_analogue_pocket"),
-            new(1, StormPlatform.Gbc.GetDisplayName(), "ic_plat_gbc"),
-            new(2, StormPlatform.Gba.GetDisplayName(), "ic_plat_gba"),
-            new(3, StormPlatform.PokemonMini.GetDisplayName(), "ic_plat_pokemon_mini"),
+            new(0, StormPlatform.Gb.GetDisplayName(), "ic_plat_3do"),
+            new(4, StormPlatform.Sgb.GetDisplayName(), "ic_plat_3do_fz10"),
+            new(5, StormPlatform.AnaloguePocket.GetDisplayName(), "ic_plat_3do_goldstar"),
+            new(1, StormPlatform.Gbc.GetDisplayName(), "ic_plat_panasonic_m2"),
+            new(2, StormPlatform.Gba.GetDisplayName(), "ic_plat_konami_m2"),
+            new(3, StormPlatform.PokemonMini.GetDisplayName(), "ic_plat_atari_3do_proto"),
         ], _selectedSystemTab, idx =>
         {
             _selectedSystemTab = idx;

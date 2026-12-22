@@ -529,7 +529,7 @@
     <string name="retry">Повторить</string>
     <string name="no_roms_found">Игры не найдены</string>
     <string name="sgw_store_title">STORM GAMES WORLD</string>
-    <string name="sgw_store_subtitle">Каталог игр GB / GBC / GBA и русификации</string>
+    <string name="sgw_store_subtitle">Каталог игр Panasonic 3DO и русификации</string>
     <string name="sgw_tab_translations">Переводы</string>
     <string name="sgw_tab_updates">Обновления (%1$d)</string>
     <string name="sgw_downloading_status">Скачивание ROM</string>

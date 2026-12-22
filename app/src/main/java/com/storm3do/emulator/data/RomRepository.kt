@@ -32,6 +32,7 @@ object RomRepository {
     private val ARCHIVE_EXTENSIONS = setOf("zip", "7z")
     private val GENERIC_ROM_BASENAMES = setOf("disc", "disk", "game", "rom", "cdrom", "track01", "track 01", "image", "data")
     private val AUTO_DISCOVERY_SUBDIRS = listOf(
+        "CONSOLES/Panasonic 3DO Interactive Multiplayer",
         "CONSOLES/Panasonic 3DO",
         "CONSOLES/3DO",
         "CONSOLES/Panasonic M2",
@@ -291,7 +292,7 @@ object RomRepository {
             }.getOrNull()
             else -> null
         }?.trim()
-        return if (!parent.isNullOrBlank() && parent.lowercase() !in setOf("roms", "3do", "panasonic 3do", "download", "downloads")) {
+        return if (!parent.isNullOrBlank() && parent.lowercase() !in setOf("roms", "3do", "panasonic 3do", "panasonic 3do interactive multiplayer", "download", "downloads")) {
             parent
         } else {
             rawTitle.ifBlank { base }
@@ -350,8 +351,75 @@ object RomRepository {
     }
 
     fun resolveFileName(context: Context, uri: Uri): String {
-        DocumentFile.fromSingleUri(context, uri)?.name?.let { return it }
+        DocumentFile.fromSingleUri(context, uri)?.name?.takeIf { it.isNotBlank() }?.let { return it }
+        runCatching {
+            context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                if (c.moveToFirst()) {
+                    val idx = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                    if (idx >= 0) c.getString(idx)?.takeIf { it.isNotBlank() }?.let { return it }
+                }
+            }
+        }
         return uri.lastPathSegment?.substringAfterLast('/') ?: "game.chd"
+    }
+
+    private fun extractArchiveToDir(context: Context, uri: Uri, ext: String, targetDir: File): File? {
+        targetDir.mkdirs()
+        val extracted = mutableListOf<File>()
+        if (ext == "zip") {
+            context.contentResolver.openInputStream(uri)?.use { stream ->
+                ZipInputStream(stream.buffered()).use { zis ->
+                    while (true) {
+                        val entry = zis.nextEntry ?: break
+                        if (entry.isDirectory) continue
+                        val baseName = entry.name.replace('\\', '/').substringAfterLast('/').trim()
+                        val eExt = baseName.substringAfterLast('.', "").lowercase()
+                        if (eExt in ROM_EXTENSIONS && baseName.isNotBlank()) {
+                            val outFile = File(targetDir, baseName.replace(Regex("[\\\\/:*?\"<>|]"), "_"))
+                            FileOutputStream(outFile, false).use { out ->
+                                zis.copyTo(out, bufferSize = 65536)
+                                out.flush()
+                            }
+                            if (outFile.length() > 0L) extracted.add(outFile)
+                        }
+                    }
+                }
+            }
+        } else if (ext == "7z") {
+            val tmpArchive = File.createTempFile("storm_3do_", ".7z", context.cacheDir)
+            try {
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    FileOutputStream(tmpArchive, false).use { output ->
+                        input.copyTo(output, bufferSize = 65536)
+                        output.flush()
+                    }
+                } ?: return null
+                SevenZFile.builder().setFile(tmpArchive).get().use { sz ->
+                    while (true) {
+                        val entry = sz.nextEntry ?: break
+                        if (entry.isDirectory) continue
+                        val baseName = entry.name.replace('\\', '/').substringAfterLast('/').trim()
+                        val eExt = baseName.substringAfterLast('.', "").lowercase()
+                        if (eExt in ROM_EXTENSIONS && baseName.isNotBlank()) {
+                            val outFile = File(targetDir, baseName.replace(Regex("[\\\\/:*?\"<>|]"), "_"))
+                            sz.getInputStream(entry).use { input ->
+                                FileOutputStream(outFile, false).use { out ->
+                                    input.copyTo(out, bufferSize = 65536)
+                                    out.flush()
+                                }
+                            }
+                            if (outFile.length() > 0L) extracted.add(outFile)
+                        }
+                    }
+                }
+            } finally {
+                tmpArchive.delete()
+            }
+        }
+        return extracted.firstOrNull { it.extension.equals("cue", ignoreCase = true) }
+            ?: extracted.firstOrNull { it.extension.equals("chd", ignoreCase = true) }
+            ?: extracted.firstOrNull { it.extension.equals("iso", ignoreCase = true) }
+            ?: extracted.firstOrNull()
     }
 
     suspend fun materializeRomToCache(context: Context, rom: RomEntry): File? = withContext(Dispatchers.IO) {
@@ -360,13 +428,49 @@ object RomRepository {
         }
         val uri = Uri.parse(rom.uriString)
         val ext = rom.fileName.substringAfterLast('.', "").lowercase()
-        val pair = runCatching { extractRomBytes(context, uri, rom.fileName, ext) }.getOrNull() ?: return@withContext null
-        val (bytes, innerName) = pair
+        if (ext !in ARCHIVE_EXTENSIONS) {
+            if (uri.scheme == "file" || uri.scheme == null) {
+                val direct = uri.path?.let(::File)
+                if (direct != null && direct.isFile && direct.canRead()) {
+                    return@withContext direct
+                }
+            }
+            val physKey = resolvePhysicalPathKey(context, rom.uriString)
+            if (physKey != null) {
+                val physFile = File(physKey)
+                if (physFile.isFile && physFile.canRead()) {
+                    return@withContext physFile
+                }
+            }
+            val cacheDir = File(context.cacheDir, "active_roms").apply { mkdirs() }
+            val safeName = rom.fileName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+            val outFile = File(cacheDir, safeName)
+            if (outFile.isFile && rom.romSize > 0L && outFile.length() == rom.romSize) {
+                return@withContext outFile
+            }
+            return@withContext runCatching {
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    FileOutputStream(outFile, false).use { output ->
+                        input.copyTo(output, bufferSize = 65536)
+                        output.flush()
+                    }
+                } ?: return@withContext null
+                outFile.takeIf { it.isFile && it.length() > 0L }
+            }.getOrNull()
+        }
         val cacheDir = File(context.cacheDir, "active_roms").apply { mkdirs() }
-        val safeName = innerName.replace(Regex("[^A-Za-z0-9._-]"), "_")
-        val outFile = File(cacheDir, safeName)
-        FileOutputStream(outFile).use { it.write(bytes) }
-        outFile
+        val keyDir = File(cacheDir, "arc_${getRomStorageKey(rom)}")
+        val existingPrimary = keyDir.listFiles()?.let { files ->
+            files.firstOrNull { it.isFile && it.extension.equals("cue", ignoreCase = true) }
+                ?: files.firstOrNull { it.isFile && it.extension.equals("chd", ignoreCase = true) }
+                ?: files.firstOrNull { it.isFile && it.extension.equals("iso", ignoreCase = true) }
+                ?: files.firstOrNull { it.isFile && it.extension.lowercase() in ROM_EXTENSIONS }
+        }
+        if (existingPrimary != null && existingPrimary.length() > 0L) {
+            return@withContext existingPrimary
+        }
+        keyDir.deleteRecursively()
+        runCatching { extractArchiveToDir(context, uri, ext, keyDir) }.getOrNull()
     }
 
     private suspend fun materializeCloudSgwRom(context: Context, rom: RomEntry): File? {
@@ -420,16 +524,28 @@ object RomRepository {
 
         val resolvedName = outcome.suggestedFileName?.takeIf { it.isNotBlank() } ?: rom.fileName
         val ext = resolvedName.substringAfterLast('.', "").lowercase()
-        val pair = runCatching {
-            extractRomBytes(context, Uri.fromFile(partFile), resolvedName, ext)
-        }.getOrNull()
-        partFile.delete()
-        if (pair == null) return null
-
-        val (bytes, innerName) = pair
-        val safeInner = innerName.replace(Regex("[^A-Za-z0-9._-]"), "_")
-        val outFile = File(cacheDir, "${cacheKey}_${safeInner}")
-        FileOutputStream(outFile).use { it.write(bytes) }
+        val outFile = if (ext in ARCHIVE_EXTENSIONS) {
+            val arcDir = File(cacheDir, "${cacheKey}_arc").apply { deleteRecursively() }
+            val extracted = runCatching {
+                extractArchiveToDir(context, Uri.fromFile(partFile), ext, arcDir)
+            }.getOrNull()
+            partFile.delete()
+            extracted ?: return null
+        } else {
+            val safeInner = resolvedName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+            val target = File(cacheDir, "${cacheKey}_${safeInner}")
+            if (target.exists()) target.delete()
+            if (!partFile.renameTo(target)) {
+                partFile.inputStream().use { input ->
+                    FileOutputStream(target, false).use { out ->
+                        input.copyTo(out, bufferSize = 65536)
+                        out.flush()
+                    }
+                }
+                partFile.delete()
+            }
+            target
+        }
         runCatching { outFile.setLastModified(System.currentTimeMillis()) }
         trimSgwStreamCache(cacheDir, protectedFile = outFile)
         return outFile
@@ -495,16 +611,27 @@ object RomRepository {
         }.getOrNull()
     }
 
+    private fun readUpTo(stream: java.io.InputStream, maxBytes: Int = 131072): ByteArray {
+        val buf = ByteArray(maxBytes)
+        var off = 0
+        while (off < maxBytes) {
+            val n = stream.read(buf, off, maxBytes - off)
+            if (n <= 0) break
+            off += n
+        }
+        return if (off == buf.size) buf else buf.copyOf(off)
+    }
+
     private fun extractRomBytes(context: Context, uri: Uri, name: String, ext: String): Pair<ByteArray, String>? {
         if (ext == "zip") {
             context.contentResolver.openInputStream(uri)?.use { stream ->
-                ZipInputStream(stream).use { zis ->
+                ZipInputStream(stream.buffered()).use { zis ->
                     while (true) {
                         val entry = zis.nextEntry ?: break
                         if (entry.isDirectory) continue
                         val eExt = entry.name.substringAfterLast('.', "").lowercase()
                         if (eExt in ROM_EXTENSIONS) {
-                            return zis.readBytes() to entry.name.substringAfterLast('/')
+                            return readUpTo(zis) to entry.name.substringAfterLast('/')
                         }
                     }
                 }
@@ -516,7 +643,10 @@ object RomRepository {
             val tmpArchive = File.createTempFile("storm_3do_", ".7z", context.cacheDir)
             try {
                 context.contentResolver.openInputStream(uri)?.use { input ->
-                    FileOutputStream(tmpArchive).use { output -> input.copyTo(output) }
+                    FileOutputStream(tmpArchive, false).use { output ->
+                        input.copyTo(output, bufferSize = 65536)
+                        output.flush()
+                    }
                 } ?: return null
                 SevenZFile.builder().setFile(tmpArchive).get().use { sz ->
                     while (true) {
@@ -524,14 +654,8 @@ object RomRepository {
                         if (entry.isDirectory) continue
                         val eExt = entry.name.substringAfterLast('.', "").lowercase()
                         if (eExt in ROM_EXTENSIONS) {
-                            val bytes = ByteArray(entry.size.toInt())
-                            var offset = 0
-                            while (offset < bytes.size) {
-                                val rd = sz.read(bytes, offset, bytes.size - offset)
-                                if (rd <= 0) break
-                                offset += rd
-                            }
-                            return bytes to entry.name.substringAfterLast('/')
+                            val header = sz.getInputStream(entry).use { readUpTo(it) }
+                            return header to entry.name.substringAfterLast('/')
                         }
                     }
                 }
@@ -541,7 +665,7 @@ object RomRepository {
             return null
         }
 
-        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return null
+        val bytes = context.contentResolver.openInputStream(uri)?.use { readUpTo(it) } ?: return null
         return bytes to name
     }
 

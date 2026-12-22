@@ -529,7 +529,7 @@
     <string name="retry">Retry</string>
     <string name="no_roms_found">No ROMs found</string>
     <string name="sgw_store_title">STORM GAMES WORLD</string>
-    <string name="sgw_store_subtitle">GB, GBC and GBA catalog and Russian translations</string>
+    <string name="sgw_store_subtitle">Panasonic 3DO catalog and Russian translations</string>
     <string name="sgw_tab_translations">Translations</string>
     <string name="sgw_tab_updates">Updates (%1$d)</string>
     <string name="sgw_downloading_status">Downloading ROM</string>

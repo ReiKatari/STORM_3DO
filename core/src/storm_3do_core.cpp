@@ -12,6 +12,14 @@
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
+#if defined(ANDROID)
+#include <android/log.h>
+#endif
+#if defined(__ARM_NEON) || defined(__aarch64__)
+#include <arm_neon.h>
+#elif defined(__SSE2__) || defined(_M_X64) || defined(__x86_64__)
+#include <emmintrin.h>
+#endif
 #include <fstream>
 #include <mutex>
 #include <string>
@@ -47,8 +55,10 @@ struct Storm3doContext {
     uint32_t pad_masks[2] = {0, 0};
 
     std::string loaded_path;
+    std::string rom_dir;
     std::string system_dir;
     std::string save_dir;
+    std::string active_bios_name;
     std::vector<uint8_t> temp_rom_buf;
     std::vector<uint32_t> frame_rgba;
     std::vector<uint32_t> upscale_scratch;
@@ -147,7 +157,23 @@ uint32_t compute_fast_crc32_file(const char* path, uint32_t size) {
     return out != 0u ? out : 0x3D000001u;
 }
 
-void opera_log_cb(enum retro_log_level, const char*, ...) {}
+void opera_log_cb(enum retro_log_level level, const char* fmt, ...) {
+#if defined(ANDROID)
+    if (!fmt) return;
+    char buf[512];
+    va_list ap;
+    va_start(ap, fmt);
+    std::vsnprintf(buf, sizeof(buf), fmt, ap);
+    va_end(ap);
+    const int prio = (level == RETRO_LOG_ERROR) ? ANDROID_LOG_ERROR
+        : (level == RETRO_LOG_WARN) ? ANDROID_LOG_WARN
+        : ANDROID_LOG_INFO;
+    __android_log_print(prio, "Storm3doOpera", "%s", buf);
+#else
+    (void)level;
+    (void)fmt;
+#endif
+}
 
 bool opera_env_cb(unsigned cmd, void* data) {
     Storm3doContext* ctx = g_active_ctx;
@@ -187,7 +213,9 @@ bool opera_env_cb(unsigned cmd, void* data) {
             auto* var = static_cast<struct retro_variable*>(data);
             if (!var->key) return false;
             if (std::strcmp(var->key, "opera_bios") == 0) {
-                var->value = "panafz10.bin";
+                static thread_local std::string bios_cache;
+                bios_cache = (ctx && !ctx->active_bios_name.empty()) ? ctx->active_bios_name : "opera-boot-internal";
+                var->value = bios_cache.c_str();
                 return true;
             }
             if (std::strcmp(var->key, "opera_region") == 0) {
@@ -254,33 +282,69 @@ void opera_video_cb(const void* data, unsigned width, unsigned height, size_t pi
     ctx->frame_h = static_cast<int>(height);
 
     const auto* src_bytes = static_cast<const uint8_t*>(data);
-    for (unsigned y = 0; y < height; ++y) {
-        uint32_t* dst = ctx->frame_rgba.data() + static_cast<size_t>(y) * width;
-        if (ctx->pixel_format == RETRO_PIXEL_FORMAT_XRGB8888) {
-            const auto* src = reinterpret_cast<const uint32_t*>(src_bytes + y * pitch);
-            for (unsigned x = 0; x < width; ++x) {
+    if (ctx->pixel_format == RETRO_PIXEL_FORMAT_XRGB8888) {
+        const int iw = static_cast<int>(width);
+        const int ih = static_cast<int>(height);
+        for (int y = 0; y < ih; ++y) {
+            const auto* src = reinterpret_cast<const uint32_t*>(src_bytes + static_cast<size_t>(y) * pitch);
+            uint32_t* dst = ctx->frame_rgba.data() + static_cast<size_t>(y) * iw;
+            int x = 0;
+#if defined(__ARM_NEON) || defined(__aarch64__)
+            const uint8x16_t opaque = vdupq_n_u8(0xFFu);
+            for (; x + 16 <= iw; x += 16) {
+                uint8x16x4_t px = vld4q_u8(reinterpret_cast<const uint8_t*>(src + x));
+                const uint8x16_t tmp = px.val[0];
+                px.val[0] = px.val[2];
+                px.val[2] = tmp;
+                px.val[3] = opaque;
+                vst4q_u8(reinterpret_cast<uint8_t*>(dst + x), px);
+            }
+#elif defined(__SSE2__) || defined(_M_X64) || defined(__x86_64__)
+            const __m128i mask_r = _mm_set1_epi32(0x000000FF);
+            const __m128i mask_g = _mm_set1_epi32(0x0000FF00);
+            const __m128i mask_b = _mm_set1_epi32(0x00FF0000);
+            const __m128i mask_a = _mm_set1_epi32(static_cast<int>(0xFF000000u));
+            for (; x + 4 <= iw; x += 4) {
+                const __m128i v = _mm_loadu_si128(reinterpret_cast<const __m128i*>(src + x));
+                const __m128i r_to_b = _mm_slli_epi32(_mm_and_si128(v, mask_r), 16);
+                const __m128i b_to_r = _mm_srli_epi32(_mm_and_si128(v, mask_b), 16);
+                const __m128i g_keep = _mm_and_si128(v, mask_g);
+                _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + x),
+                                 _mm_or_si128(_mm_or_si128(mask_a, g_keep), _mm_or_si128(r_to_b, b_to_r)));
+            }
+#endif
+            for (; x < iw; ++x) {
                 const uint32_t p = src[x];
-                const uint32_t r = (p >> 16) & 0xFFu;
-                const uint32_t g = (p >> 8) & 0xFFu;
-                const uint32_t b = p & 0xFFu;
-                dst[x] = 0xFF000000u | (b << 16) | (g << 8) | r;
+                dst[x] = 0xFF000000u | ((p & 0xFFu) << 16) | (p & 0x0000FF00u) | ((p >> 16) & 0xFFu);
             }
-        } else if (ctx->pixel_format == RETRO_PIXEL_FORMAT_RGB565) {
+        }
+    } else if (ctx->pixel_format == RETRO_PIXEL_FORMAT_RGB565) {
+        for (unsigned y = 0; y < height; ++y) {
+            uint32_t* dst = ctx->frame_rgba.data() + static_cast<size_t>(y) * width;
             const auto* src = reinterpret_cast<const uint16_t*>(src_bytes + y * pitch);
             for (unsigned x = 0; x < width; ++x) {
                 const uint16_t p = src[x];
-                const uint32_t r = ((p >> 11) & 0x1Fu) * 255u / 31u;
-                const uint32_t g = ((p >> 5) & 0x3Fu) * 255u / 63u;
-                const uint32_t b = (p & 0x1Fu) * 255u / 31u;
+                const uint32_t r5 = (p >> 11) & 0x1Fu;
+                const uint32_t g6 = (p >> 5) & 0x3Fu;
+                const uint32_t b5 = p & 0x1Fu;
+                const uint32_t r = (r5 << 3) | (r5 >> 2);
+                const uint32_t g = (g6 << 2) | (g6 >> 4);
+                const uint32_t b = (b5 << 3) | (b5 >> 2);
                 dst[x] = 0xFF000000u | (b << 16) | (g << 8) | r;
             }
-        } else {
+        }
+    } else {
+        for (unsigned y = 0; y < height; ++y) {
+            uint32_t* dst = ctx->frame_rgba.data() + static_cast<size_t>(y) * width;
             const auto* src = reinterpret_cast<const uint16_t*>(src_bytes + y * pitch);
             for (unsigned x = 0; x < width; ++x) {
                 const uint16_t p = src[x];
-                const uint32_t r = ((p >> 10) & 0x1Fu) * 255u / 31u;
-                const uint32_t g = ((p >> 5) & 0x1Fu) * 255u / 31u;
-                const uint32_t b = (p & 0x1Fu) * 255u / 31u;
+                const uint32_t r5 = (p >> 10) & 0x1Fu;
+                const uint32_t g5 = (p >> 5) & 0x1Fu;
+                const uint32_t b5 = p & 0x1Fu;
+                const uint32_t r = (r5 << 3) | (r5 >> 2);
+                const uint32_t g = (g5 << 3) | (g5 >> 2);
+                const uint32_t b = (b5 << 3) | (b5 >> 2);
                 dst[x] = 0xFF000000u | (b << 16) | (g << 8) | r;
             }
         }
@@ -350,16 +414,59 @@ void sync_av_info(Storm3doContext* ctx) {
     if (av.timing.sample_rate > 8000.0) ctx->source_sample_rate = av.timing.sample_rate;
 }
 
+void resolve_opera_bios(Storm3doContext* ctx) {
+    static constexpr const char* kBiosCandidates[] = {
+        "panafz10.bin",
+        "panafz10-norsa.bin",
+        "panafz1.bin",
+        "panafz10e-anvil.bin",
+        "panafz10e-anvil-norsa.bin",
+        "goldstar.bin",
+        "sanyotry.bin",
+        "panafz1j.bin",
+        "panafz1j-norsa.bin",
+        "3do_arcade_saot.bin",
+    };
+    std::vector<std::string> search_dirs;
+    if (!ctx->system_dir.empty()) search_dirs.push_back(ctx->system_dir);
+    if (!ctx->rom_dir.empty() && ctx->rom_dir != ctx->system_dir) search_dirs.push_back(ctx->rom_dir);
+    search_dirs.push_back("/storage/emulated/0/STORM 3DO/bios");
+    for (const auto& dir : search_dirs) {
+        std::error_code ec;
+        if (!fs::is_directory(dir, ec)) continue;
+        for (const char* name : kBiosCandidates) {
+            fs::path cand = fs::path(dir) / name;
+            std::error_code fec;
+            if (fs::is_regular_file(cand, fec) && fs::file_size(cand, fec) >= 512u * 1024u) {
+                ctx->system_dir = dir;
+                ctx->active_bios_name = name;
+                return;
+            }
+        }
+    }
+    ctx->active_bios_name = "opera-boot-internal";
+}
+
 void derive_dirs_from_config(Storm3doContext* ctx, const char* rom_path) {
+    if (rom_path && rom_path[0] != '\0') {
+        ctx->rom_dir = fs::path(rom_path).parent_path().string();
+    }
     if (ctx->config.bios_gba_path[0] != '\0') {
         fs::path bp(ctx->config.bios_gba_path);
         ctx->system_dir = fs::is_directory(bp) ? bp.string() : bp.parent_path().string();
     } else if (ctx->config.bios_gb_path[0] != '\0') {
         fs::path bp(ctx->config.bios_gb_path);
         ctx->system_dir = fs::is_directory(bp) ? bp.string() : bp.parent_path().string();
-    } else if (rom_path && rom_path[0] != '\0') {
-        ctx->system_dir = fs::path(rom_path).parent_path().string();
+    } else if (ctx->config.bios_gbc_path[0] != '\0') {
+        fs::path bp(ctx->config.bios_gbc_path);
+        ctx->system_dir = fs::is_directory(bp) ? bp.string() : bp.parent_path().string();
+    } else if (ctx->config.bios_sgb_path[0] != '\0') {
+        fs::path bp(ctx->config.bios_sgb_path);
+        ctx->system_dir = fs::is_directory(bp) ? bp.string() : bp.parent_path().string();
+    } else if (!ctx->rom_dir.empty()) {
+        ctx->system_dir = ctx->rom_dir;
     }
+    resolve_opera_bios(ctx);
     if (ctx->system_dir.empty()) ctx->system_dir = ".";
     if (ctx->save_dir.empty()) ctx->save_dir = ctx->system_dir;
 }

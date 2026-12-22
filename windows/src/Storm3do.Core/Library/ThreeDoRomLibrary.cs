@@ -88,7 +88,7 @@ public sealed partial class ThreeDoRomLibrary
 
     public ThreeDoRomLibrary()
     {
-        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("STORM-3DO/1.0.3 (Windows)");
+        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("STORM-3DO/1.0.4 (Windows)");
         try
         {
             var initial = ThreeDoSettingsStore.Load();

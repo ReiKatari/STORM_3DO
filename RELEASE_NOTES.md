@@ -1,5 +1,63 @@
 # STORM 3DO - Release Notes
 
+## 1.0.4
+
+### Русский (ru)
+- **Ограниченное окно обновлений без коллапса (E318):** проверена и гарантирована ограниченная высота `StormUpdateDialogCardShell` без внешнего `verticalScroll` поверх внутренних блоков `weight(1f)`.
+- **Агрессивная стереопанорама Dual-Tap Haas без клиппинга (E319):** обновлены C++ `StormAudioStereoPanorama.hpp` и Windows C# `StormStereoPanoramaDsp.cs` (кривая `pow(t, 0.68)`, ширина `1.52x..3.80x`, `pseudo_gain 0.177..0.960`, моно-бас `125 Гц`, двухточечный Haas `86/211` семплов, двухкаскадный all-pass, лимитер `0.85`, кэш коэффициентов и тесты монотонности `L0 < L1 < L3 < L6 < L12`).
+- **Диалог доступа к хранилищу при первом запуске (E320):** добавлен локализованный `StoragePermissionPromptDialog` с ветками для Android 11+ (`API >= 30`) и Android 8-10 (`API < 30`), отложенным показом после первого кадра и автосканированием при выдаче разрешения.
+- **Чистый ввод и единое расположение настроек скорости (E321, E322):** подтверждено отсутствие перехвата `START + SELECT`, а настройка скорости перемотки перенесена из раздела системы в раздел управления.
+- **Исправлен запуск и сохранение образов 3DO (E327):** устранено падение по памяти при запуске `.chd`/`.iso` (прямое открытие `file://` и потоковое копирование 64 КБ вместо `readBytes()`), переименование `.part` перед проверкой `inspectUri`, поддержка многофайловых архивов `.cue`/`.bin`, защита расширения SAF от `.chd.bin`, автопоиск BIOS в `STORM 3DO/bios` (и встроенный Opera Boot), тайминг 60 Гц и разрешение 320x240, обработка `onNewIntent` для `ACTION_VIEW`.
+- **Уникальные иконки и каталог SGW (E323, E324, E329):** созданы 6 собственных иконок консолей 3DO/M2/GoldStar/FZ-10/Atari Prototype вместо иконок портативных консолей, выровнена панель из 3 фильтров SGW 1:1 с `STORM DREAM`, диалог доступа к хранилищу переведён на `StormModalDialog` (`StoragePermissionPromptDialog.kt`), включена SIMD-конвертация кадров (`AVX2`/`NEON`/`SSE2`) и тест реального `.chd` с `panafz10.bin`.
+
+### English (en)
+- **Bounded Update Dialog Layout (E318):** verified `StormUpdateDialogCardShell` keeps bounded height with zero outer `verticalScroll` collapsing inner `weight(1f)` blocks.
+- **Aggressive Clip-Free Dual-Tap Haas Stereo Panorama DSP (E319):** upgraded C++ `StormAudioStereoPanorama.hpp` and Windows C# `StormStereoPanoramaDsp.cs` (`pow(t, 0.68)`, `1.52x..3.80x` width, `pseudo_gain 0.177..0.960`, `125 Hz` mono-bass anchor, `86/211`-sample dual-tap Haas decorrelator, 2-stage all-pass, `0.85` soft-knee limiter, cached coefficients, and monotonic `L0 < L1 < L3 < L6 < L12` smoke test).
+- **First-Launch Storage Permission Prompt (E320):** added localized post-frame `StoragePermissionPromptDialog` supporting both Android 11+ (`API >= 30`) and Android 8-10 (`API < 30`) with auto-migration and library rescan on grant.
+- **Clean Input & Deduplicated Speed Setting (E321, E322):** confirmed zero `START + SELECT` quick-menu intercepts and moved rewind speed exclusively to Controls & Gamepads.
+- **Fixed 3DO Disc Launch & SGW Saves (E327):** eliminated OOM crashes when launching `.chd`/`.iso` discs (direct `file://` playback and 64 KB streaming copy instead of `readBytes()`), staged non-archive `.part` files with clean extensions before `inspectUri`, added multi-file `.cue`/`.bin` archive extraction, SAF `.chd.bin` rename guard, dynamic BIOS scan in `STORM 3DO/bios` (with Opera Boot built-in fallback), 60 Hz / 320x240 defaults, and `onNewIntent` handling for `ACTION_VIEW`.
+- **Bespoke 3DO Icons, SGW Parity & SIMD Video (E323, E324, E329):** generated 6 bespoke 3DO/M2/GoldStar/FZ-10/Atari Prototype icons replacing cloned handheld icons, aligned the 3-dropdown SGW filter bar 1:1 with `STORM DREAM`, migrated `StoragePermissionPromptDialog.kt` to `StormModalDialog`, enabled `AVX2`/`NEON`/`SSE2` `XRGB8888->RGBA` conversion, and added a real `.chd` + `panafz10.bin` smoke test.
+
+### Español (es)
+- **STORM 3DO 1.0.4:** Correcciones Block 25 (E318-E322, 322 reglas EQ8 Ultra): dialogo de actualizaciones acotado, panorama estereo Dual-Tap Haas agresivo sin clipping, aviso inicial de almacenamiento (API >=30 y <30) y velocidad de rebobinado solo en Controles.
+- **Block 26 (E323-E329):** Lanzamiento de discos `.chd`/`.iso` sin OOM, correccion de guardado SGW, deteccion dinamica de BIOS 3DO, 6 iconos propios de 3DO/M2, barra SGW de 3 menus desplegables, `StoragePermissionPromptDialog` en `StormModalDialog` y conversion SIMD.
+
+### Français (fr)
+- **STORM 3DO 1.0.4 :** Correctifs Block 25 (E318-E322, 322 regles EQ8 Ultra) : dialogue de mise a jour borne, panorama stereo Dual-Tap Haas sans ecretage, dialogue initial de stockage (API >=30 et <30) et vitesse de rembobinage deplacee dans Commandes.
+- **Block 26 (E323-E329) :** Lancement `.chd`/`.iso` sans OOM, sauvegarde SGW corrigee, detection dynamique du BIOS 3DO, 6 icones 3DO/M2 dediees, barre SGW a 3 listes deroulantes, `StoragePermissionPromptDialog` via `StormModalDialog` et conversion SIMD.
+
+### Deutsch (de)
+- **STORM 3DO 1.0.4:** Block-25-Updates (E318-E322, 322 Regeln EQ8 Ultra): begrenzter Update-Dialog, aggressives Dual-Tap-Haas-Stereopanorama ohne Clipping, Speicherhinweis beim ersten Start (API >=30 und <30) und Rueckspulgeschwindigkeit nur unter Steuerung.
+- **Block 26 (E323-E329):** OOM-freier Start von `.chd`/`.iso`, SGW-Speicherfix, dynamische 3DO-BIOS-Erkennung, 6 eigene 3DO/M2-Symbole, 3-Dropdown-SGW-Leiste, `StoragePermissionPromptDialog` mit `StormModalDialog` und SIMD-Konvertierung.
+
+### Italiano (it)
+- **STORM 3DO 1.0.4:** Correzioni Block 25 (E318-E322, 322 regole EQ8 Ultra): finestra aggiornamenti delimitata, panorama stereo Dual-Tap Haas senza clipping, richiesta iniziale di archiviazione (API >=30 e <30) e velocita riavvolgimento solo in Controlli.
+- **Block 26 (E323-E329):** Avvio `.chd`/`.iso` senza OOM, salvataggio SGW corretto, rilevamento dinamico BIOS 3DO, 6 icone dedicate 3DO/M2, barra SGW con 3 menu a discesa, `StoragePermissionPromptDialog` su `StormModalDialog` e conversione SIMD.
+
+### Português (pt)
+- **STORM 3DO 1.0.4:** Correcoes Block 25 (E318-E322, 322 regras EQ8 Ultra): dialogo de atualizacao limitado, panorama estereo Dual-Tap Haas sem clipping, aviso inicial de armazenamento (API >=30 e <30) e velocidade de retrocesso apenas em Controles.
+- **Block 26 (E323-E329):** Inicializacao `.chd`/`.iso` sem OOM, correcao de salvamento SGW, deteccao dinamica de BIOS 3DO, 6 icones exclusivos 3DO/M2, barra SGW com 3 menus suspensos, `StoragePermissionPromptDialog` em `StormModalDialog` e conversao SIMD.
+
+### Bahasa Indonesia (id)
+- **STORM 3DO 1.0.4:** Perbaikan Block 25 (E318-E322, 322 aturan EQ8 Ultra): dialog pembaruan terbatas, panorama stereo Dual-Tap Haas tanpa kliping, dialog izin penyimpanan awal (API >=30 dan <30), dan kecepatan mundur hanya di Kontrol.
+- **Block 26 (E323-E329):** Peluncuran `.chd`/`.iso` bebas OOM, perbaikan simpan SGW, deteksi dinamis BIOS 3DO, 6 ikon khusus 3DO/M2, bilah SGW 3 dropdown, `StoragePermissionPromptDialog` pada `StormModalDialog`, dan konversi SIMD.
+
+### 日本語 (ja)
+- **STORM 3DO 1.0.4:** Block 25修正（E318-E322、322ルールEQ8 Ultra）：更新ダイアログ高さ制限、クリップフリーDual-Tap Haasステレオパノラマ、初回ストレージ許可ダイアログ（API >=30 / <30）、巻き戻し速度の操作設定への統合。
+- **Block 26 (E323-E329):** `.chd`/`.iso`起動時のOOM解消、SGW保存修正、3DO BIOS自動検出、3DO/M2専用アイコン6種、SGW 3ドロップダウン統一、`StormModalDialog`版`StoragePermissionPromptDialog`、SIMD変換に対応しました。
+
+### 한국어 (ko)
+- **STORM 3DO 1.0.4:** Block 25 수정(E318-E322, 322개 규칙 EQ8 Ultra): 업데이트 대화상자 높이 제한, 클리핑 없는 Dual-Tap Haas 스테레오 파노라마, 최초 실행 저장소 권한 안내(API >=30 / <30), 되감기 속도 제어 설정으로 이동.
+- **Block 26 (E323-E329):** `.chd`/`.iso` 실행 OOM 해결, SGW 저장 수정, 3DO BIOS 자동 검색, 3DO/M2 전용 아이콘 6종, SGW 3드롭다운 통일, `StormModalDialog` 기반 `StoragePermissionPromptDialog` 및 SIMD 변환 적용.
+
+### 中文 (zh)
+- **STORM 3DO 1.0.4：** Block 25 修复（E318-E322，322 条规则 EQ8 Ultra）：更新弹窗高度约束、无削波 Dual-Tap Haas 立体声声场、首次启动存储权限弹窗（API >=30 与 <30）以及将回退速度统一移至控制设置。
+- **Block 26 (E323-E329)：** 修复 `.chd`/`.iso` 启动 OOM 与 SGW 保存问题，动态扫描 3DO BIOS，新增 6 枚 3DO/M2 专属图标，统一 SGW 三下拉栏，迁移 `StoragePermissionPromptDialog` 至 `StormModalDialog`，并启用 SIMD 像素转换。
+
+### हिन्दी (hi)
+- **STORM 3DO 1.0.4:** Block 25 सुधार (E318-E322, 322 नियम EQ8 Ultra): सीमित अपडेट डायलॉग, क्लिप-मुक्त Dual-Tap Haas स्टीरियो पैनोरमा, प्रथम लॉन्च संग्रहण अनुमति संवाद (API >=30 व <30), और रिवाइंड गति केवल नियंत्रण सेटिंग्स में।
+- **Block 26 (E323-E329):** `.chd`/`.iso` लॉन्च OOM और SGW सेव सुधार, डायनामिक 3DO BIOS खोज, 6 कस्टम 3DO/M2 आइकन, SGW 3-ड्रॉपडाउन बार, `StormModalDialog` आधारित `StoragePermissionPromptDialog`, और SIMD रूपांतरण।
+
 ## 1.0.3
 
 ### Русский (ru)
