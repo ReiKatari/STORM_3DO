@@ -89,7 +89,7 @@ public class BentoHeroCard : AuroraGlassCard
 
         _metaText = new TextBlock
         {
-            Text = "GB / GBC / GBA / SGB / Mini | STORM CORE",
+            Text = "3DO / FZ-10 / GoldStar / M2 | STORM CORE",
             FontSize = 11.5,
             Foreground = StormThemeBrushes.SecondaryText,
             TextTrimming = TextTrimming.CharacterEllipsis
@@ -269,10 +269,10 @@ public class BentoHeroCard : AuroraGlassCard
         {
             if (s.ShowPlatformBadge)
             {
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("GB", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Gb), true));
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("GBC", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Gbc), true));
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("GBA", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Gba), true));
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("MINI", BentoRomCard.GetPlatformBadgeColor(StormPlatform.PokemonMini), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("3DO", BentoRomCard.GetPlatformBadgeColor(StormPlatform.ThreeDoFz1), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("FZ10", BentoRomCard.GetPlatformBadgeColor(StormPlatform.ThreeDoFz10), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("M2", BentoRomCard.GetPlatformBadgeColor(StormPlatform.PanasonicM2), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("KM2", BentoRomCard.GetPlatformBadgeColor(StormPlatform.KonamiM2), true));
             }
             _badgesRow.IsVisible = _badgesRow.Children.Count > 0;
             _titleText.Text = ThreeDoLoc.Format("HeroReadyBannerFmt", ThreeDoLoc.AppVersion);

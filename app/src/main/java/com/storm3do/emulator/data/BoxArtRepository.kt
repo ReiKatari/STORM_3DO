@@ -45,7 +45,7 @@ import java.util.concurrent.TimeUnit
  */
 object BoxArtRepository {
     private const val TAG = "BoxArtRepository"
-    private const val USER_AGENT = "STORM-3DO/1.0.5 (Android)"
+    private const val USER_AGENT = "STORM-3DO/1.0.6 (Android)"
     private const val FUZZY_MATCH_THRESHOLD = 0.58
 
     private const val REPO_3DO = "The_3DO_Company_-_3DO"
@@ -73,10 +73,10 @@ object BoxArtRepository {
     private val sgwDownloadSemaphore = Semaphore(6)
 
     private val indexMutexes = mapOf(
-        ConsoleSystem.GB to Mutex(),
-        ConsoleSystem.GBC to Mutex(),
-        ConsoleSystem.GBA to Mutex(),
-        ConsoleSystem.POKEMON_MINI to Mutex(),
+        ConsoleSystem.THREEDO_FZ1 to Mutex(),
+        ConsoleSystem.PANASONIC_M2 to Mutex(),
+        ConsoleSystem.KONAMI_M2 to Mutex(),
+        ConsoleSystem.ATARI_3DO_PROTO to Mutex(),
     )
     private val indexCache = ConcurrentHashMap<ConsoleSystem, List<IndexEntry>>()
     private val exactIndexMultiMap = ConcurrentHashMap<ConsoleSystem, Map<String, MutableList<IndexEntry>>>()
@@ -275,10 +275,10 @@ object BoxArtRepository {
     }
 
     private fun systemsWithFallback(platform: ConsoleSystem): List<ConsoleSystem> = when (platform) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> listOf(ConsoleSystem.GB, ConsoleSystem.GBC)
-        ConsoleSystem.GBC -> listOf(ConsoleSystem.GBC, ConsoleSystem.GB)
-        ConsoleSystem.GBA -> listOf(ConsoleSystem.GBA)
-        ConsoleSystem.POKEMON_MINI -> listOf(ConsoleSystem.POKEMON_MINI)
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> listOf(ConsoleSystem.THREEDO_FZ1, ConsoleSystem.PANASONIC_M2)
+        ConsoleSystem.PANASONIC_M2 -> listOf(ConsoleSystem.PANASONIC_M2, ConsoleSystem.THREEDO_FZ1)
+        ConsoleSystem.KONAMI_M2 -> listOf(ConsoleSystem.KONAMI_M2)
+        ConsoleSystem.ATARI_3DO_PROTO -> listOf(ConsoleSystem.ATARI_3DO_PROTO)
     }
 
     /**
@@ -669,7 +669,7 @@ object BoxArtRepository {
                         names.add(p.removePrefix("Named_Boxarts/"))
                     }
                 }
-                val minCount = if (system == ConsoleSystem.POKEMON_MINI) 5 else 50
+                val minCount = if (system == ConsoleSystem.ATARI_3DO_PROTO) 5 else 50
                 if (names.size < minCount) null else names.sorted().joinToString("\n")
             }
         }.onFailure { Log.w(TAG, "GitHub tree fetch failed for $system: ${it.message}") }.getOrNull()

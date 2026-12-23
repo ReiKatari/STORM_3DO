@@ -345,14 +345,14 @@ public class RomInspectorPane : Border
 
         var s = Storm3doUiState.Instance.Settings;
         bool showCover = s.ShowLibretroCovers || s.ShowRaCovers;
-        var plat = rom?.Platform ?? StormPlatform.Gba;
+        var plat = rom?.Platform ?? StormPlatform.KonamiM2;
 
         _coreVal.Text = "STORM 3DO";
         string skinRaw = plat switch
         {
-            StormPlatform.Gb or StormPlatform.Sgb => s.GbConsoleSkin.ToString(),
-            StormPlatform.Gbc => s.GbcConsoleSkin.ToString(),
-            StormPlatform.PokemonMini => s.PokemonMiniConsoleSkin.ToString(),
+            StormPlatform.ThreeDoFz1 or StormPlatform.ThreeDoFz10 => s.GbConsoleSkin.ToString(),
+            StormPlatform.PanasonicM2 => s.GbcConsoleSkin.ToString(),
+            StormPlatform.Atari3doProto => s.PokemonMiniConsoleSkin.ToString(),
             _ => s.GbaConsoleSkin.ToString(),
         };
         _skinVal.Text = string.Equals(skinRaw, "None", StringComparison.OrdinalIgnoreCase)

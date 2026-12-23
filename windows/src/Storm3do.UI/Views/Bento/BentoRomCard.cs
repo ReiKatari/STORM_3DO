@@ -480,7 +480,7 @@ public class BentoRomCard : AuroraGlassCard
 
     public static Color GetPlatformBadgeColor(StormPlatform platform) => platform switch
     {
-        StormPlatform.PokemonMini => Color.Parse("#0EA5E9"),
+        StormPlatform.Atari3doProto => Color.Parse("#0EA5E9"),
         _ => Storm3doUiState.GetPlatformBadgeColor(platform),
     };
 

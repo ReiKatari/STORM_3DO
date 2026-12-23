@@ -1201,7 +1201,7 @@ private fun ShaderGalleryItemRow(
 
 @Composable
 fun StormShaderGalleryDialog(
-    initialSystem: ConsoleSystem = ConsoleSystem.GBA,
+    initialSystem: ConsoleSystem = ConsoleSystem.KONAMI_M2,
     showSystemTabs: Boolean = false,
     initialCategory: ShaderGalleryCategory = ShaderGalleryCategory.ALL,
     liveFrameBitmap: Bitmap? = null,

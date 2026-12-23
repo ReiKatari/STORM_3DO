@@ -1533,8 +1533,8 @@ private fun SgwSelectedDetailsCard(
                 ) {
                     StormColorPill(
                         text = entry.platform.label,
-                        bg = if (entry.platform == SgwPlatform.GBC) pills.purpleBg else pills.cyanBg,
-                        textColor = if (entry.platform == SgwPlatform.GBC) pills.purpleText else pills.cyanText,
+                        bg = if (entry.platform == SgwPlatform.PANASONIC_M2) pills.purpleBg else pills.cyanBg,
+                        textColor = if (entry.platform == SgwPlatform.PANASONIC_M2) pills.purpleText else pills.cyanText,
                         fontSize = 9.5.sp,
                     )
                     if (copyTarget != null) {
@@ -1988,18 +1988,18 @@ private fun SgwEmptyState(
 
 private fun platformShortBadge(platform: SgwPlatform, @Suppress("UNUSED_PARAMETER") pills: StormPillPalette): Pair<String, Color> =
     platform.label to when (platform) {
-        SgwPlatform.GB, SgwPlatform.SGB, SgwPlatform.ANALOGUE_POCKET -> Color(0xD9059669)
-        SgwPlatform.GBC -> Color(0xD97C3AED)
-        SgwPlatform.GBA -> Color(0xD90284C7)
-        SgwPlatform.POKEMON_MINI -> Color(0xD90EA5E9)
+        SgwPlatform.THREEDO_FZ1, SgwPlatform.THREEDO_FZ10, SgwPlatform.THREEDO_GOLDSTAR -> Color(0xD9059669)
+        SgwPlatform.PANASONIC_M2 -> Color(0xD97C3AED)
+        SgwPlatform.KONAMI_M2 -> Color(0xD90284C7)
+        SgwPlatform.ATARI_3DO_PROTO -> Color(0xD90EA5E9)
     }
 
 private fun consoleSystemShortBadge(system: ConsoleSystem): Pair<String, Color> =
     system.label to when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> Color(0xD9059669)
-        ConsoleSystem.GBC -> Color(0xD97C3AED)
-        ConsoleSystem.GBA -> Color(0xD90284C7)
-        ConsoleSystem.POKEMON_MINI -> Color(0xD90EA5E9)
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> Color(0xD9059669)
+        ConsoleSystem.PANASONIC_M2 -> Color(0xD97C3AED)
+        ConsoleSystem.KONAMI_M2 -> Color(0xD90284C7)
+        ConsoleSystem.ATARI_3DO_PROTO -> Color(0xD90EA5E9)
     }
 
 @Composable

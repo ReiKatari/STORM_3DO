@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicReference
 
 object SgwApiClient {
     const val BASE_URL = "https://stormgamesworld.ru"
-    private const val USER_AGENT = "STORM-3DO/1.0.5 (Android)"
+    private const val USER_AGENT = "STORM-3DO/1.0.6 (Android)"
 
     private val REGION_TAG_REGEX = Regex("""\[(US|EU|JP|WW|AU|RU)\]""", RegexOption.IGNORE_CASE)
     private val COVER_BRACKET_GROUP_REGEX = Regex("""\[([^\]]+)\]""")
@@ -352,10 +352,10 @@ object SgwApiClient {
                     val name = obj.optCleanString("name")
                     if (id <= 0 || name.isBlank()) continue
                     when (name) {
-                        "Panasonic 3DO Interactive Multiplayer" -> { resolvedPlatformIds[SgwPlatform.GB] = id; resolvedIdToPlatform[id] = SgwPlatform.GB }
-                        "Panasonic M2" -> { resolvedPlatformIds[SgwPlatform.GBC] = id; resolvedIdToPlatform[id] = SgwPlatform.GBC }
-                        "Konami M2" -> { resolvedPlatformIds[SgwPlatform.GBA] = id; resolvedIdToPlatform[id] = SgwPlatform.GBA }
-                        "Atari 3DO Prototype" -> { resolvedPlatformIds[SgwPlatform.POKEMON_MINI] = id; resolvedIdToPlatform[id] = SgwPlatform.POKEMON_MINI }
+                        "Panasonic 3DO Interactive Multiplayer" -> { resolvedPlatformIds[SgwPlatform.THREEDO_FZ1] = id; resolvedIdToPlatform[id] = SgwPlatform.THREEDO_FZ1 }
+                        "Panasonic M2" -> { resolvedPlatformIds[SgwPlatform.PANASONIC_M2] = id; resolvedIdToPlatform[id] = SgwPlatform.PANASONIC_M2 }
+                        "Konami M2" -> { resolvedPlatformIds[SgwPlatform.KONAMI_M2] = id; resolvedIdToPlatform[id] = SgwPlatform.KONAMI_M2 }
+                        "Atari 3DO Prototype" -> { resolvedPlatformIds[SgwPlatform.ATARI_3DO_PROTO] = id; resolvedIdToPlatform[id] = SgwPlatform.ATARI_3DO_PROTO }
                     }
                 }
             }
@@ -1076,10 +1076,10 @@ object SgwApiClient {
         }
         val safeBase = entry.title.replace(Regex("""[\\/:*?"<>|]"""), "_").trim().ifBlank { "game_${entry.id}" }
         val ext = when (entry.platform) {
-            SgwPlatform.GB, SgwPlatform.SGB, SgwPlatform.ANALOGUE_POCKET -> "chd"
-            SgwPlatform.GBC -> "chd"
-            SgwPlatform.GBA -> "chd"
-            SgwPlatform.POKEMON_MINI -> "chd"
+            SgwPlatform.THREEDO_FZ1, SgwPlatform.THREEDO_FZ10, SgwPlatform.THREEDO_GOLDSTAR -> "chd"
+            SgwPlatform.PANASONIC_M2 -> "chd"
+            SgwPlatform.KONAMI_M2 -> "chd"
+            SgwPlatform.ATARI_3DO_PROTO -> "chd"
         }
         return "$safeBase.$ext"
     }

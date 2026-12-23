@@ -538,11 +538,11 @@ public sealed class Storm3doUiState
                 if (localKeys.Contains($"{c.Platform}|{c.GetCleanTitleBeforeYear().ToLowerInvariant()}")) return false;
                 bool matchPlat = ActiveFilter switch
                 {
-                    ThreeDoPlatformFilter.Gb => StormPlatform.Gb.MatchesLinkedGroup(c.Platform),
-                    ThreeDoPlatformFilter.Sgb => c.Platform == StormPlatform.Sgb || c.HardwareFlags.HasFlag(StormHwFlags.Sgb),
-                    ThreeDoPlatformFilter.AnaloguePocket => StormPlatform.AnaloguePocket.MatchesLinkedGroup(c.Platform),
-                    ThreeDoPlatformFilter.Gbc => c.Platform == StormPlatform.Gbc,
-                    ThreeDoPlatformFilter.Gba => c.Platform == StormPlatform.Gba,
+                    ThreeDoPlatformFilter.ThreeDoFz1 => StormPlatform.ThreeDoFz1.MatchesLinkedGroup(c.Platform),
+                    ThreeDoPlatformFilter.ThreeDoFz10 => c.Platform == StormPlatform.ThreeDoFz10 || c.HardwareFlags.HasFlag(StormHwFlags.Sgb),
+                    ThreeDoPlatformFilter.ThreeDoGoldstar => StormPlatform.ThreeDoGoldstar.MatchesLinkedGroup(c.Platform),
+                    ThreeDoPlatformFilter.PanasonicM2 => c.Platform == StormPlatform.PanasonicM2,
+                    ThreeDoPlatformFilter.KonamiM2 => c.Platform == StormPlatform.KonamiM2,
                     ThreeDoPlatformFilter.Favorites => false,
                     _ => true,
                 };
@@ -574,10 +574,10 @@ public sealed class Storm3doUiState
 
     public static Color GetPlatformBadgeColor(StormPlatform platform) => platform switch
     {
-        StormPlatform.Gb => Color.Parse("#8BAC0F"),
-        StormPlatform.Gbc => Color.Parse("#7B42F6"),
-        StormPlatform.Gba => Color.Parse("#4F46E5"),
-        StormPlatform.Sgb => Color.Parse("#F59E0B"),
+        StormPlatform.ThreeDoFz1 => Color.Parse("#8BAC0F"),
+        StormPlatform.PanasonicM2 => Color.Parse("#7B42F6"),
+        StormPlatform.KonamiM2 => Color.Parse("#4F46E5"),
+        StormPlatform.ThreeDoFz10 => Color.Parse("#F59E0B"),
         _ => Color.Parse("#64748B"),
     };
 }

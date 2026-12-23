@@ -139,7 +139,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
 
     private var nativeHandle: Long = 0L
     private var romEntry: RomEntry? = null
-    private var activeSystem: ConsoleSystem = ConsoleSystem.GBA
+    private var activeSystem: ConsoleSystem = ConsoleSystem.THREEDO_FZ1
     private var glView: GLSurfaceView? = null
     private var vkView: SurfaceView? = null
     private var shaderSource: String = ""
@@ -348,32 +348,32 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
 
         setContent {
             val initOverlayForTheme = when (activeSystem) {
-                ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> ThreeDoPrefs.gbOverlayState.value
-                ConsoleSystem.GBC -> ThreeDoPrefs.gbcOverlayState.value
-                ConsoleSystem.GBA -> ThreeDoPrefs.gbaOverlayState.value
-                ConsoleSystem.POKEMON_MINI -> ThreeDoPrefs.pmOverlayState.value
+                ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbOverlayState.value
+                ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcOverlayState.value
+                ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaOverlayState.value
+                ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmOverlayState.value
             }
             val systemThemeOverride = remember(initOverlayForTheme.uiThemeKey) {
                 initOverlayForTheme.uiThemeKey.takeIf { it.isNotBlank() }?.let { Theme.fromPreference(it) }
             }
             StormWatermelonTheme(themeOverride = systemThemeOverride) {
                 val skinKey = when (activeSystem) {
-                    ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> ThreeDoPrefs.gbSkinState.value
-                    ConsoleSystem.GBC -> ThreeDoPrefs.gbcSkinState.value
-                    ConsoleSystem.GBA -> ThreeDoPrefs.gbaSkinState.value
-                    ConsoleSystem.POKEMON_MINI -> ThreeDoPrefs.pmSkinState.value
+                    ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinState.value
+                    ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinState.value
+                    ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinState.value
+                    ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinState.value
                 }
                 val skinDim = when (activeSystem) {
-                    ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> ThreeDoPrefs.gbSkinDimmingState.intValue
-                    ConsoleSystem.GBC -> ThreeDoPrefs.gbcSkinDimmingState.intValue
-                    ConsoleSystem.GBA -> ThreeDoPrefs.gbaSkinDimmingState.intValue
-                    ConsoleSystem.POKEMON_MINI -> ThreeDoPrefs.pmSkinDimmingState.intValue
+                    ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinDimmingState.intValue
+                    ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinDimmingState.intValue
+                    ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinDimmingState.intValue
+                    ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinDimmingState.intValue
                 }
                 val overlayProfile = when (activeSystem) {
-                    ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> ThreeDoPrefs.gbOverlayState.value
-                    ConsoleSystem.GBC -> ThreeDoPrefs.gbcOverlayState.value
-                    ConsoleSystem.GBA -> ThreeDoPrefs.gbaOverlayState.value
-                    ConsoleSystem.POKEMON_MINI -> ThreeDoPrefs.pmOverlayState.value
+                    ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbOverlayState.value
+                    ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcOverlayState.value
+                    ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaOverlayState.value
+                    ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmOverlayState.value
                 }
                 val coreCfg = ThreeDoPrefs.coreConfigState.value
                 val autoSkinBezel = ThreeDoPrefs.autoSkinBezelOrientationState.value
@@ -736,7 +736,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                             },
                             onOpenMultiplayer = { showMultiplayerState.value = true },
                             onOpenRaAccount = { showRaAccountState.value = true },
-                            onTriggerShake = if (activeSystem == ConsoleSystem.POKEMON_MINI) {
+                            onTriggerShake = if (activeSystem == ConsoleSystem.ATARI_3DO_PROTO) {
                                 {
                                     sensorKeyMask.updateAndGet { it or NativeCore.KEY_SHAKE }
                                     pushCombinedKeys()
@@ -2077,7 +2077,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
             mgr.registerListener(this, rotSensor, SensorManager.SENSOR_DELAY_GAME)
         }
 
-        if (romSupportsTilt || activeSystem == ConsoleSystem.POKEMON_MINI || (wantDepthParallax && !depthUsesRotationVector)) {
+        if (romSupportsTilt || activeSystem == ConsoleSystem.ATARI_3DO_PROTO || (wantDepthParallax && !depthUsesRotationVector)) {
             mgr.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
                 mgr.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
             }
@@ -2307,7 +2307,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                     val ty = (event.values[1] / 9.81f).coerceIn(-2f, 2f)
                     NativeCore.nativeSetTilt(nativeHandle, tx, ty)
                 }
-                if (activeSystem == ConsoleSystem.POKEMON_MINI && !isPaused.get()) {
+                if (activeSystem == ConsoleSystem.ATARI_3DO_PROTO && !isPaused.get()) {
                     val ax = event.values[0]
                     val ay = event.values[1]
                     val az = event.values[2]

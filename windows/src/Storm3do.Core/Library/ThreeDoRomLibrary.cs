@@ -17,12 +17,12 @@ namespace Storm3do.Core.Library;
 public enum ThreeDoPlatformFilter
 {
     All = 0,
-    Gb = 1,
-    Gbc = 2,
-    Gba = 3,
+    ThreeDoFz1 = 1,
+    PanasonicM2 = 2,
+    KonamiM2 = 3,
     Favorites = 4,
-    Sgb = 5,
-    AnaloguePocket = 6,
+    ThreeDoFz10 = 5,
+    ThreeDoGoldstar = 6,
 }
 
 public enum ThreeDoSortMode
@@ -395,8 +395,8 @@ public sealed partial class ThreeDoRomLibrary
         string ext = Path.GetExtension(innerName).ToLowerInvariant();
         StormPlatform plat = ext switch
         {
-            ".chd" or ".iso" or ".cue" or ".bin" => StormPlatform.Gb,
-            ".m2" => StormPlatform.Gbc,
+            ".chd" or ".iso" or ".cue" or ".bin" => StormPlatform.ThreeDoFz1,
+            ".m2" => StormPlatform.PanasonicM2,
             _ => StormPlatform.None,
         };
         if (plat == StormPlatform.None) return false;
@@ -414,7 +414,7 @@ public sealed partial class ThreeDoRomLibrary
             md5Ascii.AsSpan(0, len).CopyTo(new Span<byte>(md5Dst, len));
         }
 
-        if (plat == StormPlatform.Gba && data.Length >= 0xC0)
+        if (plat == StormPlatform.KonamiM2 && data.Length >= 0xC0)
         {
             fixed (byte* tDst = info.title)
             {
@@ -445,7 +445,7 @@ public sealed partial class ThreeDoRomLibrary
                 regBytes.AsSpan(0, Math.Min(regBytes.Length, 15)).CopyTo(new Span<byte>(rDst, 15));
             }
         }
-        else if (plat == StormPlatform.PokemonMini && data.Length >= 0x21B8)
+        else if (plat == StormPlatform.Atari3doProto && data.Length >= 0x21B8)
         {
             fixed (byte* tDst = info.title)
             {
@@ -572,11 +572,11 @@ public sealed partial class ThreeDoRomLibrary
 
         q = filter switch
         {
-            ThreeDoPlatformFilter.Gb => q.Where(r => StormPlatform.Gb.MatchesLinkedGroup(r.Platform)),
-            ThreeDoPlatformFilter.Sgb => q.Where(r => r.Platform == StormPlatform.Sgb || r.HardwareFlags.HasFlag(StormHwFlags.Sgb)),
-            ThreeDoPlatformFilter.AnaloguePocket => q.Where(r => StormPlatform.AnaloguePocket.MatchesLinkedGroup(r.Platform)),
-            ThreeDoPlatformFilter.Gbc => q.Where(r => r.Platform == StormPlatform.Gbc),
-            ThreeDoPlatformFilter.Gba => q.Where(r => r.Platform == StormPlatform.Gba),
+            ThreeDoPlatformFilter.ThreeDoFz1 => q.Where(r => StormPlatform.ThreeDoFz1.MatchesLinkedGroup(r.Platform)),
+            ThreeDoPlatformFilter.ThreeDoFz10 => q.Where(r => r.Platform == StormPlatform.ThreeDoFz10 || r.HardwareFlags.HasFlag(StormHwFlags.Sgb)),
+            ThreeDoPlatformFilter.ThreeDoGoldstar => q.Where(r => StormPlatform.ThreeDoGoldstar.MatchesLinkedGroup(r.Platform)),
+            ThreeDoPlatformFilter.PanasonicM2 => q.Where(r => r.Platform == StormPlatform.PanasonicM2),
+            ThreeDoPlatformFilter.KonamiM2 => q.Where(r => r.Platform == StormPlatform.KonamiM2),
             ThreeDoPlatformFilter.Favorites => q.Where(r => r.IsFavorite),
             _ => q,
         };
@@ -644,10 +644,10 @@ public sealed partial class ThreeDoRomLibrary
             if (localKeys.Contains(key)) continue;
             string ext = entry.Platform switch
             {
-                StormPlatform.Gba => "gba",
-                StormPlatform.Gbc => "gbc",
-                StormPlatform.Sgb => "sgb",
-                StormPlatform.PokemonMini => "min",
+                StormPlatform.KonamiM2 => "gba",
+                StormPlatform.PanasonicM2 => "gbc",
+                StormPlatform.ThreeDoFz10 => "sgb",
+                StormPlatform.Atari3doProto => "min",
                 _ => "gb",
             };
             merged.Add(new ThreeDoRomRecord
@@ -901,9 +901,9 @@ public sealed partial class ThreeDoRomLibrary
         {
             var systemsToTry = rom.Platform switch
             {
-                StormPlatform.Gb or StormPlatform.Sgb => new[] { "gb", "gbc" },
-                StormPlatform.Gbc => new[] { "gbc", "gb" },
-                StormPlatform.PokemonMini => new[] { "pokemini" },
+                StormPlatform.ThreeDoFz1 or StormPlatform.ThreeDoFz10 => new[] { "gb", "gbc" },
+                StormPlatform.PanasonicM2 => new[] { "gbc", "gb" },
+                StormPlatform.Atari3doProto => new[] { "pokemini" },
                 _ => new[] { "gba" },
             };
 
@@ -1146,9 +1146,9 @@ public sealed partial class ThreeDoRomLibrary
     {
         var systemsToTry = platform switch
         {
-            StormPlatform.Gb or StormPlatform.Sgb => new[] { "gb", "gbc" },
-            StormPlatform.Gbc => new[] { "gbc", "gb" },
-            StormPlatform.PokemonMini => new[] { "pokemini" },
+            StormPlatform.ThreeDoFz1 or StormPlatform.ThreeDoFz10 => new[] { "gb", "gbc" },
+            StormPlatform.PanasonicM2 => new[] { "gbc", "gb" },
+            StormPlatform.Atari3doProto => new[] { "pokemini" },
             _ => new[] { "gba" },
         };
 

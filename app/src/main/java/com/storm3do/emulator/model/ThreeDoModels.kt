@@ -4,16 +4,17 @@ import kotlinx.serialization.Serializable
 import ru.stormgames.threedo.NativeCore
 
 enum class ConsoleSystem(
+    val id: Int,
     val label: String,
     val fullName: String,
     val linkedGroup: String,
 ) {
-    GB("Panasonic 3DO", "Panasonic 3DO Interactive Multiplayer", "3do_family"),
-    SGB("Panasonic 3DO (FZ-10)", "Panasonic 3DO (FZ-10)", "3do_family"),
-    ANALOGUE_POCKET("Panasonic 3DO (GoldStar)", "Panasonic 3DO (GoldStar)", "3do_family"),
-    GBC("Panasonic M2", "Panasonic M2", "panasonic_m2"),
-    GBA("Konami M2", "Konami M2", "konami_m2"),
-    POKEMON_MINI("Atari 3DO Prototype", "Atari 3DO Prototype", "atari_3do_proto");
+    THREEDO_FZ1(1, "Panasonic 3DO", "Panasonic 3DO Interactive Multiplayer", "3do_family"),
+    THREEDO_FZ10(4, "Panasonic 3DO (FZ-10)", "Panasonic 3DO (FZ-10)", "3do_family"),
+    THREEDO_GOLDSTAR(6, "Panasonic 3DO (GoldStar)", "Panasonic 3DO (GoldStar)", "3do_family"),
+    PANASONIC_M2(2, "Panasonic M2", "Panasonic M2", "panasonic_m2"),
+    KONAMI_M2(3, "Konami M2", "Konami M2", "konami_m2"),
+    ATARI_3DO_PROTO(5, "Atari 3DO Prototype", "Atari 3DO Prototype", "atari_3do_proto");
 
     val isArcadeSystem: Boolean
         get() = false
@@ -31,13 +32,25 @@ enum class ConsoleSystem(
         this == other || linkedGroup == other.linkedGroup
 
     companion object {
-        fun fromPlatform(platform: Int): ConsoleSystem = when (platform) {
-            NativeCore.PLATFORM_SGB -> SGB
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> ANALOGUE_POCKET
-            NativeCore.PLATFORM_GBC -> GBC
-            NativeCore.PLATFORM_GBA -> GBA
-            NativeCore.PLATFORM_POKEMON_MINI -> POKEMON_MINI
-            else -> GB
+        fun fromPlatform(platform: Int): ConsoleSystem =
+            entries.firstOrNull { it.id == platform } ?: THREEDO_FZ1
+
+        fun fromString(raw: String?): ConsoleSystem {
+            val k = raw?.trim()?.uppercase().orEmpty()
+            if (k.isEmpty()) return THREEDO_FZ1
+            entries.firstOrNull { it.name == k }?.let { return it }
+            k.toIntOrNull()?.let { idVal ->
+                entries.firstOrNull { it.id == idVal }?.let { return it }
+            }
+            return when (k) {
+                "GB", "3DO", "FZ1" -> THREEDO_FZ1
+                "SGB", "FZ10" -> THREEDO_FZ10
+                "ANALOGUE_POCKET", "GOLDSTAR" -> THREEDO_GOLDSTAR
+                "GBC" -> PANASONIC_M2
+                "GBA" -> KONAMI_M2
+                "POKEMON_MINI" -> ATARI_3DO_PROTO
+                else -> THREEDO_FZ1
+            }
         }
     }
 }
@@ -48,23 +61,23 @@ enum class RomFilter {
     RECENTLY_PLAYED,
     UNPLAYED,
     HAS_SAVES,
-    GB,
-    SGB,
-    ANALOGUE_POCKET,
-    GBC,
-    GBA,
-    POKEMON_MINI,
+    THREEDO_FZ1,
+    THREEDO_FZ10,
+    THREEDO_GOLDSTAR,
+    PANASONIC_M2,
+    KONAMI_M2,
+    ATARI_3DO_PROTO,
     RUS_TRANSLATIONS,
     RETRO_ACHIEVEMENTS;
 
     val targetSystem: ConsoleSystem?
         get() = when (this) {
-            GB -> ConsoleSystem.GB
-            SGB -> ConsoleSystem.SGB
-            ANALOGUE_POCKET -> ConsoleSystem.ANALOGUE_POCKET
-            GBC -> ConsoleSystem.GBC
-            GBA -> ConsoleSystem.GBA
-            POKEMON_MINI -> ConsoleSystem.POKEMON_MINI
+            THREEDO_FZ1 -> ConsoleSystem.THREEDO_FZ1
+            THREEDO_FZ10 -> ConsoleSystem.THREEDO_FZ10
+            THREEDO_GOLDSTAR -> ConsoleSystem.THREEDO_GOLDSTAR
+            PANASONIC_M2 -> ConsoleSystem.PANASONIC_M2
+            KONAMI_M2 -> ConsoleSystem.KONAMI_M2
+            ATARI_3DO_PROTO -> ConsoleSystem.ATARI_3DO_PROTO
             else -> null
         }
 
@@ -74,6 +87,23 @@ enum class RomFilter {
     fun matchesPlatform(platform: Int): Boolean {
         val group = linkedGroup ?: return true
         return ConsoleSystem.fromPlatform(platform).linkedGroup == group
+    }
+
+    companion object {
+        fun fromString(raw: String?): RomFilter {
+            val k = raw?.trim()?.uppercase().orEmpty()
+            if (k.isEmpty()) return ALL
+            entries.firstOrNull { it.name == k }?.let { return it }
+            return when (k) {
+                "GB" -> THREEDO_FZ1
+                "SGB" -> THREEDO_FZ10
+                "ANALOGUE_POCKET" -> THREEDO_GOLDSTAR
+                "GBC" -> PANASONIC_M2
+                "GBA" -> KONAMI_M2
+                "POKEMON_MINI" -> ATARI_3DO_PROTO
+                else -> ALL
+            }
+        }
     }
 }
 
@@ -296,7 +326,7 @@ data class SystemOverlayProfile(
     val swapDpadAndStick: Boolean = false,
     val showRightStick: Boolean = false,
     val rightStickMapping: String = RightStickMapping.AB_LR.key,
-    val showTurboButtons: Boolean = false,
+    val showTurboButtons: Boolean = true,
     val portraitScreen: ScreenRectConfig = ScreenRectConfig(
         useCustom = false, screenPreset = 0, hideSkinInFullscreen = true, centerX = 0.50f, centerY = 0.30f, widthFraction = 0.94f, heightFraction = 0.43f, aspectMode = 0, rotationDeg = 0,
     ),

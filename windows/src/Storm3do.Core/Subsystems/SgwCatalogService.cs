@@ -36,7 +36,7 @@ public sealed class SgwCatalogGame
 {
     public int GameId { get; set; }
     public int PlatformId { get; set; }
-    public StormPlatform Platform { get; set; } = StormPlatform.Gba;
+    public StormPlatform Platform { get; set; } = StormPlatform.KonamiM2;
     public string PlatformName { get; set; } = "GBA";
     public string Title { get; set; } = string.Empty;
     public string OriginalTitle { get; set; } = string.Empty;
@@ -120,7 +120,7 @@ public sealed class SgwInstalledMeta
     public string FileName { get; set; } = string.Empty;
     public int GameId { get; set; }
     public int ReleaseId { get; set; }
-    public StormPlatform Platform { get; set; } = StormPlatform.Gba;
+    public StormPlatform Platform { get; set; } = StormPlatform.KonamiM2;
     public string Version { get; set; } = string.Empty;
     public string TranslationVersion { get; set; } = string.Empty;
     public List<string> Regions { get; set; } = [];
@@ -216,7 +216,7 @@ public sealed class SgwCatalogService
     private static readonly Regex s_translationMarkerRegex = new(@"(?:^|[\s._\-\[\(\{+,/])(?:rus|ru|russian|rusub|перевод|русификатор|storm[\s._-]*team)(?:$|[\s._\-\]\)\}+,/])", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly Regex s_cyrillicRegex = new(@"[\u0400-\u04FF]", RegexOptions.Compiled);
     private static readonly Regex s_nonAlnumRegex = new(@"[^a-z0-9\u0400-\u04ff]+", RegexOptions.Compiled);
-    private static readonly Regex s_regionTagRegex = new(@"\[(US|EU|JP|AU|WW)\]", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    private static readonly Regex s_regionTagRegex = new(@"\[(US|EU|JP|AU|WW|BR|BRA|KR|KOR)\]", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly Regex s_coverRegionParenRegex = new(@"\((USA|Europe|Japan|Australia|World)\)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly Regex s_fullParenMetaRegex = new(
         @"\([^()]*?\s-\s((?:DMG|CGB|AGB|SGB|NTR|TWL|USG)-[A-Za-z0-9]{3,5}(?:-[A-Za-z0-9]{2,4})?)\s-\s([0-9A-Fa-f]{4,16})\)",
@@ -445,11 +445,11 @@ public sealed class SgwCatalogService
 
         var targets = new (int Id, StormPlatform Platform, string Label)[]
         {
-            (ids.GbId, StormPlatform.Gb, "Panasonic 3DO Interactive Multiplayer"),
-            (ids.GbcId, StormPlatform.Gbc, "Panasonic M2"),
-            (ids.GbaId, StormPlatform.Gba, "Konami M2"),
-            (ids.PokemonMiniId, StormPlatform.PokemonMini, "Atari 3DO Prototype"),
-            (ids.PocketId, StormPlatform.AnaloguePocket, "Analogue Pocket"),
+            (ids.GbId, StormPlatform.ThreeDoFz1, "Panasonic 3DO Interactive Multiplayer"),
+            (ids.GbcId, StormPlatform.PanasonicM2, "Panasonic M2"),
+            (ids.GbaId, StormPlatform.KonamiM2, "Konami M2"),
+            (ids.PokemonMiniId, StormPlatform.Atari3doProto, "Atari 3DO Prototype"),
+            (ids.PocketId, StormPlatform.ThreeDoGoldstar, "Analogue Pocket"),
         };
 
         var mainTasks = targets.Select(t => FetchGamesForPlatformAsync(host, t.Id, t.Platform, t.Label, ct)).ToArray();
@@ -777,11 +777,11 @@ public sealed class SgwCatalogService
                 int platId = GetInt(item, "platformId");
                 StormPlatform platform;
                 string platformName;
-                if (platId == ids.GbId) { platform = StormPlatform.Gb; platformName = "Panasonic 3DO Interactive Multiplayer"; }
-                else if (platId == ids.GbcId) { platform = StormPlatform.Gbc; platformName = "Panasonic M2"; }
-                else if (platId == ids.GbaId) { platform = StormPlatform.Gba; platformName = "Konami M2"; }
-                else if (platId == ids.PokemonMiniId) { platform = StormPlatform.PokemonMini; platformName = "Atari 3DO Prototype"; }
-                else if (platId == ids.PocketId) { platform = StormPlatform.AnaloguePocket; platformName = "Analogue Pocket"; }
+                if (platId == ids.GbId) { platform = StormPlatform.ThreeDoFz1; platformName = "Panasonic 3DO Interactive Multiplayer"; }
+                else if (platId == ids.GbcId) { platform = StormPlatform.PanasonicM2; platformName = "Panasonic M2"; }
+                else if (platId == ids.GbaId) { platform = StormPlatform.KonamiM2; platformName = "Konami M2"; }
+                else if (platId == ids.PokemonMiniId) { platform = StormPlatform.Atari3doProto; platformName = "Atari 3DO Prototype"; }
+                else if (platId == ids.PocketId) { platform = StormPlatform.ThreeDoGoldstar; platformName = "Analogue Pocket"; }
                 else continue;
 
                 var baseGame = ParseGameObject(item, host, platId, platform, platformName, isTranslationSource: true);
@@ -2615,7 +2615,7 @@ public sealed class SgwCatalogService
     private static bool IsPlatformCompatible(StormPlatform local, StormPlatform remote)
     {
         if (local == remote) return true;
-        return local == StormPlatform.Sgb && remote == StormPlatform.Gb;
+        return local == StormPlatform.ThreeDoFz10 && remote == StormPlatform.ThreeDoFz1;
     }
 
     private static bool IsExactRomHashMatch(ThreeDoRomRecord rom, SgwCatalogGame game)

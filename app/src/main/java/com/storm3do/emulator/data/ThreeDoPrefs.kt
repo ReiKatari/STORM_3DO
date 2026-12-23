@@ -55,10 +55,10 @@ object ThreeDoPrefs {
     val gbaSkinDimmingState = mutableIntStateOf(100)
     val pmSkinDimmingState = mutableIntStateOf(100)
 
-    val gbOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.GB))
-    val gbcOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.GBC))
-    val gbaOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.GBA))
-    val pmOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.POKEMON_MINI))
+    val gbOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.THREEDO_FZ1))
+    val gbcOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.PANASONIC_M2))
+    val gbaOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.KONAMI_M2))
+    val pmOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_3DO_PROTO))
     val romFoldersState = mutableStateOf<List<String>>(emptyList())
     val raHardcoreState = mutableStateOf(false)
     val installedVulkanDriversState = mutableStateOf<List<InstalledVulkanDriver>>(emptyList())
@@ -84,35 +84,35 @@ object ThreeDoPrefs {
         private set
 
     fun defaultOverlayFor(system: ConsoleSystem): SystemOverlayProfile = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> SystemOverlayProfile(
-            layoutVersion = 10,
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> SystemOverlayProfile(
+            layoutVersion = 11,
             buttonStyle = "dmg_magenta",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = true,
-            showTurboButtons = false,
+            showTurboButtons = true,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
-        ConsoleSystem.GBC -> SystemOverlayProfile(
-            layoutVersion = 10,
+        ConsoleSystem.PANASONIC_M2 -> SystemOverlayProfile(
+            layoutVersion = 11,
             buttonStyle = "gbc_atomic_purple",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = true,
-            showTurboButtons = false,
+            showTurboButtons = true,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
-        ConsoleSystem.GBA -> SystemOverlayProfile(
-            layoutVersion = 10,
+        ConsoleSystem.KONAMI_M2 -> SystemOverlayProfile(
+            layoutVersion = 11,
             buttonStyle = "gba_indigo",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = true,
-            showTurboButtons = false,
+            showTurboButtons = true,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
-        ConsoleSystem.POKEMON_MINI -> SystemOverlayProfile(
-            layoutVersion = 10,
+        ConsoleSystem.ATARI_3DO_PROTO -> SystemOverlayProfile(
+            layoutVersion = 11,
             buttonStyle = "pm_wooper_blue",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = false,
@@ -204,10 +204,10 @@ object ThreeDoPrefs {
         gbaSkinDimmingState.intValue = prefs.getInt("gba_skin_dimming", 100).coerceIn(30, 100)
         pmSkinDimmingState.intValue = prefs.getInt("pm_skin_dimming", 100).coerceIn(30, 100)
 
-        gbOverlayState.value = loadOverlayProfile(ConsoleSystem.GB)
-        gbcOverlayState.value = loadOverlayProfile(ConsoleSystem.GBC)
-        gbaOverlayState.value = loadOverlayProfile(ConsoleSystem.GBA)
-        pmOverlayState.value = loadOverlayProfile(ConsoleSystem.POKEMON_MINI)
+        gbOverlayState.value = loadOverlayProfile(ConsoleSystem.THREEDO_FZ1)
+        gbcOverlayState.value = loadOverlayProfile(ConsoleSystem.PANASONIC_M2)
+        gbaOverlayState.value = loadOverlayProfile(ConsoleSystem.KONAMI_M2)
+        pmOverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_3DO_PROTO)
         romFoldersState.value = loadRomFolders()
         raHardcoreState.value = prefs.getBoolean("ra_hardcore", false)
         installedVulkanDriversState.value = loadInstalledVulkanDrivers()
@@ -390,27 +390,27 @@ object ThreeDoPrefs {
     }
 
     fun getSkinKey(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> gbSkinState.value
-        ConsoleSystem.GBC -> gbcSkinState.value
-        ConsoleSystem.GBA -> gbaSkinState.value
-        ConsoleSystem.POKEMON_MINI -> pmSkinState.value
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> gbSkinState.value
+        ConsoleSystem.PANASONIC_M2 -> gbcSkinState.value
+        ConsoleSystem.KONAMI_M2 -> gbaSkinState.value
+        ConsoleSystem.ATARI_3DO_PROTO -> pmSkinState.value
     }
 
     fun setSkinKey(system: ConsoleSystem, key: String) {
         when (system) {
-            ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> {
+            ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> {
                 gbSkinState.value = key
                 prefs.edit().putString("gb_console_skin", key).apply()
             }
-            ConsoleSystem.GBC -> {
+            ConsoleSystem.PANASONIC_M2 -> {
                 gbcSkinState.value = key
                 prefs.edit().putString("gbc_console_skin", key).apply()
             }
-            ConsoleSystem.GBA -> {
+            ConsoleSystem.KONAMI_M2 -> {
                 gbaSkinState.value = key
                 prefs.edit().putString("gba_console_skin", key).apply()
             }
-            ConsoleSystem.POKEMON_MINI -> {
+            ConsoleSystem.ATARI_3DO_PROTO -> {
                 pmSkinState.value = key
                 prefs.edit().putString("pm_console_skin", key).apply()
             }
@@ -418,28 +418,28 @@ object ThreeDoPrefs {
     }
 
     fun getSkinDimming(system: ConsoleSystem): Int = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> gbSkinDimmingState.intValue
-        ConsoleSystem.GBC -> gbcSkinDimmingState.intValue
-        ConsoleSystem.GBA -> gbaSkinDimmingState.intValue
-        ConsoleSystem.POKEMON_MINI -> pmSkinDimmingState.intValue
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> gbSkinDimmingState.intValue
+        ConsoleSystem.PANASONIC_M2 -> gbcSkinDimmingState.intValue
+        ConsoleSystem.KONAMI_M2 -> gbaSkinDimmingState.intValue
+        ConsoleSystem.ATARI_3DO_PROTO -> pmSkinDimmingState.intValue
     }
 
     fun setSkinDimming(system: ConsoleSystem, percent: Int) {
         val clamped = percent.coerceIn(30, 100)
         when (system) {
-            ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> {
+            ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> {
                 gbSkinDimmingState.intValue = clamped
                 prefs.edit().putInt("gb_skin_dimming", clamped).apply()
             }
-            ConsoleSystem.GBC -> {
+            ConsoleSystem.PANASONIC_M2 -> {
                 gbcSkinDimmingState.intValue = clamped
                 prefs.edit().putInt("gbc_skin_dimming", clamped).apply()
             }
-            ConsoleSystem.GBA -> {
+            ConsoleSystem.KONAMI_M2 -> {
                 gbaSkinDimmingState.intValue = clamped
                 prefs.edit().putInt("gba_skin_dimming", clamped).apply()
             }
-            ConsoleSystem.POKEMON_MINI -> {
+            ConsoleSystem.ATARI_3DO_PROTO -> {
                 pmSkinDimmingState.intValue = clamped
                 prefs.edit().putInt("pm_skin_dimming", clamped).apply()
             }
@@ -447,10 +447,10 @@ object ThreeDoPrefs {
     }
 
     private fun overlayPrefKey(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> "gb_overlay_profile_v1"
-        ConsoleSystem.GBC -> "gbc_overlay_profile_v1"
-        ConsoleSystem.GBA -> "gba_overlay_profile_v1"
-        ConsoleSystem.POKEMON_MINI -> "pm_overlay_profile_v1"
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> "gb_overlay_profile_v1"
+        ConsoleSystem.PANASONIC_M2 -> "gbc_overlay_profile_v1"
+        ConsoleSystem.KONAMI_M2 -> "gba_overlay_profile_v1"
+        ConsoleSystem.ATARI_3DO_PROTO -> "pm_overlay_profile_v1"
     }
 
     fun loadOverlayProfile(system: ConsoleSystem): SystemOverlayProfile {
@@ -458,9 +458,11 @@ object ThreeDoPrefs {
         if (!raw.isNullOrBlank()) {
             val decoded = runCatching { json.decodeFromString<SystemOverlayProfile>(raw) }.getOrNull()
             if (decoded != null) {
-                if (decoded.layoutVersion < 10) {
-                    val hasLR = system != ConsoleSystem.POKEMON_MINI
-                    val migrated = if (decoded.layoutVersion < 6) {
+                if (decoded.layoutVersion < 11) {
+                    val hasLR = system != ConsoleSystem.ATARI_3DO_PROTO
+                    val migrated = if (decoded.layoutVersion >= 10) {
+                        decoded.copy(layoutVersion = 11, showTurboButtons = true)
+                    } else if (decoded.layoutVersion < 6) {
                         val isCustom = decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)
                         val nextPortraitScreen = if (!decoded.portraitScreen.useCustom) {
                             decoded.portraitScreen.copy(centerY = 0.30f, widthFraction = 0.94f, heightFraction = 0.43f)
@@ -474,8 +476,9 @@ object ThreeDoPrefs {
                         }
                         if (decoded.layoutVersion < 2 || !isCustom) {
                             decoded.copy(
-                                layoutVersion = 9,
+                                layoutVersion = 11,
                                 showShoulders = hasLR,
+                                showTurboButtons = true,
                                 abSpacingPercent = 132,
                                 portraitScreen = nextPortraitScreen,
                                 landscapeScreen = nextLandscapeScreen,
@@ -509,25 +512,27 @@ object ThreeDoPrefs {
                                 ls
                             }
                             decoded.copy(
-                                layoutVersion = 9,
+                                layoutVersion = 11,
                                 showShoulders = hasLR,
+                                showTurboButtons = true,
                                 portraitScreen = nextPortraitScreen,
                                 landscapeScreen = nextLandscapeScreen,
                                 landscapeControls = nextLandscape,
                             )
                         }
-                    } else if (system == ConsoleSystem.POKEMON_MINI && !decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)) {
+                    } else if (system == ConsoleSystem.ATARI_3DO_PROTO && !decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)) {
                         decoded.copy(
-                            layoutVersion = 10,
+                            layoutVersion = 11,
                             showShoulders = false,
+                            showTurboButtons = true,
                             portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
                             landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
                         )
                     } else {
                         decoded.copy(
-                            layoutVersion = 10,
+                            layoutVersion = 11,
                             showShoulders = hasLR,
-                            showTurboButtons = if (system != ConsoleSystem.POKEMON_MINI && decoded.layoutVersion < 10) false else decoded.showTurboButtons,
+                            showTurboButtons = true,
                             portraitControls = decoded.portraitControls.copy(
                                 lPos = if (hasLR) CustomControlPos(0.170f, 0.560f, 1.0f) else decoded.portraitControls.lPos,
                                 rPos = if (hasLR) CustomControlPos(0.830f, 0.560f, 1.0f) else decoded.portraitControls.rPos,
@@ -550,6 +555,7 @@ object ThreeDoPrefs {
                             ),
                         )
                     }
+
                     prefs.edit().putString(overlayPrefKey(system), json.encodeToString(migrated)).apply()
                     return migrated
                 }
@@ -560,18 +566,18 @@ object ThreeDoPrefs {
     }
 
     fun getOverlayProfile(system: ConsoleSystem): SystemOverlayProfile = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> gbOverlayState.value
-        ConsoleSystem.GBC -> gbcOverlayState.value
-        ConsoleSystem.GBA -> gbaOverlayState.value
-        ConsoleSystem.POKEMON_MINI -> pmOverlayState.value
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> gbOverlayState.value
+        ConsoleSystem.PANASONIC_M2 -> gbcOverlayState.value
+        ConsoleSystem.KONAMI_M2 -> gbaOverlayState.value
+        ConsoleSystem.ATARI_3DO_PROTO -> pmOverlayState.value
     }
 
     fun saveOverlayProfile(system: ConsoleSystem, profile: SystemOverlayProfile) {
         when (system) {
-            ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> gbOverlayState.value = profile
-            ConsoleSystem.GBC -> gbcOverlayState.value = profile
-            ConsoleSystem.GBA -> gbaOverlayState.value = profile
-            ConsoleSystem.POKEMON_MINI -> pmOverlayState.value = profile
+            ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> gbOverlayState.value = profile
+            ConsoleSystem.PANASONIC_M2 -> gbcOverlayState.value = profile
+            ConsoleSystem.KONAMI_M2 -> gbaOverlayState.value = profile
+            ConsoleSystem.ATARI_3DO_PROTO -> pmOverlayState.value = profile
         }
         prefs.edit().putString(overlayPrefKey(system), json.encodeToString(profile)).apply()
         prefsRevisionState.intValue++
@@ -606,10 +612,10 @@ object ThreeDoPrefs {
         coreConfigState.value = defaultCfg
         prefs.edit().putString("core_config_json", json.encodeToString(defaultCfg)).apply()
 
-        setSkinKey(ConsoleSystem.GB, "dmg_classic")
-        setSkinKey(ConsoleSystem.GBC, "gbc_atomic_purple")
-        setSkinKey(ConsoleSystem.GBA, "gba_indigo")
-        setSkinKey(ConsoleSystem.POKEMON_MINI, "pm_wooper_blue")
+        setSkinKey(ConsoleSystem.THREEDO_FZ1, "dmg_classic")
+        setSkinKey(ConsoleSystem.PANASONIC_M2, "gbc_atomic_purple")
+        setSkinKey(ConsoleSystem.KONAMI_M2, "gba_indigo")
+        setSkinKey(ConsoleSystem.ATARI_3DO_PROTO, "pm_wooper_blue")
         ConsoleSystem.entries.forEach { sys ->
             setSkinDimming(sys, 100)
             saveOverlayProfile(sys, defaultOverlayFor(sys))
@@ -762,7 +768,7 @@ object ThreeDoPrefs {
 
     fun getRomFilter(): RomFilter {
         val name = prefs.getString("rom_filter", RomFilter.ALL.name) ?: RomFilter.ALL.name
-        return runCatching { RomFilter.valueOf(name) }.getOrDefault(RomFilter.ALL)
+        return runCatching { RomFilter.fromString(name) }.getOrDefault(RomFilter.ALL)
     }
 
     fun setRomFilter(filter: RomFilter) {

@@ -135,12 +135,12 @@ public static class BitmapHelper
 
     public static string GetPlatformIconName(Storm3do.Core.Native.StormPlatform plat) => plat switch
     {
-        Storm3do.Core.Native.StormPlatform.Gb => "ic_plat_3do",
-        Storm3do.Core.Native.StormPlatform.Sgb => "ic_plat_3do_fz10",
-        Storm3do.Core.Native.StormPlatform.AnaloguePocket => "ic_plat_3do_goldstar",
-        Storm3do.Core.Native.StormPlatform.Gbc => "ic_plat_panasonic_m2",
-        Storm3do.Core.Native.StormPlatform.Gba => "ic_plat_konami_m2",
-        Storm3do.Core.Native.StormPlatform.PokemonMini => "ic_plat_atari_3do_proto",
+        Storm3do.Core.Native.StormPlatform.ThreeDoFz1 => "ic_plat_3do",
+        Storm3do.Core.Native.StormPlatform.ThreeDoFz10 => "ic_plat_3do_fz10",
+        Storm3do.Core.Native.StormPlatform.ThreeDoGoldstar => "ic_plat_3do_goldstar",
+        Storm3do.Core.Native.StormPlatform.PanasonicM2 => "ic_plat_panasonic_m2",
+        Storm3do.Core.Native.StormPlatform.KonamiM2 => "ic_plat_konami_m2",
+        Storm3do.Core.Native.StormPlatform.Atari3doProto => "ic_plat_atari_3do_proto",
         _ => "ic_plat_all",
     };
 

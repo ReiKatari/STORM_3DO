@@ -147,6 +147,7 @@ import com.storm3do.emulator.ui.theme.SpaceGrotesk
 import com.storm3do.emulator.ui.theme.WatermelonMono
 import com.storm3do.emulator.ui.theme.findComponentActivity
 import com.storm3do.emulator.ui.theme.watermelon
+import androidx.compose.foundation.layout.navigationBars
 
 @Composable
 fun WatermelonSwitch(
@@ -318,7 +319,7 @@ fun stormTopSystemBarInsets(): WindowInsets =
         .union(WindowInsets.displayCutout.only(WindowInsetsSides.Top))
 
 @Composable
-fun stormBottomSystemBarInsets(): WindowInsets = WindowInsets(0, 0, 0, 0)
+fun stormBottomSystemBarInsets(): WindowInsets = WindowInsets.navigationBars.union(WindowInsets.displayCutout.only(WindowInsetsSides.Bottom))
 
 @Composable
 fun stormHorizontalSafeInsets(): WindowInsets =
@@ -1553,12 +1554,12 @@ val POKEMINI_PALETTE_RES_IDS: List<Int> = listOf(
 
 fun platformIconRes(system: ConsoleSystem?): Int = when (system) {
     null -> R.drawable.ic_plat_all
-    ConsoleSystem.GB -> R.drawable.ic_plat_3do
-    ConsoleSystem.SGB -> R.drawable.ic_plat_3do_fz10
-    ConsoleSystem.ANALOGUE_POCKET -> R.drawable.ic_plat_3do_goldstar
-    ConsoleSystem.GBC -> R.drawable.ic_plat_panasonic_m2
-    ConsoleSystem.GBA -> R.drawable.ic_plat_konami_m2
-    ConsoleSystem.POKEMON_MINI -> R.drawable.ic_plat_atari_3do_proto
+    ConsoleSystem.THREEDO_FZ1 -> R.drawable.ic_plat_3do
+    ConsoleSystem.THREEDO_FZ10 -> R.drawable.ic_plat_3do_fz10
+    ConsoleSystem.THREEDO_GOLDSTAR -> R.drawable.ic_plat_3do_goldstar
+    ConsoleSystem.PANASONIC_M2 -> R.drawable.ic_plat_panasonic_m2
+    ConsoleSystem.KONAMI_M2 -> R.drawable.ic_plat_konami_m2
+    ConsoleSystem.ATARI_3DO_PROTO -> R.drawable.ic_plat_atari_3do_proto
 }
 
 data class StormDropdownItem<T>(

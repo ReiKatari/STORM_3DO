@@ -12,20 +12,20 @@ enum class SgwPlatform(
     val linkedGroup: String,
     val queryApi: Boolean = true,
 ) {
-    GB(105, "Panasonic 3DO Interactive Multiplayer", "3do_family"),
-    SGB(0, "Panasonic 3DO (FZ-10)", "3do_family", queryApi = false),
-    ANALOGUE_POCKET(0, "Panasonic 3DO (GoldStar)", "3do_family", queryApi = false),
-    GBC(215, "Panasonic M2", "3do_family"),
-    GBA(513, "Konami M2", "3do_family"),
-    POKEMON_MINI(406, "Atari 3DO Prototype", "3do_family");
+    THREEDO_FZ1(105, "Panasonic 3DO Interactive Multiplayer", "3do_family"),
+    THREEDO_FZ10(0, "Panasonic 3DO (FZ-10)", "3do_family", queryApi = false),
+    THREEDO_GOLDSTAR(0, "Panasonic 3DO (GoldStar)", "3do_family", queryApi = false),
+    PANASONIC_M2(215, "Panasonic M2", "3do_family"),
+    KONAMI_M2(513, "Konami M2", "3do_family"),
+    ATARI_3DO_PROTO(406, "Atari 3DO Prototype", "3do_family");
 
     fun toConsoleSystem(): ConsoleSystem = when (this) {
-        GB -> ConsoleSystem.GB
-        SGB -> ConsoleSystem.SGB
-        ANALOGUE_POCKET -> ConsoleSystem.ANALOGUE_POCKET
-        GBC -> ConsoleSystem.GBC
-        GBA -> ConsoleSystem.GBA
-        POKEMON_MINI -> ConsoleSystem.POKEMON_MINI
+        THREEDO_FZ1 -> ConsoleSystem.THREEDO_FZ1
+        THREEDO_FZ10 -> ConsoleSystem.THREEDO_FZ10
+        THREEDO_GOLDSTAR -> ConsoleSystem.THREEDO_GOLDSTAR
+        PANASONIC_M2 -> ConsoleSystem.PANASONIC_M2
+        KONAMI_M2 -> ConsoleSystem.KONAMI_M2
+        ATARI_3DO_PROTO -> ConsoleSystem.ATARI_3DO_PROTO
     }
 
     fun matchesFilter(entry: SgwGameEntry): Boolean =
@@ -42,21 +42,21 @@ enum class SgwPlatform(
             if (id <= 0) null else entries.firstOrNull { it.platformId == id }
 
         fun fromConsoleSystem(system: ConsoleSystem): SgwPlatform = when (system) {
-            ConsoleSystem.GB -> GB
-            ConsoleSystem.SGB -> SGB
-            ConsoleSystem.ANALOGUE_POCKET -> ANALOGUE_POCKET
-            ConsoleSystem.GBC -> GBC
-            ConsoleSystem.GBA -> GBA
-            ConsoleSystem.POKEMON_MINI -> POKEMON_MINI
+            ConsoleSystem.THREEDO_FZ1 -> THREEDO_FZ1
+            ConsoleSystem.THREEDO_FZ10 -> THREEDO_FZ10
+            ConsoleSystem.THREEDO_GOLDSTAR -> THREEDO_GOLDSTAR
+            ConsoleSystem.PANASONIC_M2 -> PANASONIC_M2
+            ConsoleSystem.KONAMI_M2 -> KONAMI_M2
+            ConsoleSystem.ATARI_3DO_PROTO -> ATARI_3DO_PROTO
         }
 
         fun fromNativePlatform(platform: Int): SgwPlatform = when (platform) {
-            NativeCore.PLATFORM_SGB -> SGB
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> ANALOGUE_POCKET
-            NativeCore.PLATFORM_GBC -> GBC
-            NativeCore.PLATFORM_GBA -> GBA
-            NativeCore.PLATFORM_POKEMON_MINI -> POKEMON_MINI
-            else -> GB
+            NativeCore.PLATFORM_SGB -> THREEDO_FZ10
+            NativeCore.PLATFORM_ANALOGUE_POCKET -> THREEDO_GOLDSTAR
+            NativeCore.PLATFORM_GBC -> PANASONIC_M2
+            NativeCore.PLATFORM_GBA -> KONAMI_M2
+            NativeCore.PLATFORM_POKEMON_MINI -> ATARI_3DO_PROTO
+            else -> THREEDO_FZ1
         }
     }
 }

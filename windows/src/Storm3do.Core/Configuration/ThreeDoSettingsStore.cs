@@ -422,9 +422,9 @@ public sealed class ThreeDoAppSettings
 
     public SystemOverlayProfile GetOverlayProfileForPlatform(StormPlatform platform) => platform switch
     {
-        StormPlatform.Gb or StormPlatform.Sgb => GbOverlayProfile,
-        StormPlatform.Gbc => GbcOverlayProfile,
-        StormPlatform.PokemonMini => PokemonMiniOverlayProfile,
+        StormPlatform.ThreeDoFz1 or StormPlatform.ThreeDoFz10 => GbOverlayProfile,
+        StormPlatform.PanasonicM2 => GbcOverlayProfile,
+        StormPlatform.Atari3doProto => PokemonMiniOverlayProfile,
         _ => GbaOverlayProfile,
     };
 }
@@ -433,7 +433,7 @@ public sealed class ThreeDoRomRecord
 {
     public string FilePath { get; set; } = string.Empty;
     public string FileName { get; set; } = string.Empty;
-    public StormPlatform Platform { get; set; } = StormPlatform.Gba;
+    public StormPlatform Platform { get; set; } = StormPlatform.KonamiM2;
     public string Title { get; set; } = string.Empty;
     public string GameCode { get; set; } = string.Empty;
     public string Maker { get; set; } = string.Empty;

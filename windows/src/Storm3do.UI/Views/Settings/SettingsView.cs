@@ -845,28 +845,6 @@ public class SettingsView : Grid
             ThreeDoLoc.T("SetColorGba")
         ], (int)s.ColorCorrectionMode, i => s.ColorCorrectionMode = (StormColorCorrectionMode)i));
 
-        var palNames = ThreeDoEmulatorSession.GetDmgPaletteNames().ToArray();
-        p.Children.Add(CreateCombo(ThreeDoLoc.Format("SetDmgPalCountFmt", palNames.Length), palNames, Math.Clamp(s.DmgPaletteIndex, 0, palNames.Length - 1), i => s.DmgPaletteIndex = i));
-        string[] pmPalettes =
-        [
-            ThreeDoLoc.T("PmPalClassicLcd"),
-            ThreeDoLoc.T("PmPalOldPokemini"),
-            ThreeDoLoc.T("PmPalBlackWhite"),
-            ThreeDoLoc.T("PmPalGreen"),
-            ThreeDoLoc.T("PmPalGreenVector"),
-            ThreeDoLoc.T("PmPalRed"),
-            ThreeDoLoc.T("PmPalRedVector"),
-            ThreeDoLoc.T("PmPalBlueLcd"),
-            ThreeDoLoc.T("PmPalLedBacklight"),
-            ThreeDoLoc.T("PmPalGirlish"),
-            ThreeDoLoc.T("PmPalBlue"),
-            ThreeDoLoc.T("PmPalBlueVector"),
-            ThreeDoLoc.T("PmPalSepia"),
-            ThreeDoLoc.T("PmPalInvertedBw")
-        ];
-
-        p.Children.Add(CreateCombo(ThreeDoLoc.T("SetPmPaletteLabel"), pmPalettes, Math.Clamp(s.PokeminiPaletteIndex, 0, 13), i => s.PokeminiPaletteIndex = Math.Clamp(i, 0, 13)));
-
         bool isLiteProfile = s.OptimizationProfile == StormOptimizationProfile.Lite;
         if (isLiteProfile)
         {
@@ -1087,7 +1065,6 @@ public class SettingsView : Grid
             }));
 
         p.Children.Add(CreateSlider(ThreeDoLoc.T("SetGhostingCheck"), 0, 100, s.LcdGhosting, "%", v => s.LcdGhosting = (int)v));
-        p.Children.Add(CreateCheck(ThreeDoLoc.T("SetSgbBorderCheck"), s.SgbBorders, v => s.SgbBorders = v));
         p.Children.Add(CreateCheck(ThreeDoLoc.T("SetBoot3dCheck"), s.Show3DBootSplash, v => s.Show3DBootSplash = v));
         p.Children.Add(CreateCheck(ThreeDoLoc.T("SetShowFpsOverlayChk"), s.ShowFpsOverlay, v =>
         {
@@ -1601,14 +1578,14 @@ public class SettingsView : Grid
             StormLinkMode.LanHost, StormLinkMode.LanClient,
             StormLinkMode.WirelessHost, StormLinkMode.WirelessClient,
             StormLinkMode.IrHost, StormLinkMode.IrClient,
-            StormLinkMode.DolphinJoyBus, StormLinkMode.GbPrinter, StormLinkMode.LocalLoopback
+            StormLinkMode.DolphinJoyBus, StormLinkMode.LocalLoopback
         ];
         string[] modeLabels =
         [
             ThreeDoLoc.T("MpModeLanHost"), ThreeDoLoc.T("MpModeLanClient"),
             ThreeDoLoc.T("MpModeWirelessHost"), ThreeDoLoc.T("MpModeWirelessClient"),
             ThreeDoLoc.T("MpModeIrHost"), ThreeDoLoc.T("MpModeIrClient"),
-            ThreeDoLoc.T("MpModeDolphin"), ThreeDoLoc.T("MpModePrinter"), ThreeDoLoc.T("MpModeLoopback")
+            ThreeDoLoc.T("MpModeDolphin"), ThreeDoLoc.T("MpModeLoopback")
         ];
         int mIdx = Math.Max(0, Array.IndexOf(modes, _mpSelectedMode));
         p.Children.Add(CreateCombo(ThreeDoLoc.T("MpUiLinkModeLabel"), modeLabels, mIdx, i => { _mpSelectedMode = modes[i]; LoadTab(_activeTabIndex); }));
@@ -1812,12 +1789,12 @@ public class SettingsView : Grid
             ThreeDoLoc.T("BezelStyleRetroMagazine"),
             ThreeDoLoc.T("BezelStyleCustom")
         ];
-        var activeProf = s.GetOverlayProfileForPlatform(Storm3doUiState.Instance.Emulator.ActivePlatform == StormPlatform.None ? StormPlatform.Gba : Storm3doUiState.Instance.Emulator.ActivePlatform);
+        var activeProf = s.GetOverlayProfileForPlatform(Storm3doUiState.Instance.Emulator.ActivePlatform == StormPlatform.None ? StormPlatform.KonamiM2 : Storm3doUiState.Instance.Emulator.ActivePlatform);
         p.Children.Add(CreateCombo(ThreeDoLoc.T("BezelThemeLabel"), bezelNames, (int)activeProf.BezelTheme, i =>
         {
             var theme = (SystemBezelTheme)i;
             if (theme != SystemBezelTheme.None) { s.ConsoleSkinEnabled = false; }
-            foreach (var plat in new[] { StormPlatform.Gb, StormPlatform.Gbc, StormPlatform.Gba, StormPlatform.PokemonMini })
+            foreach (var plat in new[] { StormPlatform.ThreeDoFz1, StormPlatform.PanasonicM2, StormPlatform.KonamiM2, StormPlatform.Atari3doProto })
             {
                 s.GetOverlayProfileForPlatform(plat).BezelTheme = theme;
             }
@@ -1878,7 +1855,6 @@ public class SettingsView : Grid
             ("TurboR", ThreeDoLoc.T("KeyTurboRLabel")),
             ("C", ThreeDoLoc.T("KeyCLabel")),
             ("Power", ThreeDoLoc.T("KeyPowerLabel")),
-            ("Shake", ThreeDoLoc.T("KeyShakeLabel")),
             ("OpenMenu", ThreeDoLoc.T("KeyOpenMenu")),
             ("FastForward", ThreeDoLoc.T("KeyFfLabel")),
             ("HoldFastForward", ThreeDoLoc.T("KeyHoldFastForward")),
@@ -2040,9 +2016,6 @@ public class SettingsView : Grid
         p.Children.Add(CreateCombo(ThreeDoLoc.T("SetRsRight"), rsActionLabels, Math.Max(0, Array.IndexOf(rsActionKeys, s.RightStickRightAction)), i => { s.RightStickRightAction = rsActionKeys[i]; Storm3doUiState.Instance.Emulator.ApplySettings(s); }));
         p.Children.Add(CreateCombo(ThreeDoLoc.T("SetRsUp"), rsActionLabels, Math.Max(0, Array.IndexOf(rsActionKeys, s.RightStickUpAction)), i => { s.RightStickUpAction = rsActionKeys[i]; Storm3doUiState.Instance.Emulator.ApplySettings(s); }));
         p.Children.Add(CreateCombo(ThreeDoLoc.T("SetRsDown"), rsActionLabels, Math.Max(0, Array.IndexOf(rsActionKeys, s.RightStickDownAction)), i => { s.RightStickDownAction = rsActionKeys[i]; Storm3doUiState.Instance.Emulator.ApplySettings(s); }));
-
-        p.Children.Add(CreateCheck(ThreeDoLoc.T("SetRtcSync"), s.UseHostRtc, v => s.UseHostRtc = v));
-        p.Children.Add(CreateSlider(ThreeDoLoc.T("SetBoktaiSolarLabel"), 0, 10, s.SolarLuxLevel, "Lux", v => s.SolarLuxLevel = (int)v));
     }
 
     private static Border Create3DPhysicalKeyBadge(string keyName, bool highlighted)

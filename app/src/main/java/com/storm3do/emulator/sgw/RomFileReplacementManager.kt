@@ -504,10 +504,10 @@ object RomFileReplacementManager {
     }
 
     private fun defaultExtFor(platform: SgwPlatform): String = when (platform) {
-        SgwPlatform.GB, SgwPlatform.SGB, SgwPlatform.ANALOGUE_POCKET -> "chd"
-        SgwPlatform.GBC -> "chd"
-        SgwPlatform.GBA -> "chd"
-        SgwPlatform.POKEMON_MINI -> "chd"
+        SgwPlatform.THREEDO_FZ1, SgwPlatform.THREEDO_FZ10, SgwPlatform.THREEDO_GOLDSTAR -> "chd"
+        SgwPlatform.PANASONIC_M2 -> "chd"
+        SgwPlatform.KONAMI_M2 -> "chd"
+        SgwPlatform.ATARI_3DO_PROTO -> "chd"
     }
 
     private fun sanitizeArchiveRomEntryName(rawEntryName: String): String? {

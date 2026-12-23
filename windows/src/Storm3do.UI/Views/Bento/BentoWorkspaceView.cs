@@ -26,12 +26,12 @@ public class BentoWorkspaceView : Grid
     private enum WorkspaceFilterKind
     {
         All = 0,
-        Gb = 1,
-        Gbc = 2,
-        Gba = 3,
+        ThreeDoFz1 = 1,
+        PanasonicM2 = 2,
+        KonamiM2 = 3,
         Mini = 4,
-        Sgb = 5,
-        AnaloguePocket = 6,
+        ThreeDoFz10 = 5,
+        ThreeDoGoldstar = 6,
         Favorites = 7,
         RusTranslations = 8,
         WithAchievements = 9,
@@ -327,14 +327,14 @@ public class BentoWorkspaceView : Grid
         var items = new List<BitmapHelper.IconDropdownItem>
         {
             new((int)WorkspaceFilterKind.All, ThreeDoLoc.T("FilterAllPlatforms"), "ic_plat_all"),
-            new((int)WorkspaceFilterKind.Gb, StormPlatform.Gb.GetDisplayName(), "ic_plat_3do"),
-            new((int)WorkspaceFilterKind.Sgb, StormPlatform.Sgb.GetDisplayName(), "ic_plat_3do_fz10"),
-            new((int)WorkspaceFilterKind.AnaloguePocket, StormPlatform.AnaloguePocket.GetDisplayName(), "ic_plat_3do_goldstar"),
-            new((int)WorkspaceFilterKind.Gbc, StormPlatform.Gbc.GetDisplayName(), "ic_plat_panasonic_m2"),
-            new((int)WorkspaceFilterKind.Gba, StormPlatform.Gba.GetDisplayName(), "ic_plat_konami_m2"),
-            new((int)WorkspaceFilterKind.Mini, StormPlatform.PokemonMini.GetDisplayName(), "ic_plat_atari_3do_proto"),
+            new((int)WorkspaceFilterKind.ThreeDoFz1, StormPlatform.ThreeDoFz1.GetDisplayName(), "ic_plat_3do"),
+            new((int)WorkspaceFilterKind.ThreeDoFz10, StormPlatform.ThreeDoFz10.GetDisplayName(), "ic_plat_3do_fz10"),
+            new((int)WorkspaceFilterKind.ThreeDoGoldstar, StormPlatform.ThreeDoGoldstar.GetDisplayName(), "ic_plat_3do_goldstar"),
+            new((int)WorkspaceFilterKind.PanasonicM2, StormPlatform.PanasonicM2.GetDisplayName(), "ic_plat_panasonic_m2"),
+            new((int)WorkspaceFilterKind.KonamiM2, StormPlatform.KonamiM2.GetDisplayName(), "ic_plat_konami_m2"),
+            new((int)WorkspaceFilterKind.Mini, StormPlatform.Atari3doProto.GetDisplayName(), "ic_plat_atari_3do_proto"),
         };
-        int curKey = _activeWorkspaceFilter is WorkspaceFilterKind.Gb or WorkspaceFilterKind.Sgb or WorkspaceFilterKind.AnaloguePocket or WorkspaceFilterKind.Gbc or WorkspaceFilterKind.Gba or WorkspaceFilterKind.Mini
+        int curKey = _activeWorkspaceFilter is WorkspaceFilterKind.ThreeDoFz1 or WorkspaceFilterKind.ThreeDoFz10 or WorkspaceFilterKind.ThreeDoGoldstar or WorkspaceFilterKind.PanasonicM2 or WorkspaceFilterKind.KonamiM2 or WorkspaceFilterKind.Mini
             ? (int)_activeWorkspaceFilter
             : (int)WorkspaceFilterKind.All;
         var combo = BitmapHelper.CreateIconDropdown(items, curKey, key =>
@@ -343,11 +343,11 @@ public class BentoWorkspaceView : Grid
             _activeWorkspaceFilter = wf;
             var coreFilter = wf switch
             {
-                WorkspaceFilterKind.Gb => ThreeDoPlatformFilter.Gb,
-                WorkspaceFilterKind.Sgb => ThreeDoPlatformFilter.Sgb,
-                WorkspaceFilterKind.AnaloguePocket => ThreeDoPlatformFilter.AnaloguePocket,
-                WorkspaceFilterKind.Gbc => ThreeDoPlatformFilter.Gbc,
-                WorkspaceFilterKind.Gba => ThreeDoPlatformFilter.Gba,
+                WorkspaceFilterKind.ThreeDoFz1 => ThreeDoPlatformFilter.ThreeDoFz1,
+                WorkspaceFilterKind.ThreeDoFz10 => ThreeDoPlatformFilter.ThreeDoFz10,
+                WorkspaceFilterKind.ThreeDoGoldstar => ThreeDoPlatformFilter.ThreeDoGoldstar,
+                WorkspaceFilterKind.PanasonicM2 => ThreeDoPlatformFilter.PanasonicM2,
+                WorkspaceFilterKind.KonamiM2 => ThreeDoPlatformFilter.KonamiM2,
                 _ => ThreeDoPlatformFilter.All,
             };
             Storm3doUiState.Instance.SetFilter(coreFilter);
@@ -362,8 +362,8 @@ public class BentoWorkspaceView : Grid
         var list = Storm3doUiState.Instance.GetFilteredRoms();
         return _activeWorkspaceFilter switch
         {
-            WorkspaceFilterKind.Sgb => list.Where(r => r.Platform == StormPlatform.Sgb || r.HardwareFlags.HasFlag(StormHwFlags.Sgb)).ToList(),
-            WorkspaceFilterKind.Mini => list.Where(r => r.Platform == StormPlatform.PokemonMini).ToList(),
+            WorkspaceFilterKind.ThreeDoFz10 => list.Where(r => r.Platform == StormPlatform.ThreeDoFz10 || r.HardwareFlags.HasFlag(StormHwFlags.Sgb)).ToList(),
+            WorkspaceFilterKind.Mini => list.Where(r => r.Platform == StormPlatform.Atari3doProto).ToList(),
             WorkspaceFilterKind.RusTranslations => list.Where(r => Storm3do.Core.Subsystems.SgwCatalogService.HasRussianTranslationMarker(r)).ToList(),
             WorkspaceFilterKind.WithAchievements => list.Where(r => !string.IsNullOrWhiteSpace(r.RaHash)).ToList(),
             WorkspaceFilterKind.RecentlyPlayed => list.Where(r => r.PlayTimeSeconds > 0).ToList(),
@@ -428,9 +428,9 @@ public class BentoWorkspaceView : Grid
             _activeWorkspaceFilter = filter;
             var coreFilter = filter switch
             {
-                WorkspaceFilterKind.Gb => ThreeDoPlatformFilter.Gb,
-                WorkspaceFilterKind.Gbc => ThreeDoPlatformFilter.Gbc,
-                WorkspaceFilterKind.Gba => ThreeDoPlatformFilter.Gba,
+                WorkspaceFilterKind.ThreeDoFz1 => ThreeDoPlatformFilter.ThreeDoFz1,
+                WorkspaceFilterKind.PanasonicM2 => ThreeDoPlatformFilter.PanasonicM2,
+                WorkspaceFilterKind.KonamiM2 => ThreeDoPlatformFilter.KonamiM2,
                 WorkspaceFilterKind.Favorites => ThreeDoPlatformFilter.Favorites,
                 _ => ThreeDoPlatformFilter.All,
             };
