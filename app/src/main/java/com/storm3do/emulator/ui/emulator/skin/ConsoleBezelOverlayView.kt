@@ -124,12 +124,64 @@ object BezelRepository {
     }
 
     fun resolvePlatformFolder(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB -> if (ThreeDoPrefs.coreConfigState.value.gbModel == ru.stormgames.threedo.NativeCore.GB_MODEL_MGB) "gbpocket" else "gb_dmg"
-        ConsoleSystem.ANALOGUE_POCKET -> "gbpocket"
-        ConsoleSystem.GBC -> "gbc"
-        ConsoleSystem.SGB -> "sgb"
-        ConsoleSystem.GBA -> "gba"
-        ConsoleSystem.POKEMON_MINI -> "pokemini"
+        ConsoleSystem.PANASONIC_M2 -> "panasonic_m2"
+        ConsoleSystem.KONAMI_M2 -> "konami_m2"
+        ConsoleSystem.ATARI_3DO_PROTO -> "atari_3do_proto"
+        else -> "3do"
+    }
+
+    private data class BezelManifestEntry(
+        val platform: String,
+        val style: String,
+        val landscapeFile: String?,
+        val portraitFile: String?,
+    )
+
+    @Volatile private var bezelManifestCache: Map<String, BezelManifestEntry>? = null
+
+    private fun ensureBezelManifest(context: Context): Map<String, BezelManifestEntry> {
+        bezelManifestCache?.let { return it }
+        val parsed = runCatching {
+            val raw = context.assets.open("bezels/bezel_manifest.json").bufferedReader().use { it.readText() }
+            val root = org.json.JSONObject(raw)
+            val map = LinkedHashMap<String, BezelManifestEntry>()
+
+            fun registerObj(obj: org.json.JSONObject, defaultPlat: String = "") {
+                val plat = obj.optString("platform", defaultPlat).trim()
+                val rawStyle = obj.optString("style", "").trim()
+                val idVal = obj.optString("id", "").trim()
+                val style = rawStyle.ifEmpty { idVal }
+                if (style.isEmpty()) return
+                val land = listOf("landscape", "assetFile", "file")
+                    .firstNotNullOfOrNull { k -> obj.optString(k, "").trim().takeIf { it.isNotEmpty() } }
+                    ?.removePrefix("bezels/")?.trimStart('/')
+                val port = listOf("portrait", "portraitAssetFile", "portraitFile")
+                    .firstNotNullOfOrNull { k -> obj.optString(k, "").trim().takeIf { it.isNotEmpty() } }
+                    ?.removePrefix("bezels/")?.trimStart('/')
+                val entry = BezelManifestEntry(plat, style, land, port)
+                if (plat.isNotEmpty()) {
+                    map["$plat/$style"] = entry
+                    if (idVal.isNotEmpty()) map.putIfAbsent("$plat/$idVal", entry)
+                } else {
+                    map["*/$style"] = entry
+                }
+            }
+
+            root.optJSONArray("bezels")?.let { arr ->
+                for (i in 0 until arr.length()) arr.optJSONObject(i)?.let { registerObj(it) }
+            }
+            root.optJSONObject("platforms")?.let { plats ->
+                val keys = plats.keys()
+                while (keys.hasNext()) {
+                    val pk = keys.next()
+                    val arr = plats.optJSONArray(pk) ?: continue
+                    for (i in 0 until arr.length()) arr.optJSONObject(i)?.let { registerObj(it, pk) }
+                }
+            }
+            map
+        }.getOrElse { emptyMap() }
+        if (parsed.isNotEmpty()) bezelManifestCache = parsed
+        return parsed
     }
 
     fun loadStudioBezelBitmap(
@@ -138,7 +190,7 @@ object BezelRepository {
         isPortrait: Boolean,
         maxW: Int,
         maxH: Int,
-        system: ConsoleSystem = ConsoleSystem.GBA,
+        system: ConsoleSystem = ConsoleSystem.KONAMI_M2,
     ): ImageBitmap? {
         if (styleKey.isBlank() || styleKey == "none" || styleKey == "custom") return null
         val folder = resolvePlatformFolder(system)
@@ -146,19 +198,26 @@ object BezelRepository {
         val cacheKey = "${folder}_${styleKey}${suffix}_${maxW.coerceAtLeast(64)}x${maxH.coerceAtLeast(64)}"
         studioCache.get(cacheKey)?.let { return it }
 
-        val candidates = if (isPortrait) {
+        val manifest = ensureBezelManifest(context)
+        val mEntry = manifest["$folder/$styleKey"] ?: manifest["$folder/${folder}_$styleKey"] ?: manifest["*/$styleKey"]
+        val manifestPath = if (isPortrait) (mEntry?.portraitFile ?: mEntry?.landscapeFile) else mEntry?.landscapeFile
+        val candidates = (listOfNotNull(manifestPath?.let { "bezels/$it" }) + if (isPortrait) {
             listOf(
                 "bezels/$folder/${styleKey}_portrait.webp",
+                "bezels/$folder/${folder}_${styleKey}_portrait.webp",
                 "bezels/$folder/${styleKey}.webp",
+                "bezels/$folder/${folder}_${styleKey}.webp",
+                "bezels/$folder/${folder}_${styleKey}.webp",
                 "bezels/${styleKey}_portrait.webp",
                 "bezels/${styleKey}.webp",
             )
         } else {
             listOf(
                 "bezels/$folder/${styleKey}.webp",
+                "bezels/$folder/${folder}_${styleKey}.webp",
                 "bezels/${styleKey}.webp",
             )
-        }
+        }).distinct()
         for (rel in candidates) {
             val bmp = runCatching {
                 context.assets.open(rel).use { stream ->
@@ -235,69 +294,69 @@ private data class BezelSystemThemeColors(
 )
 
 private fun bezelThemeFor(system: ConsoleSystem): BezelSystemThemeColors = when (system) {
-    ConsoleSystem.SGB -> BezelSystemThemeColors(
-        title = "SUPER GAME BOY",
+    ConsoleSystem.THREEDO_FZ10 -> BezelSystemThemeColors(
+        title = "PANASONIC 3DO FZ-10",
         subtitleRes = R.string.bezel_sub_gb,
-        primary = Color(0xFFD4D0C4),
-        secondary = Color(0xFF231F2C),
-        accent = Color(0xFF7C3AED),
-        shellTint = Color(0xFF9CA3AF),
-        stripeA = Color(0xFF7C3AED),
-        stripeB = Color(0xFFEF4444),
+        primary = Color(0xFF334155),
+        secondary = Color(0xFF0F172A),
+        accent = Color(0xFF38BDF8),
+        shellTint = Color(0xFF1E293B),
+        stripeA = Color(0xFF38BDF8),
+        stripeB = Color(0xFF6366F1),
         chipCodeRes = R.string.bezel_chip_gb,
     )
-    ConsoleSystem.ANALOGUE_POCKET -> BezelSystemThemeColors(
-        title = "ANALOGUE POCKET",
+    ConsoleSystem.THREEDO_GOLDSTAR -> BezelSystemThemeColors(
+        title = "GOLDSTAR 3DO",
         subtitleRes = R.string.bezel_sub_gb,
-        primary = Color(0xFF1F242D),
-        secondary = Color(0xFF0C0E14),
-        accent = Color(0xFF10B981),
-        shellTint = Color(0xFF141820),
-        stripeA = Color(0xFF10B981),
+        primary = Color(0xFF1D4ED8),
+        secondary = Color(0xFF0F172A),
+        accent = Color(0xFF60A5FA),
+        shellTint = Color(0xFF1E3A8A),
+        stripeA = Color(0xFF3B82F6),
         stripeB = Color(0xFF38BDF8),
         chipCodeRes = R.string.bezel_chip_gb,
     )
-    ConsoleSystem.GB -> BezelSystemThemeColors(
-        title = "NINTENDO GAME BOY",
+    ConsoleSystem.THREEDO_FZ1 -> BezelSystemThemeColors(
+        title = "PANASONIC 3DO FZ-1",
         subtitleRes = R.string.bezel_sub_gb,
-        primary = Color(0xFFD4D0C4),
-        secondary = Color(0xFF4B5568),
-        accent = Color(0xFF9E1F54),
-        shellTint = Color(0xFFBDB8AB),
-        stripeA = Color(0xFF8F1D4E),
-        stripeB = Color(0xFF28346B),
+        primary = Color(0xFF27272A),
+        secondary = Color(0xFF09090B),
+        accent = Color(0xFFF59E0B),
+        shellTint = Color(0xFF18181B),
+        stripeA = Color(0xFFF59E0B),
+        stripeB = Color(0xFF38BDF8),
         chipCodeRes = R.string.bezel_chip_gb,
     )
-    ConsoleSystem.GBC -> BezelSystemThemeColors(
-        title = "NINTENDO GAME BOY COLOR",
+    ConsoleSystem.PANASONIC_M2 -> BezelSystemThemeColors(
+        title = "PANASONIC M2",
         subtitleRes = R.string.bezel_sub_gbc,
-        primary = Color(0xFF7B4EF2),
-        secondary = Color(0xFF1F1638),
-        accent = Color(0xFFFFC72C),
-        shellTint = Color(0xFF5D35C9),
-        stripeA = Color(0xFFE11D6C),
+        primary = Color(0xFF4F46E5),
+        secondary = Color(0xFF1E1B4B),
+        accent = Color(0xFFA855F7),
+        shellTint = Color(0xFF312E81),
+        stripeA = Color(0xFF818CF8),
         stripeB = Color(0xFF06B6D4),
         chipCodeRes = R.string.bezel_chip_gbc,
     )
-    ConsoleSystem.GBA -> BezelSystemThemeColors(
-        title = "NINTENDO GAME BOY ADVANCE",
+    ConsoleSystem.KONAMI_M2 -> BezelSystemThemeColors(
+        title = "KONAMI M2",
         subtitleRes = R.string.bezel_sub_gba,
-        primary = Color(0xFF4F46E5),
-        secondary = Color(0xFF181C3A),
-        accent = Color(0xFF38BDF8),
-        shellTint = Color(0xFF3B359F),
-        stripeA = Color(0xFF6366F1),
-        stripeB = Color(0xFFF97316),
+        primary = Color(0xFFB91C1C),
+        secondary = Color(0xFF18181B),
+        accent = Color(0xFFFACC15),
+        shellTint = Color(0xFF7F1D1D),
+        stripeA = Color(0xFFEF4444),
+        stripeB = Color(0xFFFACC15),
         chipCodeRes = R.string.bezel_chip_gba,
     )
-    ConsoleSystem.POKEMON_MINI -> BezelSystemThemeColors(
-        title = "NINTENDO POKEMON MINI",
+    ConsoleSystem.ATARI_3DO_PROTO -> BezelSystemThemeColors(
+        title = "ATARI 3DO PROTOTYPE",
         subtitleRes = R.string.bezel_sub_pm,
-        primary = Color(0xFF2563EB),
-        secondary = Color(0xFF102247),
+        primary = Color(0xFF0EA5E9),
+        secondary = Color(0xFF0F172A),
         accent = Color(0xFFFACC15),
-        shellTint = Color(0xFF1D4ED8),
-        stripeA = Color(0xFF3B82F6),
+        shellTint = Color(0xFF0369A1),
+        stripeA = Color(0xFF38BDF8),
         stripeB = Color(0xFFFACC15),
         chipCodeRes = R.string.bezel_chip_pm,
     )
@@ -933,10 +992,10 @@ fun BezelPickerDialog(
     val colors = watermelon
     var activeTab by remember { mutableStateOf(initialSystem) }
     val profile = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> ThreeDoPrefs.gbOverlayState.value
-        ConsoleSystem.GBC -> ThreeDoPrefs.gbcOverlayState.value
-        ConsoleSystem.GBA -> ThreeDoPrefs.gbaOverlayState.value
-        ConsoleSystem.POKEMON_MINI -> ThreeDoPrefs.pmOverlayState.value
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbOverlayState.value
+        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcOverlayState.value
+        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaOverlayState.value
+        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmOverlayState.value
     }
     val activeStyle = SystemBezelStyle.fromKey(profile.bezelStyle)
 

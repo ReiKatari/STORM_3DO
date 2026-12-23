@@ -52,12 +52,12 @@ public class ThreeDoSkinAndOverlayViews : Grid
         _tabsRow = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         _tabsRow.Children.Add(BitmapHelper.CreateIconDropdown(
         [
-            new(0, StormPlatform.Gb.GetDisplayName(), "ic_plat_3do"),
-            new(4, StormPlatform.Sgb.GetDisplayName(), "ic_plat_3do_fz10"),
-            new(5, StormPlatform.AnaloguePocket.GetDisplayName(), "ic_plat_3do_goldstar"),
-            new(1, StormPlatform.Gbc.GetDisplayName(), "ic_plat_panasonic_m2"),
-            new(2, StormPlatform.Gba.GetDisplayName(), "ic_plat_konami_m2"),
-            new(3, StormPlatform.PokemonMini.GetDisplayName(), "ic_plat_atari_3do_proto"),
+            new(0, StormPlatform.ThreeDoFz1.GetDisplayName(), "ic_plat_3do"),
+            new(4, StormPlatform.ThreeDoFz10.GetDisplayName(), "ic_plat_3do_fz10"),
+            new(5, StormPlatform.ThreeDoGoldstar.GetDisplayName(), "ic_plat_3do_goldstar"),
+            new(1, StormPlatform.PanasonicM2.GetDisplayName(), "ic_plat_panasonic_m2"),
+            new(2, StormPlatform.KonamiM2.GetDisplayName(), "ic_plat_konami_m2"),
+            new(3, StormPlatform.Atari3doProto.GetDisplayName(), "ic_plat_atari_3do_proto"),
         ], _selectedSystemTab, idx =>
         {
             _selectedSystemTab = idx;
@@ -180,12 +180,12 @@ public class ThreeDoSkinAndOverlayViews : Grid
         var s = Storm3doUiState.Instance.Settings;
         StormPlatform plat = _selectedSystemTab switch
         {
-            0 => StormPlatform.Gb,
-            1 => StormPlatform.Gbc,
-            2 => StormPlatform.Gba,
-            4 => StormPlatform.Sgb,
-            5 => StormPlatform.AnaloguePocket,
-            _ => StormPlatform.PokemonMini,
+            0 => StormPlatform.ThreeDoFz1,
+            1 => StormPlatform.PanasonicM2,
+            2 => StormPlatform.KonamiM2,
+            4 => StormPlatform.ThreeDoFz10,
+            5 => StormPlatform.ThreeDoGoldstar,
+            _ => StormPlatform.Atari3doProto,
         };
 
         // 1. 3D Console Skins Catalog with Live SkiaSharp Mini-Renders

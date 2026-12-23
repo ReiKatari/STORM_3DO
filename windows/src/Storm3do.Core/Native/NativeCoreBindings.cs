@@ -28,39 +28,55 @@ public enum StormKeyMask : uint
 public enum StormPlatform : int
 {
     None = 0,
-    Gb = 1,
-    Gbc = 2,
-    Gba = 3,
-    Sgb = 4,
-    PokemonMini = 5,
-    AnaloguePocket = 6,
+    ThreeDoFz1 = 1,
+    PanasonicM2 = 2,
+    KonamiM2 = 3,
+    ThreeDoFz10 = 4,
+    Atari3doProto = 5,
+    ThreeDoGoldstar = 6,
 }
 
 public static class StormPlatformExtensions
 {
     public static string GetDisplayName(this StormPlatform platform) => platform switch
     {
-        StormPlatform.Gb => "Nintendo Game Boy",
-        StormPlatform.Sgb => "Super Game Boy",
-        StormPlatform.AnaloguePocket => "Analogue Pocket",
-        StormPlatform.Gbc => "Nintendo Game Boy Color",
-        StormPlatform.Gba => "Nintendo Game Boy Advance",
-        StormPlatform.PokemonMini => "Nintendo Pokemon Mini",
-        _ => "Nintendo Game Boy",
+        StormPlatform.ThreeDoFz1 => "Panasonic 3DO",
+        StormPlatform.ThreeDoFz10 => "Panasonic 3DO (FZ-10)",
+        StormPlatform.ThreeDoGoldstar => "Panasonic 3DO (GoldStar)",
+        StormPlatform.PanasonicM2 => "Panasonic M2",
+        StormPlatform.KonamiM2 => "Konami M2",
+        StormPlatform.Atari3doProto => "Atari 3DO Prototype",
+        _ => "Panasonic 3DO",
     };
 
     public static string GetLinkedGroup(this StormPlatform platform) => platform switch
     {
-        StormPlatform.Gb or StormPlatform.AnaloguePocket => "gb_family",
-        StormPlatform.Sgb => "sgb",
-        StormPlatform.Gbc => "gbc",
-        StormPlatform.Gba => "gba",
-        StormPlatform.PokemonMini => "pokemon_mini",
-        _ => "gb_family",
+        StormPlatform.ThreeDoFz1 or StormPlatform.ThreeDoFz10 or StormPlatform.ThreeDoGoldstar => "3do_family",
+        StormPlatform.PanasonicM2 => "panasonic_m2",
+        StormPlatform.KonamiM2 => "konami_m2",
+        StormPlatform.Atari3doProto => "atari_3do_proto",
+        _ => "3do_family",
     };
 
     public static bool MatchesLinkedGroup(this StormPlatform filter, StormPlatform candidate) =>
         filter == candidate || filter.GetLinkedGroup() == candidate.GetLinkedGroup();
+
+    public static StormPlatform FromString(string? raw)
+    {
+        var k = raw?.Trim().ToUpperInvariant() ?? string.Empty;
+        if (int.TryParse(k, out int num) && Enum.IsDefined(typeof(StormPlatform), num))
+            return (StormPlatform)num;
+        return k switch
+        {
+            "THREEDO_FZ1" or "THREEDOFZ1" or "3DO" or "GB" => StormPlatform.ThreeDoFz1,
+            "THREEDO_FZ10" or "THREEDOFZ10" or "SGB" => StormPlatform.ThreeDoFz10,
+            "THREEDO_GOLDSTAR" or "THREEDOGOLDSTAR" or "ANALOGUE_POCKET" or "ANALOGUEPOCKET" => StormPlatform.ThreeDoGoldstar,
+            "PANASONIC_M2" or "PANASONICM2" or "GBC" => StormPlatform.PanasonicM2,
+            "KONAMI_M2" or "KONAMIM2" or "GBA" => StormPlatform.KonamiM2,
+            "ATARI_3DO_PROTO" or "ATARI3DOPROTO" or "POKEMON_MINI" or "POKEMONMINI" => StormPlatform.Atari3doProto,
+            _ => StormPlatform.None,
+        };
+    }
 }
 
 public enum StormCoreBackend : int

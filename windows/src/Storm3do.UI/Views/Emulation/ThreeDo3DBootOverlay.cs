@@ -112,12 +112,12 @@ public class ThreeDo3DBootOverlay : Border
         _platformText.Foreground = new SolidColorBrush(c);
         _platformText.Text = platform switch
         {
-            StormPlatform.Gb => "NINTENDO GAME BOY",
-            StormPlatform.Gbc => "NINTENDO GAME BOY COLOR",
-            StormPlatform.Sgb => "SUPER GAME BOY",
-            StormPlatform.AnaloguePocket => "ANALOGUE POCKET",
-            StormPlatform.PokemonMini => "NINTENDO POKEMON MINI",
-            _ => "NINTENDO GAME BOY ADVANCE",
+            StormPlatform.ThreeDoFz1 => "PANASONIC 3DO",
+            StormPlatform.PanasonicM2 => "PANASONIC M2",
+            StormPlatform.ThreeDoFz10 => "PANASONIC 3DO FZ-10",
+            StormPlatform.ThreeDoGoldstar => "PANASONIC 3DO GOLDSTAR",
+            StormPlatform.Atari3doProto => "ATARI 3DO PROTOTYPE",
+            _ => "KONAMI M2",
         };
         _subText.Text = ThreeDoLoc.Format("BootCoreSkipHintFmt", coreName);
         _bar.Foreground = new SolidColorBrush(c);

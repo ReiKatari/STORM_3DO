@@ -51,11 +51,11 @@ class SkinsAndOverlayLayoutAuditTest {
     )
 
     private val allPlatforms = listOf(
-        PlatformSpec("GB", NativeCore.PLATFORM_GB, ConsoleSystem.GB, 160, 144),
-        PlatformSpec("SGB", NativeCore.PLATFORM_SGB, ConsoleSystem.GB, 256, 224),
-        PlatformSpec("GBC", NativeCore.PLATFORM_GBC, ConsoleSystem.GBC, 160, 144),
-        PlatformSpec("GBA", NativeCore.PLATFORM_GBA, ConsoleSystem.GBA, 240, 160),
-        PlatformSpec("POKEMON_MINI", NativeCore.PLATFORM_POKEMON_MINI, ConsoleSystem.POKEMON_MINI, 96, 64),
+        PlatformSpec("GB", NativeCore.PLATFORM_GB, ConsoleSystem.THREEDO_FZ1, 160, 144),
+        PlatformSpec("SGB", NativeCore.PLATFORM_SGB, ConsoleSystem.THREEDO_FZ1, 256, 224),
+        PlatformSpec("GBC", NativeCore.PLATFORM_GBC, ConsoleSystem.PANASONIC_M2, 160, 144),
+        PlatformSpec("GBA", NativeCore.PLATFORM_GBA, ConsoleSystem.KONAMI_M2, 240, 160),
+        PlatformSpec("POKEMON_MINI", NativeCore.PLATFORM_POKEMON_MINI, ConsoleSystem.ATARI_3DO_PROTO, 96, 64),
     )
 
     private fun collectActiveControlBoxes(
@@ -63,7 +63,7 @@ class SkinsAndOverlayLayoutAuditTest {
         profile: SystemOverlayProfile,
         r: ResolvedControlRects,
     ): List<Pair<String, Rect>> {
-        val isPm = system == ConsoleSystem.POKEMON_MINI
+        val isPm = system == ConsoleSystem.ATARI_3DO_PROTO
         val showShoulders = !isPm && profile.showShoulders
         val out = mutableListOf<Pair<String, Rect>>()
 
@@ -117,10 +117,10 @@ class SkinsAndOverlayLayoutAuditTest {
 
     @Test
     fun everyPlatformHasAtLeastTenUniqueConsoleSkinsOnAndroidAndWindows() {
-        val gbSkins = ThreeDoSkinId.forSystem(ConsoleSystem.GB).filter { it != ThreeDoSkinId.NONE }
-        val gbcSkins = ThreeDoSkinId.forSystem(ConsoleSystem.GBC).filter { it != ThreeDoSkinId.NONE }
-        val gbaSkins = ThreeDoSkinId.forSystem(ConsoleSystem.GBA).filter { it != ThreeDoSkinId.NONE }
-        val pmSkins = ThreeDoSkinId.forSystem(ConsoleSystem.POKEMON_MINI).filter { it != ThreeDoSkinId.NONE }
+        val gbSkins = ThreeDoSkinId.forSystem(ConsoleSystem.THREEDO_FZ1).filter { it != ThreeDoSkinId.NONE }
+        val gbcSkins = ThreeDoSkinId.forSystem(ConsoleSystem.PANASONIC_M2).filter { it != ThreeDoSkinId.NONE }
+        val gbaSkins = ThreeDoSkinId.forSystem(ConsoleSystem.KONAMI_M2).filter { it != ThreeDoSkinId.NONE }
+        val pmSkins = ThreeDoSkinId.forSystem(ConsoleSystem.ATARI_3DO_PROTO).filter { it != ThreeDoSkinId.NONE }
 
         assertTrue("GB skins must be >= 12 (found ${gbSkins.size})", gbSkins.size >= 12)
         assertTrue("GBC skins must be >= 12 (found ${gbcSkins.size})", gbcSkins.size >= 12)

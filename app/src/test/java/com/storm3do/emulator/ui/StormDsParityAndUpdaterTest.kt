@@ -661,11 +661,11 @@ class StormDsParityAndUpdaterTest {
         val repoRoot = resolveRepoRoot()
 
         val gradle = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradle.contains("versionCode = 10005"))
-        assertTrue(gradle.contains("versionName = \"1.0.5\""))
+        assertTrue(gradle.contains("versionCode = 10006"))
+        assertTrue(gradle.contains("versionName = \"1.0.6\""))
 
         val coreHeader = File(repoRoot, "core/include/storm_3do_core.h").readText(Charsets.UTF_8)
-        assertTrue(coreHeader.contains("#define STORM_3DO_VERSION_STRING \"1.0.5\""))
+        assertTrue(coreHeader.contains("#define STORM_3DO_VERSION_STRING \"1.0.6\""))
 
         val installerPs1 = File(repoRoot, "windows/Build_Installer.ps1").readText(Charsets.UTF_8)
         assertTrue(Regex("\\\$appVersion\\s*=\\s*\"\\d+\\.\\d+\\.\\d+\"").containsMatchIn(installerPs1))
@@ -698,7 +698,7 @@ class StormDsParityAndUpdaterTest {
 
         val winSkin = File(repoRoot, "windows/src/Storm3do.UI/Views/Emulation/ThreeDoConsoleSkinRenderer.cs").readText(Charsets.UTF_8)
         assertFalse(winSkin.contains("STORM Aurora"))
-        assertTrue(winSkin.contains("STORM AURORA GBA"))
+        assertTrue(winSkin.contains("STORM AURORA PRO"))
 
         val winOverlay = File(repoRoot, "windows/src/Storm3do.UI/Views/Emulation/ThreeDoOverlayRenderer.cs").readText(Charsets.UTF_8)
         assertFalse(winOverlay.contains("STORM Neon"))
@@ -760,7 +760,7 @@ class StormDsParityAndUpdaterTest {
         listOf("GB Studio").forEach { removed ->
             assertFalse("Windows CatalogView must not contain '$removed'", winCatalog.contains(removed))
         }
-        assertFalse("Windows CatalogView must not auto-hide PokemonMini chip", winCatalog.contains("CatalogFilterKind.PokemonMini => hasPm"))
+        assertFalse("Windows CatalogView must not auto-hide PokemonMini chip", winCatalog.contains("CatalogFilterKind.Atari3doProto => hasPm"))
 
         val watermelonKt = File(repoRoot, "app/src/main/java/com/storm3do/emulator/ui/common/WatermelonComponents.kt").readText(Charsets.UTF_8)
         assertTrue(watermelonKt.contains("fun StormDsCompactConfirmDialog("))
@@ -837,7 +837,7 @@ class StormDsParityAndUpdaterTest {
         val landscapeVp = com.storm3do.emulator.ui.emulator.skin.computeGameViewportRect(
             containerW = 2400,
             containerH = 1080,
-            system = com.storm3do.emulator.model.ConsoleSystem.GBA,
+            system = com.storm3do.emulator.model.ConsoleSystem.KONAMI_M2,
             skinId = com.storm3do.emulator.ui.emulator.skin.ThreeDoSkinId.NONE,
             aspectMode = 0,
             nativeW = 240,
@@ -850,7 +850,7 @@ class StormDsParityAndUpdaterTest {
         val portraitVp = com.storm3do.emulator.ui.emulator.skin.computeGameViewportRect(
             containerW = 1080,
             containerH = 2400,
-            system = com.storm3do.emulator.model.ConsoleSystem.GBA,
+            system = com.storm3do.emulator.model.ConsoleSystem.KONAMI_M2,
             skinId = com.storm3do.emulator.ui.emulator.skin.ThreeDoSkinId.NONE,
             aspectMode = 0,
             nativeW = 240,
@@ -875,11 +875,11 @@ class StormDsParityAndUpdaterTest {
     fun storm_3do_single_core_arm64_wx_jit_and_vulkan_portability_contracts_hold() {
         val repoRoot = resolveRepoRoot()
         val gradleText = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradleText.contains("versionName = \"1.0.5\""))
+        assertTrue(gradleText.contains("versionName = \"1.0.6\""))
         assertTrue(gradleText.contains("targets(\"storm_3do_core\")"))
 
         val headerText = File(repoRoot, "core/include/storm_3do_core.h").readText(Charsets.UTF_8)
-        assertTrue(headerText.contains("STORM_3DO_VERSION_STRING \"1.0.5\""))
+        assertTrue(headerText.contains("STORM_3DO_VERSION_STRING \"1.0.6\""))
 
         val compilerHpp = File(repoRoot, "core/src/storm_compiler.hpp").readText(Charsets.UTF_8)
         assertTrue(compilerHpp.contains("FASTMEM_SLOT_COUNT = 16"))

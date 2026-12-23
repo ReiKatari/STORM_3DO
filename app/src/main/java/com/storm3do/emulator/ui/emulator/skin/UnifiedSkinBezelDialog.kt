@@ -86,16 +86,16 @@ fun UnifiedSkinBezelDialog(
     var activeSection by remember { mutableIntStateOf(initialSection.coerceIn(0, 1)) }
 
     val selectedKey = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> ThreeDoPrefs.gbSkinState.value
-        ConsoleSystem.GBC -> ThreeDoPrefs.gbcSkinState.value
-        ConsoleSystem.GBA -> ThreeDoPrefs.gbaSkinState.value
-        ConsoleSystem.POKEMON_MINI -> ThreeDoPrefs.pmSkinState.value
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinState.value
+        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinState.value
+        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinState.value
+        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinState.value
     }
     val dimming = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> ThreeDoPrefs.gbSkinDimmingState.intValue
-        ConsoleSystem.GBC -> ThreeDoPrefs.gbcSkinDimmingState.intValue
-        ConsoleSystem.GBA -> ThreeDoPrefs.gbaSkinDimmingState.intValue
-        ConsoleSystem.POKEMON_MINI -> ThreeDoPrefs.pmSkinDimmingState.intValue
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinDimmingState.intValue
+        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinDimmingState.intValue
+        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinDimmingState.intValue
+        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinDimmingState.intValue
     }
     val skinEnabled = ThreeDoPrefs.coreConfigState.value.consoleSkinEnabled
     val autoSkinBezel = ThreeDoPrefs.autoSkinBezelOrientationState.value

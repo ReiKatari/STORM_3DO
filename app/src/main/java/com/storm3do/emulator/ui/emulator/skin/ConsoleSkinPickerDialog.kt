@@ -74,16 +74,16 @@ fun ConsoleSkinPickerDialog(
     var activeTab by remember { mutableStateOf(initialSystem) }
 
     val selectedKey = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> ThreeDoPrefs.gbSkinState.value
-        ConsoleSystem.GBC -> ThreeDoPrefs.gbcSkinState.value
-        ConsoleSystem.GBA -> ThreeDoPrefs.gbaSkinState.value
-        ConsoleSystem.POKEMON_MINI -> ThreeDoPrefs.pmSkinState.value
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinState.value
+        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinState.value
+        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinState.value
+        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinState.value
     }
     val dimming = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> ThreeDoPrefs.gbSkinDimmingState.intValue
-        ConsoleSystem.GBC -> ThreeDoPrefs.gbcSkinDimmingState.intValue
-        ConsoleSystem.GBA -> ThreeDoPrefs.gbaSkinDimmingState.intValue
-        ConsoleSystem.POKEMON_MINI -> ThreeDoPrefs.pmSkinDimmingState.intValue
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinDimmingState.intValue
+        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinDimmingState.intValue
+        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinDimmingState.intValue
+        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinDimmingState.intValue
     }
     val skinEnabled = ThreeDoPrefs.coreConfigState.value.consoleSkinEnabled
     val skins = remember(activeTab) { ThreeDoSkinId.forSystem(activeTab) }
@@ -355,13 +355,13 @@ internal fun SkinMiniPreview(
         val wPx = with(density) { maxWidth.toPx() }.toInt().coerceAtLeast(1)
         val hPx = with(density) { maxHeight.toPx() }.toInt().coerceAtLeast(1)
         val natW = when (system) {
-            ConsoleSystem.GBA -> 240
-            ConsoleSystem.POKEMON_MINI -> 96
+            ConsoleSystem.KONAMI_M2 -> 240
+            ConsoleSystem.ATARI_3DO_PROTO -> 96
             else -> 160
         }
         val natH = when (system) {
-            ConsoleSystem.GBA -> 160
-            ConsoleSystem.POKEMON_MINI -> 64
+            ConsoleSystem.KONAMI_M2 -> 160
+            ConsoleSystem.ATARI_3DO_PROTO -> 64
             else -> 144
         }
         val rect = remember(wPx, hPx, system, skinId) {
