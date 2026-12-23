@@ -80,10 +80,10 @@
     <string name="sec_covers">कवर आर्ट स्रोत</string>
     <string name="sec_badges">कार्ड बैज</string>
     <string name="toggle_libretro_covers">Libretro BoxArt कवर</string>
-    <string name="toggle_libretro_covers_sub">Official boxart from The 3DO Company - 3DO index (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">The 3DO Company से आधिकारिक बॉक्सआर्ट - 3DO इंडेक्स (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">RetroAchievements बैज</string>
     <string name="toggle_ra_covers_sub">ROM हैश द्वारा RetroAchievements से आधिकारिक गेम बैज डाउनलोड करें</string>
-    <string name="toggle_platform_badge">Platform Badge (3DO / M2 / Proto)</string>
+    <string name="toggle_platform_badge">प्लेटफ़ॉर्म बैज (3DO / M2 / Proto)</string>
     <string name="toggle_region_badge">क्षेत्र बैज (USA / EUR / JPN / RUS)</string>
     <string name="toggle_hw_badges">हार्डवेयर बैज (RTC / SOLAR / RUMBLE / GYRO)</string>
     <string name="toggle_ra_badge">RetroAchievements ट्रॉफ़ी बैज</string>
@@ -237,7 +237,7 @@
     <string name="update_latest">आपके पास नवीनतम संस्करण %s है</string>
     <string name="update_available_fmt">अपडेट उपलब्ध है: %s</string>
     <string name="update_dialog_title">अपडेट उपलब्ध है</string>
-    <string name="update_dialog_size_mb_fmt">%.1f एमबी</string>
+    <string name="update_dialog_size_mb_fmt">%1$.1f एमबी</string>
     <string name="update_now">अपडेट करें</string>
     <string name="update_skip">छोड़ें</string>
     <string name="update_install">अपडेट इंस्टॉल करें</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">रिवाइंड के लिए कोई फ़्रेम उपलब्ध नहीं</string>
     <string name="toast_solar_fmt">सौर सेंसर: %d/10</string>
     <string name="overlay_title">स्क्रीन, ओवरले और शेडर्स</string>
-    <string name="overlay_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
+    <string name="overlay_subtitle">Panasonic 3DO, M2 और Atari 3DO Prototype के लिए स्वतंत्र प्रोफ़ाइल</string>
     <string name="overlay_editor_btn_fmt">स्क्रीन और बटन संपादक (%s)</string>
     <string name="overlay_ra_shader_fmt">RetroArch .slangp शेडर (%s)</string>
     <string name="overlay_librashader_active">librashader सक्रिय (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">%2$s पर %1$d लिखा गया</string>
     <string name="ram_cheat_added_fmt">चीट जोड़ा गया: %s</string>
     <string name="skin_title">कंसोल शेल (3D स्किन)</string>
-    <string name="skin_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
+    <string name="skin_subtitle">Panasonic 3DO, M2 और Atari 3DO Prototype के लिए स्वतंत्र प्रोफ़ाइल</string>
     <string name="skin_brightness_fmt">शेल चमक (%s)</string>
     <string name="skin_none">बिना स्किन (पूर्ण स्क्रीन)</string>
     <string name="boot_initializing">STORM 3DO प्रारंभ हो रहा है...</string>
@@ -986,10 +986,10 @@
     <string name="err_download_failed">डाउनलोड विफल</string>
     <string name="err_no_writable_rom_dir">कोई लिखने योग्य ROM फ़ोल्डर सेट नहीं है</string>
     <string name="err_cancelled">उपयोगकर्ता द्वारा रद्द</string>
-    <string name="err_invalid_rom">Downloaded file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
+    <string name="err_invalid_rom">डाउनलोड की गई फ़ाइल एक मान्य 3DO छवि (.chd/.iso/.cue/.bin) नहीं है</string>
     <string name="err_write_rom_failed">ROM फ़ाइल लिखने में विफल</string>
     <string name="err_rom_dir_readonly">ROM फ़ोल्डर केवल-पठनीय या अनुपलब्ध है</string>
-    <string name="err_invalid_replacement_rom">Replacement file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
+    <string name="err_invalid_replacement_rom">प्रतिस्थापन फ़ाइल मान्य 3DO इमेज (.chd/.iso/.cue/.bin) नहीं है</string>
     <string name="err_write_replacement_failed">प्रतिस्थापन ROM लिखने में विफल</string>
     <string name="err_zip_no_rom">ZIP संग्रह में कोई .gb/.gbc/.gba/.sgb ROM फ़ाइल नहीं है</string>
     <string name="err_7z_no_rom">7z संग्रह में कोई .gb/.gbc/.gba/.sgb ROM फ़ाइल नहीं है</string>
@@ -1130,7 +1130,7 @@
     <string name="update_source_github">GitHub रिलीज़</string>
     <string name="use_global_setting">ग्लोबल सेटिंग का उपयोग करें</string>
     <!-- 2.1.0 STORM DS 1:1 Parity -->
-    <string name="about_app_desc">Flagship Panasonic 3DO Interactive Multiplayer emulator</string>
+    <string name="about_app_desc">प्रमुख Panasonic 3DO इंटरैक्टिव मल्टीप्लेयर एमुलेटर</string>
     <string name="about_cat_credits">श्रेय और आभार</string>
     <string name="about_device_info_title">डिवाइस और हार्डवेयर</string>
     <string name="about_version_title">संस्करण</string>
@@ -1364,7 +1364,7 @@
     <string name="storm_compiler_mode_ultra">अल्ट्रा (STORM COMPILER मैक्स)</string>
     <string name="storm_compiler_mode_ultra_desc">पूर्ण STORM COMPILER पाइपलाइन: FastMem + SIMD NEON/SSE2 + XOR अनुकूलन</string>
     <string name="qbtn_screenshot">स्क्रीनशॉट</string>
-    <string name="about_credits_master1274_title">master1274 (4PDA)</string>
+    <string name="about_credits_master1274_title">मास्टर1274 (4पीडीए)</string>
     <string name="about_credits_master1274_summary">मूल्यवान परीक्षण योगदान, विस्तृत बग रिपोर्ट और इंटरफ़ेस व प्रदर्शन सुधार</string>
     <string name="vid_fsr_q_native">नेटिव AA (100%)</string>
     <string name="vid_fsr_q_super">सुपर क्वालिटी (80%)</string>

@@ -80,10 +80,10 @@
     <string name="sec_covers">Fuentes de portadas</string>
     <string name="sec_badges">Insignias de tarjeta</string>
     <string name="toggle_libretro_covers">Portadas Libretro BoxArt</string>
-    <string name="toggle_libretro_covers_sub">Official boxart from The 3DO Company - 3DO index (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">Carátulas oficiales de The 3DO Company - índice 3DO (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">Insignias de RetroAchievements</string>
     <string name="toggle_ra_covers_sub">Descargar insignias oficiales desde RetroAchievements por hash de ROM</string>
-    <string name="toggle_platform_badge">Platform Badge (3DO / M2 / Proto)</string>
+    <string name="toggle_platform_badge">Insignia de plataforma (3DO / M2 / Proto)</string>
     <string name="toggle_region_badge">Insignia de región (USA / EUR / JPN / RUS)</string>
     <string name="toggle_hw_badges">Insignias de hardware (RTC / SOLAR / RUMBLE / GYRO)</string>
     <string name="toggle_ra_badge">Insignia trofeo RetroAchievements</string>
@@ -237,7 +237,7 @@
     <string name="update_latest">Tienes la última versión %s</string>
     <string name="update_available_fmt">Actualización disponible: %s</string>
     <string name="update_dialog_title">Actualización disponible</string>
-    <string name="update_dialog_size_mb_fmt">%.1f MB tamaño</string>
+    <string name="update_dialog_size_mb_fmt">%1$.1f MB tamaño</string>
     <string name="update_now">Actualizar</string>
     <string name="update_skip">Omitir</string>
     <string name="update_install">Instalar actualización</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">No hay fotogramas para rebobinar</string>
     <string name="toast_solar_fmt">Sol: %d/10</string>
     <string name="overlay_title">Pantalla, overlay y shaders</string>
-    <string name="overlay_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
+    <string name="overlay_subtitle">Perfiles independientes para Panasonic 3DO, M2 y Atari 3DO Prototype</string>
     <string name="overlay_editor_btn_fmt">Editor de pantalla y botones (%s)</string>
     <string name="overlay_ra_shader_fmt">Shader RetroArch .slangp (%s)</string>
     <string name="overlay_librashader_active">librashader activo (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">Escrito %1$d en %2$s</string>
     <string name="ram_cheat_added_fmt">Truco añadido: %s</string>
     <string name="skin_title">Carcasa de consola (Skin 3D)</string>
-    <string name="skin_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
+    <string name="skin_subtitle">Perfiles independientes para Panasonic 3DO, M2 y Atari 3DO Prototype</string>
     <string name="skin_brightness_fmt">Brillo de carcasa (%s)</string>
     <string name="skin_none">Sin carcasa (Pantalla completa)</string>
     <string name="boot_initializing">Inicializando STORM 3DO...</string>
@@ -826,7 +826,7 @@
     <string name="skin_gbasp_pearl_blue">GBA SP Azul perla FZ-10</string>
     <string name="skin_gbasp_nes_classic">GBA SP NES Clásico</string>
     <string name="skin_gbasp_zelda_gold">GBA SP Triforce Oro</string>
-    <string name="skin_gbm_famicom">GB Micro Famicom 20th</string>
+    <string name="skin_gbm_famicom">GB Micro Famicom 20.º Aniv.</string>
     <string name="skin_gbm_silver">GB Micro Plata clásico</string>
     <string name="skin_gba_storm_aurora">STORM AURORA GBA</string>
     <string name="btn_style_dmg_magenta">DMG Magenta</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">Error de descarga</string>
     <string name="err_no_writable_rom_dir">No hay carpeta de ROM con permisos de escritura</string>
     <string name="err_cancelled">Cancelado por el usuario</string>
-    <string name="err_invalid_rom">Downloaded file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
+    <string name="err_invalid_rom">El archivo descargado no es una imagen 3DO válida (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_rom_failed">Error al escribir el archivo ROM</string>
     <string name="err_rom_dir_readonly">La carpeta ROM es de solo lectura o no está disponible</string>
-    <string name="err_invalid_replacement_rom">Replacement file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
+    <string name="err_invalid_replacement_rom">El archivo de reemplazo no es una imagen 3DO válida (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_replacement_failed">Error al escribir la ROM de reemplazo</string>
     <string name="err_zip_no_rom">El archivo ZIP no contiene ninguna ROM .gb/.gbc/.gba/.sgb</string>
     <string name="err_7z_no_rom">El archivo 7z no contiene ninguna ROM .gb/.gbc/.gba/.sgb</string>
@@ -1134,7 +1134,7 @@
     <string name="update_source_github">Versiones de GitHub</string>
     <string name="use_global_setting">Usar ajuste global</string>
     <!-- 2.1.0 STORM DS 1:1 Parity -->
-    <string name="about_app_desc">Flagship Panasonic 3DO Interactive Multiplayer emulator</string>
+    <string name="about_app_desc">Emulador insignia de Panasonic 3DO Interactive Multiplayer</string>
     <string name="about_cat_credits">Créditos y agradecimientos</string>
     <string name="about_device_info_title">Dispositivo y hardware</string>
     <string name="about_version_title">Versión</string>

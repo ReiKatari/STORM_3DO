@@ -80,10 +80,10 @@
     <string name="sec_covers">Cover-Quellen</string>
     <string name="sec_badges">Karten-Badges</string>
     <string name="toggle_libretro_covers">Libretro BoxArt-Cover</string>
-    <string name="toggle_libretro_covers_sub">Official boxart from The 3DO Company - 3DO index (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">Offizielle Cover von The 3DO Company - 3DO-Index (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">RetroAchievements-Abzeichen</string>
     <string name="toggle_ra_covers_sub">Offizielle Spielabzeichen von RetroAchievements per ROM-Hash herunterladen</string>
-    <string name="toggle_platform_badge">Platform Badge (3DO / M2 / Proto)</string>
+    <string name="toggle_platform_badge">Plattform-Abzeichen (3DO / M2 / Proto)</string>
     <string name="toggle_region_badge">Regions-Badge (USA / EUR / JPN / RUS)</string>
     <string name="toggle_hw_badges">Hardware-Badges (RTC / SOLAR / RUMBLE / GYRO)</string>
     <string name="toggle_ra_badge">RetroAchievements-Trophäen-Badge</string>
@@ -185,7 +185,7 @@
     <string name="mp_mode_lan_link">LAN / WLAN Link-Kabel (2P-4P)</string>
     <string name="mp_mode_wireless">GBA Wireless-Adapter (AGB-015 RFU)</string>
     <string name="mp_mode_ir">GBC Infrarot-Verbindung (IR)</string>
-    <string name="mp_mode_dolphin">Dolphin GameCube JoyBus-Link</string>
+    <string name="mp_mode_dolphin">Dolphin JoyBus-Link</string>
     <string name="mp_mode_printer">Game Boy Printer (Auto-PNG)</string>
     <string name="mp_mode_loopback">Lokaler Loopback-Link</string>
     <string name="mp_host_room">Raum hosten</string>
@@ -237,7 +237,7 @@
     <string name="update_latest">Aktuelle Version %s installiert</string>
     <string name="update_available_fmt">Update verfügbar: %s</string>
     <string name="update_dialog_title">Update verfügbar</string>
-    <string name="update_dialog_size_mb_fmt">%.1f MB Größe</string>
+    <string name="update_dialog_size_mb_fmt">%1$.1f MB Größe</string>
     <string name="update_now">Aktualisieren</string>
     <string name="update_skip">Überspringen</string>
     <string name="update_install">Update installieren</string>
@@ -277,7 +277,7 @@
     <string name="toast_rewind_empty">Keine Frames zum Zurückspulen</string>
     <string name="toast_solar_fmt">Sonne: %d/10</string>
     <string name="overlay_title">Bildschirm, Overlay &amp; Shader</string>
-    <string name="overlay_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
+    <string name="overlay_subtitle">Unabhängige Profile für Panasonic 3DO, M2 &amp; Atari 3DO Prototyp</string>
     <string name="overlay_editor_btn_fmt">Bildschirm- &amp; Tasten-Editor (%s)</string>
     <string name="overlay_ra_shader_fmt">RetroArch-.slangp-Shader (%s)</string>
     <string name="overlay_librashader_active">librashader aktiv (GLES3 + Vulkan)</string>
@@ -345,7 +345,7 @@
     <string name="ram_written_fmt">%1$d nach %2$s geschrieben</string>
     <string name="ram_cheat_added_fmt">Cheat hinzugefügt: %s</string>
     <string name="skin_title">Konsolengehäuse (3D-Skin)</string>
-    <string name="skin_subtitle">Independent profiles for Panasonic 3DO, M2 &amp; Atari 3DO Prototype</string>
+    <string name="skin_subtitle">Unabhängige Profile für Panasonic 3DO, M2 &amp; Atari 3DO Prototyp</string>
     <string name="skin_brightness_fmt">Gehäuse-Helligkeit (%s)</string>
     <string name="skin_none">Ohne Gehäuse (Vollbild)</string>
     <string name="boot_initializing">STORM 3DO wird initialisiert...</string>
@@ -565,7 +565,7 @@
     <string name="video_interlock_banner_fsr_vulkan_fmt">Aktiv: %1$s (Vulkan CPU-Upscaling; für GPU-Shader OpenGL ES 3.2 oder .slangp wählen)</string>
     <string name="video_interlock_banner_builtin">Integrierter Filter aktiv. Für Schärfe und Presets AMD FSR 1 oder AMD FSR 3 wählen</string>
     <string name="video_interlock_locked_by_slangp">Durch aktives .slangp-Preset gesperrt</string>
-    <string name="video_interlock_locked_by_max_perf_tag">Im Leistungsprofil gesperrt</string>
+    <string name="video_interlock_locked_by_max_perf_tag">In Leistung gesperrt</string>
     <string name="video_interlock_frame_gen_locked_max_perf">Im Leistungsprofil gesperrt. Optimierungsprofil auf Ausgewogen oder Hohe Genauigkeit stellen</string>
     <string name="fsr_interlock_requires_fsr">Nur verfügbar, wenn AMD FSR 1 oder AMD FSR 3.1 ausgewählt ist</string>
     <string name="video_interlock_frame_gen_vulkan_hz_warn">Vulkan benötigt ein 90+ Hz Display; bei 60 Hz OpenGL ES 3.2 nutzen</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">Download fehlgeschlagen</string>
     <string name="err_no_writable_rom_dir">Kein beschreibbarer ROM-Ordner konfiguriert</string>
     <string name="err_cancelled">Vom Benutzer abgebrochen</string>
-    <string name="err_invalid_rom">Downloaded file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
+    <string name="err_invalid_rom">Heruntergeladene Datei ist kein gültiges 3DO-Abbild (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_rom_failed">ROM-Datei konnte nicht geschrieben werden</string>
     <string name="err_rom_dir_readonly">ROM-Ordner ist schreibgeschützt oder nicht verfügbar</string>
-    <string name="err_invalid_replacement_rom">Replacement file is not a valid 3DO image (.chd/.iso/.cue/.bin)</string>
+    <string name="err_invalid_replacement_rom">Ersatzdatei ist kein gültiges 3DO-Abbild (.chd/.iso/.cue/.bin)</string>
     <string name="err_write_replacement_failed">Ersatz-ROM konnte nicht geschrieben werden</string>
     <string name="err_zip_no_rom">ZIP-Archiv enthält keine .gb/.gbc/.gba/.sgb-ROM</string>
     <string name="err_7z_no_rom">7z-Archiv enthält keine .gb/.gbc/.gba/.sgb-ROM</string>
@@ -1035,8 +1035,8 @@
     <string name="btn_style_pm_wooper_blue">PM Felino-Blau</string>
     <string name="btn_style_pocket_minimal_black">Pocket Minimal Schwarz</string>
     <string name="btn_style_pocket_smoked_glass">Pocket Rauchglas</string>
-    <string name="ctrl_section_pokemini">Atari 3DO Prototype</string>
-    <string name="filter_pokemon_mini">Atari 3DO Prototype</string>
+    <string name="ctrl_section_pokemini">Atari 3DO Prototyp</string>
+    <string name="filter_pokemon_mini">Atari 3DO Prototyp</string>
     <string name="fps_counter_sub">Aktuelle FPS und Frame-Zeit über dem Spielbildschirm anzeigen</string>
     <string name="fps_counter_title">FPS-Zähler anzeigen</string>
     <string name="fps_pos_bottom_left">Unten links</string>
@@ -1134,7 +1134,7 @@
     <string name="update_source_github">GitHub-Releases</string>
     <string name="use_global_setting">Globale Einstellung verwenden</string>
     <!-- 2.1.0 STORM DS 1:1 Parity -->
-    <string name="about_app_desc">Flagship Panasonic 3DO Interactive Multiplayer emulator</string>
+    <string name="about_app_desc">Flaggschiff-Emulator für Panasonic 3DO Interactive Multiplayer</string>
     <string name="about_cat_credits">Danksagungen und Anerkennungen</string>
     <string name="about_device_info_title">Gerät &amp; Hardware</string>
     <string name="about_version_title">Spielversion</string>
@@ -1202,7 +1202,7 @@
     <string name="cc_off">Deaktiviert (Roh-RGB)</string>
     <string name="cc_curves">Präzise Kurven (Correct Curves)</string>
     <string name="cc_modern_balanced">Modern Ausgewogen (Balanced)</string>
-    <string name="cc_modern_boost">Modern Kräftig (Modern Boost)</string>
+    <string name="cc_modern_boost">Modern Kräftig</string>
     <string name="cc_reduce_contrast">Kontrast reduzieren</string>
     <string name="cc_low_contrast">Geringer Kontrast</string>
     <string name="cc_modern_accurate">Modern Präzise (Modern Accurate)</string>
