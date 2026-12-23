@@ -9,13 +9,13 @@
 
 > Флагманский кроссплатформенный эмулятор Panasonic 3DO Interactive Multiplayer для Android и Windows x64 на базе STORM CORE (Opera / FreeDO) с поддержкой CHD, 20 3D-скинами, RetroAchievements и единой папкой хранения.
 
-**Версия:** `1.0.5` | **GitHub:** [STORM_3DO](https://github.com/ReiKatari/STORM_3DO) | **Релизы:** [Релиз 1.0.5](https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.5) | **STORM GAMES WORLD:** [Страница программы](https://stormgamesworld.ru/programs?repo=STORM_3DO) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
+**Версия:** `1.0.6` | **GitHub:** [STORM_3DO](https://github.com/ReiKatari/STORM_3DO) | **Релизы:** [Релиз 1.0.6](https://github.com/ReiKatari/STORM_3DO/releases/tag/1.0.6) | **STORM GAMES WORLD:** [Страница программы](https://stormgamesworld.ru/programs?repo=STORM_3DO) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
 ## О проекте
 
 **STORM 3DO** - это современный 100% бесплатный эмулятор с открытым исходным кодом (без рекламы, подписок и телеметрии) для **Panasonic 3DO Interactive Multiplayer** и семейства `3do_family` на **Android 8.0+ (API 26+)** и **Windows 10/11 (x64)**.
 
-Приложение открывается в полноэкранном режиме без системных панелей и стартовой заставки, работает на нативном ядре **STORM CORE** на базе **Opera (`libretro/opera-libretro`)** с ускорителем **STORM COMPILER**, изолированным сканером образов `.chd/.iso/.cue/.bin`, источником обложек `The_3DO_Company_-_3DO`, **20 процедурными 3D-корпусами и безелами**, **RetroAchievements (`RC_CONSOLE_3DO = 43`)** и полной локализацией на 12 языков.
+Приложение открывается в полноэкранном режиме без системных панелей и стартовой заставки, работает на нативном ядре **STORM CORE** на базе **Opera (`libretro/opera-libretro`)** с ускорителем **STORM COMPILER**, изолированным сканером образов `.chd/.iso/.cue/.bin`, источником обложек `The_3DO_Company_-_3DO`, **20 процедурными 3D-корпусами и безелями**, **RetroAchievements (`RC_CONSOLE_3DO = 43`)** и полной локализацией на 12 языков.
 
 ## Технологический стек
 
@@ -37,15 +37,15 @@
 
 | Файл релиза | Платформа | Описание |
 | --- | --- | --- |
-| `STORM_3DO_1.0.5.apk` | Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Подписанный APK с ядром Opera, 20 3D-скинами, `/storage/emulated/0/STORM 3DO/` и 12 языками |
-| `STORM_3DO_1.0.5_Windows.zip` | Windows 10/11 (x64) | Портативная сборка `STORM 3DO.exe` + `storm_3do_core.dll` |
-| `STORM_3DO_1.0.5_Setup.exe` | Windows 10/11 (x64) | Установщик `STORM INSTALLER` с подписью `STORM TEAM` и чистым удалением |
+| `STORM_3DO_1.0.6.apk` | Android 8.0+ (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Подписанный APK с ядром Opera, 20 3D-скинами, `/storage/emulated/0/STORM 3DO/` и 12 языками |
+| `STORM_3DO_1.0.6_Windows.zip` | Windows 10/11 (x64) | Портативная сборка `STORM 3DO.exe` + `storm_3do_core.dll` |
+| `STORM_3DO_1.0.6_Setup.exe` | Windows 10/11 (x64) | Установщик `STORM INSTALLER` с подписью `STORM TEAM` и чистым удалением |
 
 ## Ключевые возможности
 
 - **Нативное ядро `storm_3do_core` на базе Opera**: закреплённый коммит `ad9d717a44076282f059830ddf52f716bbd844d2`, нативное чтение CHD (`HAVE_CHD`), быстрый детерминированный ненулевой CRC32, строгий белый список расширений `.chd/.iso/.cue/.bin`, выравнивание `alignas(64)` и флаги `-O3` / `/O2 /Gy /OPT:REF /OPT:ICF`.
 - **Графика, Vulkan и шейдеры**: Vulkan 1.1, OpenGL ES 3.2, пользовательские драйверы Qualcomm Adreno (`libadrenotools`), шейдеры RetroArch (`librashader`), режимы 3D-глубины и 7 калибровочных ТВ-таблиц с живым фоном.
-- **20 3D-скинов и безелов**: по 5 аутентичных стилей для каждой из 4 платформ семейства на Android и Windows, импорт пользовательских PNG-безелов, проверенная геометрия кнопок без наложений (`OverlayGeometryBoundsTest`).
+- **20 3D-скинов и безелей**: по 5 аутентичных стилей для каждой из 4 платформ семейства на Android и Windows, импорт пользовательских PNG-безелей, проверенная геометрия кнопок без наложений (`OverlayGeometryBoundsTest`).
 - **Быстрое сохранение/загрузка и перемотка**: мгновенные слоты (`F5` / `F8`), автосохранение, перемотка времени назад (Rewind) с переиспользуемым буфером без пер-кадровых аллокаций и строгие блокировки режима RetroAchievements **Hardcore**.
 - **Аудио DSP и RetroAchievements**: низколатентный вывод через Google Oboe (Android) и WinMM (Windows), двухступенчатая стереопанорама Dual-Stage (якорь баса 140 Гц, псевдостерео >220 Гц, лимитер 0.85, кэш `std::exp`), официальная библиотека **rcheevos** (`RC_CONSOLE_3DO = 43`).
 - **Единая папка хранения `/storage/emulated/0/STORM 3DO/` (E317)**: при наличии разрешения доступа к файлам создаются все 13 стандартных подпапок (`bios`, `saves`, `states`, `cheats`, `covers`, `screenshots`, `shaders`, `bezels`, `roms`, `logs`, `settings`, `drivers`, `cache`) с безопасным односторонним копированием существующих данных и откатом к Scoped Storage; драйверы Vulkan `.so` остаются в `filesDir/vulkan_drivers`.
