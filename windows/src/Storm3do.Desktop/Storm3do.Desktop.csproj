@@ -8,9 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>STORM 3DO</AssemblyName>
     <RootNamespace>Storm3do.Desktop</RootNamespace>
-    <Version>1.0.6</Version>
-    <AssemblyVersion>1.0.6.0</AssemblyVersion>
-    <FileVersion>1.0.6.0</FileVersion>
+    <Version>1.0.7</Version>
+    <AssemblyVersion>1.0.7.0</AssemblyVersion>
+    <FileVersion>1.0.7.0</FileVersion>
     <Company>STORM TEAM</Company>
     <Product>STORM 3DO</Product>
     <Description>STORM 3DO - Panasonic 3DO Interactive Multiplayer Emulator</Description>

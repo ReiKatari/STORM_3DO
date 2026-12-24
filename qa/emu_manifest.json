@@ -1,8 +1,8 @@
 {
   "schema": "storm.emu.qa/1",
   "emulator": "STORM 3DO",
-  "version": "1.0.5",
-  "version_code": 10005,
+  "version": "1.0.7",
+  "version_code": 10007,
   "rules_version_audited": 332,
   "package_name": "com.storm3do.emulator",
   "native_prefix": "storm_3do",
@@ -35,8 +35,8 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "releases/STORM_3DO_1.0.5.apk",
-  "artifact_sha256": "a5afb525d4ede4e82729acc2d2f5739773979df98179a035988c7c504666c98e",
+  "artifact_path": "F:\\STORM 3DO\\app\\build\\outputs\\apk\\release\\STORM_3DO_1.0.7.apk",
+  "artifact_sha256": "d672457820a68cdf24b725ec98d14fe5bda46214c4927c4c8e9942aa88a7540e",
   "release_artifacts": {
     "android_apk": {
       "path": "releases/STORM_3DO_1.0.5.apk",
