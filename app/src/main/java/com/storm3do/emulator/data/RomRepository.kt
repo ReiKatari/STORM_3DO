@@ -28,7 +28,7 @@ import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 
 object RomRepository {
-    private val ROM_EXTENSIONS = setOf("chd", "iso", "cue", "bin")
+    private val ROM_EXTENSIONS = setOf("cue", "bin", "iso", "chd", "ccd", "img", "mds", "mdf", "nrg", "m3u")
     private val ARCHIVE_EXTENSIONS = setOf("zip", "7z")
     private val GENERIC_ROM_BASENAMES = setOf("disc", "disk", "game", "rom", "cdrom", "track01", "track 01", "image", "data")
     private val AUTO_DISCOVERY_SUBDIRS = listOf(
@@ -157,9 +157,10 @@ object RomRepository {
         val seenPhysicalKeys = HashSet<String>(result.size)
         val deduped = ArrayList<RomEntry>(result.size)
         for (entry in result) {
+            val physKeyForTrack = resolvePhysicalPathKey(context, entry.uriString)
+            if (physKeyForTrack != null && OpticalManifestHelper.isCompanionTrackForDirectory(File(physKeyForTrack))) continue
             if (!seenUris.add(entry.uriString)) continue
-            val physicalKey = resolvePhysicalPathKey(context, entry.uriString)
-            if (physicalKey != null && !seenPhysicalKeys.add(physicalKey)) continue
+            if (physKeyForTrack != null && !seenPhysicalKeys.add(physKeyForTrack)) continue
             deduped.add(entry)
         }
         ThreeDoPrefs.saveCachedRoms(deduped)
@@ -195,6 +196,7 @@ object RomRepository {
     ) {
         if (depth > 8) return
         val children = dir.listFiles() ?: return
+        val excludedTracks = OpticalManifestHelper.collectExcludedLocalFileNames(children)
         for (child in children) {
             if (child.isDirectory) {
                 scanLocalDir(context, child, existingByUri, out, depth + 1, forceRescan)
@@ -203,6 +205,7 @@ object RomRepository {
             val name = child.name
             val ext = name.substringAfterLast('.', "").lowercase()
             if (ext !in ROM_EXTENSIONS && ext !in ARCHIVE_EXTENSIONS) continue
+            if (name.lowercase() in excludedTracks) continue
             val uri = Uri.fromFile(child)
             val uriStr = uri.toString()
             val isArchive = ext in ARCHIVE_EXTENSIONS
@@ -242,6 +245,7 @@ object RomRepository {
     ) {
         if (depth > 8) return
         val children = dir.listFiles()
+        val excludedTracks = OpticalManifestHelper.collectExcludedDocFileNames(context, children)
         for (child in children) {
             val childName = child.name ?: continue
             if (child.isDirectory) {
@@ -250,6 +254,7 @@ object RomRepository {
             }
             val ext = childName.substringAfterLast('.', "").lowercase()
             if (ext !in ROM_EXTENSIONS && ext !in ARCHIVE_EXTENSIONS) continue
+            if (childName.lowercase() in excludedTracks) continue
 
             val uriStr = child.uri.toString()
             val isArchive = ext in ARCHIVE_EXTENSIONS
@@ -416,7 +421,10 @@ object RomRepository {
                 tmpArchive.delete()
             }
         }
-        return extracted.firstOrNull { it.extension.equals("cue", ignoreCase = true) }
+        return extracted.firstOrNull { it.extension.equals("m3u", ignoreCase = true) }
+            ?: extracted.firstOrNull { it.extension.equals("cue", ignoreCase = true) }
+            ?: extracted.firstOrNull { it.extension.equals("ccd", ignoreCase = true) }
+            ?: extracted.firstOrNull { it.extension.equals("mds", ignoreCase = true) }
             ?: extracted.firstOrNull { it.extension.equals("chd", ignoreCase = true) }
             ?: extracted.firstOrNull { it.extension.equals("iso", ignoreCase = true) }
             ?: extracted.firstOrNull()
@@ -461,7 +469,10 @@ object RomRepository {
         val cacheDir = File(context.cacheDir, "active_roms").apply { mkdirs() }
         val keyDir = File(cacheDir, "arc_${getRomStorageKey(rom)}")
         val existingPrimary = keyDir.listFiles()?.let { files ->
-            files.firstOrNull { it.isFile && it.extension.equals("cue", ignoreCase = true) }
+            files.firstOrNull { it.isFile && it.extension.equals("m3u", ignoreCase = true) }
+                ?: files.firstOrNull { it.isFile && it.extension.equals("cue", ignoreCase = true) }
+                ?: files.firstOrNull { it.isFile && it.extension.equals("ccd", ignoreCase = true) }
+                ?: files.firstOrNull { it.isFile && it.extension.equals("mds", ignoreCase = true) }
                 ?: files.firstOrNull { it.isFile && it.extension.equals("chd", ignoreCase = true) }
                 ?: files.firstOrNull { it.isFile && it.extension.equals("iso", ignoreCase = true) }
                 ?: files.firstOrNull { it.isFile && it.extension.lowercase() in ROM_EXTENSIONS }

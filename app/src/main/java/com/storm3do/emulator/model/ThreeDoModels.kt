@@ -180,7 +180,7 @@ data class OrientationControlsLayout(
             val qy = 0.048f
             return OrientationControlsLayout(
                 dpadPos = CustomControlPos(0.195f, 0.765f, 1.0f),
-                abPos = CustomControlPos(0.815f, 0.785f, 1.0f),
+                abPos = CustomControlPos(0.755f, 0.775f, 1.0f),
                 btnAPos = CustomControlPos(0.900f, 0.755f, 1.0f),
                 btnBPos = CustomControlPos(0.730f, 0.815f, 1.0f),
                 selectPos = CustomControlPos(0.340f, 0.925f, 1.0f),
@@ -204,7 +204,7 @@ data class OrientationControlsLayout(
 
         fun defaultLandscape(): OrientationControlsLayout = OrientationControlsLayout(
             dpadPos = CustomControlPos(0.065f, 0.665f, 0.76f),
-            abPos = CustomControlPos(0.935f, 0.735f, 0.78f),
+            abPos = CustomControlPos(0.918f, 0.735f, 0.72f),
             btnAPos = CustomControlPos(0.958f, 0.695f, 0.78f),
             btnBPos = CustomControlPos(0.886f, 0.775f, 0.78f),
             selectPos = CustomControlPos(0.065f, 0.915f, 0.88f),
@@ -253,7 +253,7 @@ data class OrientationControlsLayout(
 
         fun defaultLandscapePokemonMini(): OrientationControlsLayout = OrientationControlsLayout(
             dpadPos = CustomControlPos(0.065f, 0.620f, 0.76f),
-            abPos = CustomControlPos(0.935f, 0.735f, 0.78f),
+            abPos = CustomControlPos(0.918f, 0.735f, 0.72f),
             btnAPos = CustomControlPos(0.958f, 0.695f, 0.78f),
             btnBPos = CustomControlPos(0.886f, 0.775f, 0.78f),
             selectPos = CustomControlPos(0.065f, 0.905f, 0.88f),
@@ -291,7 +291,7 @@ data class ScreenRectConfig(
 
 @Serializable
 data class SystemOverlayProfile(
-    val layoutVersion: Int = 8, // 7 = flexible per-element visibility/scale + configurable RIGHT_STICK
+    val layoutVersion: Int = 12, // 12 = authentic no-turbo defaults + volumetric 3D layout
     val layoutPreset: String = OverlayLayoutPreset.CLASSIC_HANDHELD.key,
     val buttonStyle: String = "storm_neon",
     val customAccentColorHex: String = "",
@@ -326,7 +326,7 @@ data class SystemOverlayProfile(
     val swapDpadAndStick: Boolean = false,
     val showRightStick: Boolean = false,
     val rightStickMapping: String = RightStickMapping.AB_LR.key,
-    val showTurboButtons: Boolean = true,
+    val showTurboButtons: Boolean = false,
     val portraitScreen: ScreenRectConfig = ScreenRectConfig(
         useCustom = false, screenPreset = 0, hideSkinInFullscreen = true, centerX = 0.50f, centerY = 0.30f, widthFraction = 0.94f, heightFraction = 0.43f, aspectMode = 0, rotationDeg = 0,
     ),

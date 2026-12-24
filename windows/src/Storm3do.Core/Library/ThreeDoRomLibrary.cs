@@ -153,7 +153,7 @@ public sealed partial class ThreeDoRomLibrary
     public static bool IsSupportedRomExtension(string filePath)
     {
         string ext = Path.GetExtension(filePath).ToLowerInvariant();
-        return ext is ".chd" or ".iso" or ".cue" or ".bin" or ".zip" or ".7z";
+        return ext is ".cue" or ".bin" or ".iso" or ".chd" or ".ccd" or ".img" or ".mds" or ".mdf" or ".nrg" or ".m3u" or ".m2" or ".zip" or ".7z";
     }
 
     public async Task ScanDirectoriesAsync(IEnumerable<string>? userFolders, CancellationToken ct = default)
@@ -184,8 +184,9 @@ public sealed partial class ThreeDoRomLibrary
 
                 try
                 {
-                    var files = Directory.EnumerateFiles(dir, "*.*", SearchOption.AllDirectories)
-                        .Where(IsSupportedRomExtension);
+                    var files = OpticalManifestHelper.FilterDiscoveredFiles(
+                        Directory.EnumerateFiles(dir, "*.*", SearchOption.AllDirectories)
+                            .Where(IsSupportedRomExtension));
 
                     foreach (string file in files)
                     {
@@ -242,7 +243,7 @@ public sealed partial class ThreeDoRomLibrary
             foreach (var f in Directory.EnumerateFiles(tmp, "*.*", SearchOption.AllDirectories))
             {
                 string ext = Path.GetExtension(f).ToLowerInvariant();
-                if (ext is ".chd" or ".iso" or ".cue" or ".bin")
+                if (ext is ".cue" or ".bin" or ".iso" or ".chd" or ".ccd" or ".img" or ".mds" or ".mdf" or ".nrg" or ".m3u" or ".m2")
                 {
                     romBytes = File.ReadAllBytes(f);
                     innerEntryName = Path.GetFileName(f);
@@ -271,7 +272,7 @@ public sealed partial class ThreeDoRomLibrary
             {
                 if (string.IsNullOrEmpty(entry.Name) || entry.Length <= 0 || entry.Length > maxRomBytes) continue;
                 string ext = Path.GetExtension(entry.Name).ToLowerInvariant();
-                if (ext is ".chd" or ".iso" or ".cue" or ".bin")
+                if (ext is ".cue" or ".bin" or ".iso" or ".chd" or ".ccd" or ".img" or ".mds" or ".mdf" or ".nrg" or ".m3u" or ".m2")
                 {
                     match = entry;
                     break;
@@ -395,7 +396,7 @@ public sealed partial class ThreeDoRomLibrary
         string ext = Path.GetExtension(innerName).ToLowerInvariant();
         StormPlatform plat = ext switch
         {
-            ".chd" or ".iso" or ".cue" or ".bin" => StormPlatform.ThreeDoFz1,
+            ".cue" or ".bin" or ".iso" or ".chd" or ".ccd" or ".img" or ".mds" or ".mdf" or ".nrg" or ".m3u" => StormPlatform.ThreeDoFz1,
             ".m2" => StormPlatform.PanasonicM2,
             _ => StormPlatform.None,
         };

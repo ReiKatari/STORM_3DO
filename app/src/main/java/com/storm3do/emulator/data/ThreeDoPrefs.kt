@@ -85,34 +85,34 @@ object ThreeDoPrefs {
 
     fun defaultOverlayFor(system: ConsoleSystem): SystemOverlayProfile = when (system) {
         ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> SystemOverlayProfile(
-            layoutVersion = 11,
+            layoutVersion = 12,
             buttonStyle = "dmg_magenta",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = true,
-            showTurboButtons = true,
+            showTurboButtons = false,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
         ConsoleSystem.PANASONIC_M2 -> SystemOverlayProfile(
-            layoutVersion = 11,
+            layoutVersion = 12,
             buttonStyle = "gbc_atomic_purple",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = true,
-            showTurboButtons = true,
+            showTurboButtons = false,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
         ConsoleSystem.KONAMI_M2 -> SystemOverlayProfile(
-            layoutVersion = 11,
+            layoutVersion = 12,
             buttonStyle = "gba_indigo",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = true,
-            showTurboButtons = true,
+            showTurboButtons = false,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
         ConsoleSystem.ATARI_3DO_PROTO -> SystemOverlayProfile(
-            layoutVersion = 11,
+            layoutVersion = 12,
             buttonStyle = "pm_wooper_blue",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = false,
@@ -458,10 +458,17 @@ object ThreeDoPrefs {
         if (!raw.isNullOrBlank()) {
             val decoded = runCatching { json.decodeFromString<SystemOverlayProfile>(raw) }.getOrNull()
             if (decoded != null) {
-                if (decoded.layoutVersion < 11) {
+                if (decoded.layoutVersion < 12) {
                     val hasLR = system != ConsoleSystem.ATARI_3DO_PROTO
+                    val isCustomPreset = decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)
                     val migrated = if (decoded.layoutVersion >= 10) {
-                        decoded.copy(layoutVersion = 11, showTurboButtons = true)
+                        decoded.copy(
+                            layoutVersion = 12,
+                            showShoulders = hasLR,
+                            showTurboButtons = false,
+                            portraitControls = if (!isCustomPreset) OrientationControlsLayout.defaultPortrait(hasShoulders = hasLR) else decoded.portraitControls,
+                            landscapeControls = if (!isCustomPreset) OrientationControlsLayout.defaultLandscape() else decoded.landscapeControls,
+                        )
                     } else if (decoded.layoutVersion < 6) {
                         val isCustom = decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)
                         val nextPortraitScreen = if (!decoded.portraitScreen.useCustom) {
@@ -476,9 +483,9 @@ object ThreeDoPrefs {
                         }
                         if (decoded.layoutVersion < 2 || !isCustom) {
                             decoded.copy(
-                                layoutVersion = 11,
+                                layoutVersion = 12,
                                 showShoulders = hasLR,
-                                showTurboButtons = true,
+                                showTurboButtons = false,
                                 abSpacingPercent = 132,
                                 portraitScreen = nextPortraitScreen,
                                 landscapeScreen = nextLandscapeScreen,
@@ -512,9 +519,9 @@ object ThreeDoPrefs {
                                 ls
                             }
                             decoded.copy(
-                                layoutVersion = 11,
+                                layoutVersion = 12,
                                 showShoulders = hasLR,
-                                showTurboButtons = true,
+                                showTurboButtons = false,
                                 portraitScreen = nextPortraitScreen,
                                 landscapeScreen = nextLandscapeScreen,
                                 landscapeControls = nextLandscape,
@@ -522,17 +529,17 @@ object ThreeDoPrefs {
                         }
                     } else if (system == ConsoleSystem.ATARI_3DO_PROTO && !decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)) {
                         decoded.copy(
-                            layoutVersion = 11,
+                            layoutVersion = 12,
                             showShoulders = false,
-                            showTurboButtons = true,
+                            showTurboButtons = false,
                             portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
                             landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
                         )
                     } else {
                         decoded.copy(
-                            layoutVersion = 11,
+                            layoutVersion = 12,
                             showShoulders = hasLR,
-                            showTurboButtons = true,
+                            showTurboButtons = false,
                             portraitControls = decoded.portraitControls.copy(
                                 lPos = if (hasLR) CustomControlPos(0.170f, 0.560f, 1.0f) else decoded.portraitControls.lPos,
                                 rPos = if (hasLR) CustomControlPos(0.830f, 0.560f, 1.0f) else decoded.portraitControls.rPos,
