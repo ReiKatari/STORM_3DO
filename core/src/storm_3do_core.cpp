@@ -102,7 +102,9 @@ bool is_m2_or_proto_path(const std::string& path) {
 bool is_supported_3do_ext(const char* path) {
     if (!path || path[0] == '\0') return false;
     const std::string ext = to_lower_copy(fs::path(path).extension().string());
-    return ext == ".chd" || ext == ".iso" || ext == ".cue" || ext == ".bin" || ext == ".m2";
+    return ext == ".cue" || ext == ".bin" || ext == ".iso" || ext == ".chd" ||
+           ext == ".ccd" || ext == ".img" || ext == ".mds" || ext == ".mdf" ||
+           ext == ".nrg" || ext == ".m3u" || ext == ".m2";
 }
 
 uint32_t crc32_update(uint32_t crc, const uint8_t* data, size_t len) {
@@ -377,6 +379,21 @@ int16_t opera_input_state_cb(unsigned port, unsigned device, unsigned, unsigned 
     Storm3doContext* ctx = g_active_ctx;
     if (!ctx || port > 1 || device != RETRO_DEVICE_JOYPAD) return 0;
     const uint32_t m = ctx->pad_masks[port];
+    if (id == RETRO_DEVICE_ID_JOYPAD_MASK) {
+        int16_t bits = 0;
+        if (m & STORM_KEY_UP)     bits |= (1 << RETRO_DEVICE_ID_JOYPAD_UP);
+        if (m & STORM_KEY_DOWN)   bits |= (1 << RETRO_DEVICE_ID_JOYPAD_DOWN);
+        if (m & STORM_KEY_LEFT)   bits |= (1 << RETRO_DEVICE_ID_JOYPAD_LEFT);
+        if (m & STORM_KEY_RIGHT)  bits |= (1 << RETRO_DEVICE_ID_JOYPAD_RIGHT);
+        if (m & STORM_KEY_A)      bits |= (1 << RETRO_DEVICE_ID_JOYPAD_Y);      /* Opera jp.a */
+        if (m & STORM_KEY_B)      bits |= (1 << RETRO_DEVICE_ID_JOYPAD_B);      /* Opera jp.b */
+        if (m & STORM_KEY_C)      bits |= (1 << RETRO_DEVICE_ID_JOYPAD_A);      /* Opera jp.c */
+        if (m & STORM_KEY_L)      bits |= (1 << RETRO_DEVICE_ID_JOYPAD_L);
+        if (m & STORM_KEY_R)      bits |= (1 << RETRO_DEVICE_ID_JOYPAD_R);
+        if (m & STORM_KEY_START)  bits |= (1 << RETRO_DEVICE_ID_JOYPAD_START);  /* Opera jp.p (Play/Pause) */
+        if (m & STORM_KEY_SELECT) bits |= (1 << RETRO_DEVICE_ID_JOYPAD_SELECT); /* Opera jp.x (Stop) */
+        return bits;
+    }
     switch (id) {
         case RETRO_DEVICE_ID_JOYPAD_UP:     return (m & STORM_KEY_UP) ? 1 : 0;
         case RETRO_DEVICE_ID_JOYPAD_DOWN:   return (m & STORM_KEY_DOWN) ? 1 : 0;

@@ -269,7 +269,9 @@ fun computeGameViewportRect(
     val rotated = customScreen != null && (customScreen.rotationDeg == 90 || customScreen.rotationDeg == 270)
     val srcW = (if (rotated) nativeH else nativeW).coerceAtLeast(64).toFloat()
     val srcH = (if (rotated) nativeW else nativeH).coerceAtLeast(64).toFloat()
-    val srcAspect = srcW / srcH
+    // Panasonic 3DO CRT titles target 4:3 DAR; keep generous side rails for the FZ-1 D-pad & A/B/C arc
+    val baseDar = 4f / 3f
+    val srcAspect = if (rotated) (1f / baseDar) else baseDar
     val cw = (containerW.toFloat() - safeLeftPx - safeRightPx).coerceAtLeast(64f)
     val ch = (containerH.toFloat() - safeTopPx - safeBottomPx).coerceAtLeast(64f)
     val originX = safeLeftPx
@@ -335,8 +337,8 @@ fun computeGameViewportRect(
             targetW = srcW * intScale
             targetH = srcH * intScale
         }
-        val left = if (isLandscape) (containerW.toFloat() - targetW) / 2f else originX + (cw - targetW) / 2f
-        val top = if (isLandscape) (containerH.toFloat() - targetH) / 2f else originY + (ch * 0.105f).coerceAtMost((ch - targetH) / 2f)
+        val left = originX + (cw - targetW) / 2f
+        val top = originY + if (isLandscape) (ch - targetH) / 2f else (ch * 0.105f).coerceAtMost((ch - targetH) / 2f)
         return Rect(left, top, left + targetW, top + targetH)
     }
 
@@ -358,8 +360,8 @@ fun computeGameViewportRect(
             targetW = srcW * intScale
             targetH = srcH * intScale
         }
-        val left = if (isLandscape) (containerW.toFloat() - targetW) / 2f else originX + (cw - targetW) / 2f
-        val top = if (isLandscape) (containerH.toFloat() - targetH) / 2f else originY + (ch * 0.095f).coerceAtLeast(24f)
+        val left = originX + (cw - targetW) / 2f
+        val top = originY + if (isLandscape) (ch - targetH) / 2f else (ch * 0.095f).coerceAtLeast(24f)
         return Rect(left, top, left + targetW, top + targetH)
     }
 

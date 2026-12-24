@@ -69,7 +69,7 @@ public static class ThreeDoOverlayRenderer
         double deckH = Math.Clamp(height * 0.19 * s, 72, 155);
         double cy = height - deckH * 0.54;
 
-        double dpadR = Math.Clamp(deckH * 0.34, 24, 50);
+        double dpadR = Math.Clamp(deckH * 0.40, 28, 56);
         double dpadCx = Math.Clamp(width * 0.085, dpadR + 14, 128);
         double arm = dpadR * 0.72;
         boxes.Add(new(StormKeyMask.Up, new Rect(dpadCx - arm * 0.5, cy - dpadR, arm, arm)));
@@ -78,7 +78,7 @@ public static class ThreeDoOverlayRenderer
         boxes.Add(new(StormKeyMask.Right, new Rect(dpadCx + dpadR - arm, cy - arm * 0.5, arm, arm)));
 
         // Curved 3DO A, B, C buttons
-        double btnR = Math.Clamp(deckH * 0.175, 14, 28);
+        double btnR = Math.Clamp(deckH * 0.20, 16, 32);
         double spacingFactor = Math.Clamp(profile.AbSpacingPercent, 95, 200) / 100.0;
         double stepX = btnR * 2.15 * spacingFactor;
         double cCx = width - btnR - 18;
@@ -107,8 +107,9 @@ public static class ThreeDoOverlayRenderer
         double pillW = Math.Clamp(44 * s, 34, 68);
         double pillH = Math.Clamp(18 * s, 14, 24);
         double pillY = height - pillH - 10;
-        boxes.Add(new(StormKeyMask.Select, new Rect(Math.Max(14, dpadCx - pillW * 0.5), pillY, pillW, pillH), Label: "X"));
-        boxes.Add(new(StormKeyMask.Start, new Rect(Math.Min(width - pillW - 14, bCx - pillW * 0.5), pillY, pillW, pillH), Label: "P"));
+        double centerMid = width * 0.5;
+        boxes.Add(new(StormKeyMask.Select, new Rect(centerMid - pillW - 10, pillY, pillW, pillH), Label: "[] X"));
+        boxes.Add(new(StormKeyMask.Start, new Rect(centerMid + 10, pillY, pillW, pillH), Label: ">|| P"));
 
         if (profile.ShowLR)
         {
@@ -376,7 +377,7 @@ public static class ThreeDoOverlayRenderer
         canvas.DrawCircle(cx, cy, radius, border);
 
         float textSize = label.Length > 2 ? Math.Clamp(radius * 0.48f, 8f, 13f) : Math.Clamp(radius * 0.85f, 11f, 20f);
-        using var font = new SKFont(SKTypeface.Default, textSize);
+        using var font = new SKFont(SKTypeface.FromFamilyName("Segoe UI", SKFontStyle.Bold) ?? SKTypeface.Default, textSize);
         using var tp = new SKPaint { Color = glyphCol, IsAntialias = true };
         canvas.DrawText(label, cx, cy + textSize * 0.35f, SKTextAlign.Center, font, tp);
     }
@@ -394,7 +395,7 @@ public static class ThreeDoOverlayRenderer
         canvas.DrawRoundRect(new SKRoundRect(rect, rect.Height * 0.5f), border);
 
         float textSize = Math.Clamp(rect.Height * 0.48f, 8.5f, 12f);
-        using var font = new SKFont(SKTypeface.Default, textSize);
+        using var font = new SKFont(SKTypeface.FromFamilyName("Segoe UI", SKFontStyle.Bold) ?? SKTypeface.Default, textSize);
         using var tp = new SKPaint { Color = glyphCol, IsAntialias = true };
         canvas.DrawText(text, rect.MidX, rect.MidY + textSize * 0.35f, SKTextAlign.Center, font, tp);
     }
@@ -407,7 +408,7 @@ public static class ThreeDoOverlayRenderer
         canvas.DrawRoundRect(new SKRoundRect(rect, 5f), border);
 
         float textSize = Math.Clamp(Math.Min(rect.Width, rect.Height) * 0.55f, 10f, 16f);
-        using var font = new SKFont(SKTypeface.Default, textSize);
+        using var font = new SKFont(SKTypeface.FromFamilyName("Segoe UI", SKFontStyle.Bold) ?? SKTypeface.Default, textSize);
         using var tp = new SKPaint { Color = glyphCol, IsAntialias = true };
         canvas.DrawText(arrow, rect.MidX, rect.MidY + textSize * 0.35f, SKTextAlign.Center, font, tp);
     }
