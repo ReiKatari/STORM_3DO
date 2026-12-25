@@ -55,6 +55,14 @@ struct Storm3doContext {
     uint32_t pad_masks[2] = {0, 0};
     unsigned cheat_next_index = 0;
 
+    std::vector<std::string> disc_paths;
+    int disc_index = 0;
+    bool lightgun_enabled = false;
+    float lightgun_x = 0.5f;
+    float lightgun_y = 0.5f;
+    int lightgun_trigger = 0;
+    int lightgun_offscreen = 1;
+
     std::string loaded_path;
     std::string rom_dir;
     std::string system_dir;
@@ -377,7 +385,33 @@ void opera_input_poll_cb(void) {}
 
 int16_t opera_input_state_cb(unsigned port, unsigned device, unsigned, unsigned id) {
     Storm3doContext* ctx = g_active_ctx;
-    if (!ctx || port > 1 || device != RETRO_DEVICE_JOYPAD) return 0;
+    if (!ctx || port > 1) return 0;
+    if (device == RETRO_DEVICE_LIGHTGUN) {
+        if (port != 0) return 0;
+        switch (id) {
+            case RETRO_DEVICE_ID_LIGHTGUN_SCREEN_X: {
+                const float clamped = std::clamp(ctx->lightgun_x, 0.0f, 1.0f);
+                return static_cast<int16_t>(std::lround((clamped * 2.0f - 1.0f) * 32767.0f));
+            }
+            case RETRO_DEVICE_ID_LIGHTGUN_SCREEN_Y: {
+                const float clamped = std::clamp(ctx->lightgun_y, 0.0f, 1.0f);
+                return static_cast<int16_t>(std::lround((clamped * 2.0f - 1.0f) * 32767.0f));
+            }
+            case RETRO_DEVICE_ID_LIGHTGUN_TRIGGER:
+                return (ctx->lightgun_trigger != 0 && ctx->lightgun_offscreen == 0) ? 1 : 0;
+            case RETRO_DEVICE_ID_LIGHTGUN_IS_OFFSCREEN:
+                return ctx->lightgun_offscreen != 0 ? 1 : 0;
+            case RETRO_DEVICE_ID_LIGHTGUN_RELOAD:
+                return (ctx->lightgun_trigger != 0 && ctx->lightgun_offscreen != 0) ? 1 : 0;
+            case RETRO_DEVICE_ID_LIGHTGUN_START:
+                return (ctx->pad_masks[0] & STORM_KEY_START) ? 1 : 0;
+            case RETRO_DEVICE_ID_LIGHTGUN_SELECT:
+                return (ctx->pad_masks[0] & STORM_KEY_SELECT) ? 1 : 0;
+            default:
+                return 0;
+        }
+    }
+    if (device != RETRO_DEVICE_JOYPAD) return 0;
     const uint32_t m = ctx->pad_masks[port];
     if (id == RETRO_DEVICE_ID_JOYPAD_MASK) {
         int16_t bits = 0;
@@ -619,6 +653,30 @@ int storm_3do_set_audio_config(Storm3doContext* ctx, const Storm3doAudioConfig* 
     return 0;
 }
 
+extern "C" int opera_lr_swap_disc(const char* path_, int soft_reset_);
+
+static std::vector<std::string> parse_m3u_discs(const char* m3u_path) {
+    std::vector<std::string> out;
+    if (!m3u_path || m3u_path[0] == '\0') return out;
+    std::ifstream ifs(m3u_path);
+    if (!ifs) return out;
+    const fs::path base_dir = fs::path(m3u_path).parent_path();
+    std::string line;
+    while (std::getline(ifs, line)) {
+        while (!line.empty() && (line.back() == '\r' || line.back() == '\n' || line.back() == ' ' || line.back() == '\t')) {
+            line.pop_back();
+        }
+        size_t lead = 0;
+        while (lead < line.size() && (line[lead] == ' ' || line[lead] == '\t')) ++lead;
+        if (lead > 0) line.erase(0, lead);
+        if (line.empty() || line[0] == '#') continue;
+        fs::path entry(line);
+        if (entry.is_relative()) entry = base_dir / entry;
+        out.push_back(entry.string());
+    }
+    return out;
+}
+
 int storm_3do_load_rom_file(Storm3doContext* ctx, const char* rom_path) {
     if (!ctx || !rom_path || rom_path[0] == '\0') return -1;
     if (is_m2_or_proto_path(rom_path)) {
@@ -627,23 +685,40 @@ int storm_3do_load_rom_file(Storm3doContext* ctx, const char* rom_path) {
     }
     std::lock_guard<std::recursive_mutex> lock(ctx->mutex);
     storm_3do_unload_rom(ctx);
-    derive_dirs_from_config(ctx, rom_path);
+
+    std::vector<std::string> discs;
+    std::string target_path = rom_path;
+    const std::string ext = to_lower_copy(fs::path(rom_path).extension().string());
+    if (ext == ".m3u") {
+        discs = parse_m3u_discs(rom_path);
+        if (discs.empty()) {
+            ctx->last_error = "M3U playlist contains no disc entries.";
+            return -1;
+        }
+        target_path = discs[0];
+    } else {
+        discs.push_back(target_path);
+    }
+
+    derive_dirs_from_config(ctx, target_path.c_str());
 
     std::lock_guard<std::mutex> host_lock(g_opera_host_mutex);
     ensure_opera_callbacks(ctx);
     struct retro_game_info info{};
-    info.path = rom_path;
+    info.path = target_path.c_str();
     if (!retro_load_game(&info)) {
         ctx->last_error = "Opera failed to load 3DO image (verify panafz10.bin/panafz1.bin BIOS and disc format).";
         return -1;
     }
-    retro_set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+    retro_set_controller_port_device(0, ctx->lightgun_enabled ? RETRO_DEVICE_LIGHTGUN : RETRO_DEVICE_JOYPAD);
     retro_set_controller_port_device(1, RETRO_DEVICE_JOYPAD);
+    ctx->disc_paths = std::move(discs);
+    ctx->disc_index = 0;
     ctx->rom_loaded = true;
-    ctx->loaded_path = rom_path;
+    ctx->loaded_path = target_path;
     std::error_code ec;
-    const uint32_t fsz = static_cast<uint32_t>(fs::file_size(rom_path, ec));
-    fill_rom_info(&ctx->rom_info, rom_path, ec ? 0u : fsz);
+    const uint32_t fsz = static_cast<uint32_t>(fs::file_size(target_path, ec));
+    fill_rom_info(&ctx->rom_info, target_path.c_str(), ec ? 0u : fsz);
     sync_av_info(ctx);
     ctx->audio_dsp.reset();
     ctx->video_pp.reset();
@@ -692,6 +767,9 @@ void storm_3do_unload_rom(Storm3doContext* ctx) {
     }
     ctx->rom_loaded = false;
     ctx->loaded_path.clear();
+    ctx->disc_paths.clear();
+    ctx->disc_index = 0;
+    ctx->lightgun_enabled = false;
     ctx->temp_rom_buf.clear();
     ctx->loaded_ra_hash.clear();
     ctx->cheat_next_index = 0;
@@ -936,6 +1014,72 @@ void storm_3do_set_tilt(Storm3doContext*, float, float) {}
 void storm_3do_set_gyro(Storm3doContext*, float) {}
 float storm_3do_get_rumble(const Storm3doContext*) { return 0.0f; }
 void storm_3do_set_rtc(Storm3doContext*, int, int64_t) {}
+
+int storm_3do_swap_disc(Storm3doContext* ctx, const char* disc_path) {
+    if (!ctx || !disc_path || disc_path[0] == '\0') return -1;
+    std::error_code ec;
+    if (!fs::is_regular_file(disc_path, ec)) return -1;
+    std::lock_guard<std::recursive_mutex> lock(ctx->mutex);
+    if (!ctx->rom_loaded) return -1;
+    {
+        std::lock_guard<std::mutex> host_lock(g_opera_host_mutex);
+        g_active_ctx = ctx;
+        if (opera_lr_swap_disc(disc_path, 0) != 0) return -1;
+    }
+    ctx->loaded_path = disc_path;
+    const uint32_t fsz = static_cast<uint32_t>(fs::file_size(disc_path, ec));
+    fill_rom_info(&ctx->rom_info, disc_path, ec ? 0u : fsz);
+    auto it = std::find(ctx->disc_paths.begin(), ctx->disc_paths.end(), std::string(disc_path));
+    if (it != ctx->disc_paths.end()) {
+        ctx->disc_index = static_cast<int>(it - ctx->disc_paths.begin());
+    } else {
+        ctx->disc_paths.emplace_back(disc_path);
+        ctx->disc_index = static_cast<int>(ctx->disc_paths.size()) - 1;
+    }
+    return 0;
+}
+
+int storm_3do_get_disc_count(const Storm3doContext* ctx) {
+    if (!ctx) return 0;
+    std::lock_guard<std::recursive_mutex> lock(ctx->mutex);
+    if (!ctx->disc_paths.empty()) return static_cast<int>(ctx->disc_paths.size());
+    return ctx->rom_loaded ? 1 : 0;
+}
+
+int storm_3do_set_disc_index(Storm3doContext* ctx, int index) {
+    if (!ctx) return -1;
+    std::lock_guard<std::recursive_mutex> lock(ctx->mutex);
+    if (!ctx->rom_loaded || index < 0 || index >= static_cast<int>(ctx->disc_paths.size())) return -1;
+    const std::string target = ctx->disc_paths[static_cast<size_t>(index)];
+    {
+        std::lock_guard<std::mutex> host_lock(g_opera_host_mutex);
+        g_active_ctx = ctx;
+        if (opera_lr_swap_disc(target.c_str(), 0) != 0) return -1;
+    }
+    ctx->disc_index = index;
+    ctx->loaded_path = target;
+    std::error_code ec;
+    const uint32_t fsz = static_cast<uint32_t>(fs::file_size(target, ec));
+    fill_rom_info(&ctx->rom_info, target.c_str(), ec ? 0u : fsz);
+    return 0;
+}
+
+void storm_3do_set_lightgun(Storm3doContext* ctx, float norm_x, float norm_y, int trigger, int offscreen) {
+    if (!ctx) return;
+    std::lock_guard<std::recursive_mutex> lock(ctx->mutex);
+    ctx->lightgun_x = std::clamp(norm_x, 0.0f, 1.0f);
+    ctx->lightgun_y = std::clamp(norm_y, 0.0f, 1.0f);
+    ctx->lightgun_trigger = trigger != 0 ? 1 : 0;
+    ctx->lightgun_offscreen = offscreen != 0 ? 1 : 0;
+    if (!ctx->lightgun_enabled) {
+        ctx->lightgun_enabled = true;
+        if (ctx->opera_inited) {
+            std::lock_guard<std::mutex> host_lock(g_opera_host_mutex);
+            g_active_ctx = ctx;
+            retro_set_controller_port_device(0, RETRO_DEVICE_LIGHTGUN);
+        }
+    }
+}
 
 void storm_3do_cheats_clear(Storm3doContext* ctx) {
     if (!ctx) return;

@@ -20,7 +20,7 @@ extern "C" {
   #define STORM_3DO_API __attribute__((visibility("default")))
 #endif
 
-#define STORM_3DO_VERSION_STRING "1.0.7"
+#define STORM_3DO_VERSION_STRING "1.0.8"
 
 /* Key bitmask */
 enum {
@@ -355,6 +355,12 @@ STORM_3DO_API void storm_3do_set_tilt(Storm3doContext* ctx, float x, float y);
 STORM_3DO_API void storm_3do_set_gyro(Storm3doContext* ctx, float z);
 STORM_3DO_API float storm_3do_get_rumble(const Storm3doContext* ctx);
 STORM_3DO_API void storm_3do_set_rtc(Storm3doContext* ctx, int use_host, int64_t epoch);
+
+/* Multi-disc swap & Lightgun */
+STORM_3DO_API int  storm_3do_swap_disc(Storm3doContext* ctx, const char* disc_path);
+STORM_3DO_API int  storm_3do_get_disc_count(const Storm3doContext* ctx);
+STORM_3DO_API int  storm_3do_set_disc_index(Storm3doContext* ctx, int index);
+STORM_3DO_API void storm_3do_set_lightgun(Storm3doContext* ctx, float norm_x, float norm_y, int trigger, int offscreen);
 
 /* Cheats */
 STORM_3DO_API void storm_3do_cheats_clear(Storm3doContext* ctx);

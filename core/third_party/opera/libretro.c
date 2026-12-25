@@ -464,6 +464,33 @@ cdimage_ode_launch(const char *path_)
   return 0;
 }
 
+static bool _init_core(void);
+
+int
+opera_lr_swap_disc(const char *path_,
+                   int         soft_reset_)
+{
+  if((path_ == NULL) || (path_[0] == '\0'))
+    return -1;
+
+  if(cdimage_ode_launch(path_) != 0)
+    return -1;
+
+  if(soft_reset_)
+    {
+      opera_3do_destroy();
+      opera_lr_opts_reset();
+      if(!_init_core())
+        return -1;
+      cdimage_set_sector(0);
+      opera_lr_nvram_load(game_info_path_get(),
+                          g_OPTS.nvram_shared,
+                          g_OPTS.nvram_version);
+    }
+
+  return 0;
+}
+
 static
 void
 ode_root_set_for_content(const struct retro_game_info *info_)

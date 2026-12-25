@@ -920,6 +920,8 @@ fun StormDsPreferenceCard(
     iconTint: Color? = null,
     enabled: Boolean = true,
     horizontalPadding: Dp = 16.dp,
+    hintTitle: String = title,
+    hintText: String? = null,
     onClick: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
@@ -987,8 +989,16 @@ fun StormDsPreferenceCard(
                     )
                 }
             }
+            val resolvedHint = hintText?.takeIf { it.isNotBlank() } ?: summary?.takeIf { it.isNotBlank() }
+            if (resolvedHint != null) {
+                Spacer(Modifier.width(6.dp))
+                StormHintTrigger(
+                    title = hintTitle,
+                    message = resolvedHint,
+                )
+            }
             if (trailing != null) {
-                Spacer(Modifier.width(10.dp))
+                Spacer(Modifier.width(8.dp))
                 trailing()
             }
         }
@@ -1004,6 +1014,8 @@ fun StormDsSwitchPreferenceCard(
     icon: ImageVector? = null,
     enabled: Boolean = true,
     horizontalPadding: Dp = 16.dp,
+    hintTitle: String = title,
+    hintText: String? = null,
 ) {
     StormDsPreferenceCard(
         title = title,
@@ -1011,6 +1023,8 @@ fun StormDsSwitchPreferenceCard(
         icon = icon,
         enabled = enabled,
         horizontalPadding = horizontalPadding,
+        hintTitle = hintTitle,
+        hintText = hintText,
         onClick = { onCheckedChange(!checked) },
         trailing = {
             StormDsSwitch(
@@ -1035,6 +1049,8 @@ fun StormDsSeekBarPreferenceCard(
     enabled: Boolean = true,
     horizontalPadding: Dp = 16.dp,
     summary: String? = null,
+    hintTitle: String = title,
+    hintText: String? = null,
 ) {
     val colors = watermelon
     var showDialog by remember { mutableStateOf(false) }
@@ -1089,6 +1105,14 @@ fun StormDsSeekBarPreferenceCard(
                             fontWeight = FontWeight.Medium,
                         )
                     }
+                }
+                val resolvedSeekHint = hintText?.takeIf { it.isNotBlank() } ?: summary?.takeIf { it.isNotBlank() }
+                if (resolvedSeekHint != null) {
+                    Spacer(Modifier.width(6.dp))
+                    StormHintTrigger(
+                        title = hintTitle,
+                        message = resolvedSeekHint,
+                    )
                 }
             }
 
