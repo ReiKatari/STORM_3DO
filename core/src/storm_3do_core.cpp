@@ -238,7 +238,7 @@ bool opera_env_cb(unsigned cmd, void* data) {
                 return true;
             }
             if (std::strcmp(var->key, "opera_dsp_threaded") == 0) {
-                var->value = "disabled";
+                var->value = "enabled";
                 return true;
             }
             if (std::strcmp(var->key, "opera_swi_hle") == 0) {
@@ -617,6 +617,9 @@ void storm_3do_get_default_config(Storm3doConfig* out_cfg) {
     std::memset(out_cfg, 0, sizeof(*out_cfg));
     out_cfg->master_volume = 1.0f;
     for (int i = 0; i < 6; ++i) out_cfg->channel_volumes[i] = 1.0f;
+    out_cfg->dynamic_rate_control = 1;
+    out_cfg->drc_max_skew = 0.005f;
+    out_cfg->rewind_enabled = 1;
     out_cfg->rewind_buffer_mb = 16;
     out_cfg->rewind_interval = 2;
     out_cfg->audio_latency_ms = 48;
