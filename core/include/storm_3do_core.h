@@ -20,7 +20,7 @@ extern "C" {
   #define STORM_3DO_API __attribute__((visibility("default")))
 #endif
 
-#define STORM_3DO_VERSION_STRING "1.0.9"
+#define STORM_3DO_VERSION_STRING "1.0.10"
 
 /* Key bitmask */
 enum {
