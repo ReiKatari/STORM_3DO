@@ -120,12 +120,7 @@ fun OverlayPickerDialog(
         }
     }
 
-    val profile = when (activeTab) {
-        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbOverlayState.value
-        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcOverlayState.value
-        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaOverlayState.value
-        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmOverlayState.value
-    }
+    val profile = ThreeDoPrefs.getOverlayProfile(activeTab)
 
     StormDsDialogScaffold(
         onDismiss = onDismiss,

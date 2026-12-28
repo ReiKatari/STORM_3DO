@@ -55,11 +55,11 @@ class SkinsAndOverlayLayoutAuditTest {
     )
 
     private val allPlatforms = listOf(
-        PlatformSpec("GB", NativeCore.PLATFORM_GB, ConsoleSystem.THREEDO_FZ1, 160, 144),
-        PlatformSpec("SGB", NativeCore.PLATFORM_SGB, ConsoleSystem.THREEDO_FZ1, 256, 224),
-        PlatformSpec("GBC", NativeCore.PLATFORM_GBC, ConsoleSystem.PANASONIC_M2, 160, 144),
-        PlatformSpec("GBA", NativeCore.PLATFORM_GBA, ConsoleSystem.KONAMI_M2, 240, 160),
-        PlatformSpec("POKEMON_MINI", NativeCore.PLATFORM_POKEMON_MINI, ConsoleSystem.ATARI_3DO_PROTO, 96, 64),
+        PlatformSpec("THREEDO_FZ1", ConsoleSystem.THREEDO_FZ1.id, ConsoleSystem.THREEDO_FZ1, 320, 240),
+        PlatformSpec("THREEDO_FZ10", ConsoleSystem.THREEDO_FZ10.id, ConsoleSystem.THREEDO_FZ10, 320, 240),
+        PlatformSpec("PANASONIC_M2", ConsoleSystem.PANASONIC_M2.id, ConsoleSystem.PANASONIC_M2, 320, 240),
+        PlatformSpec("KONAMI_M2", ConsoleSystem.KONAMI_M2.id, ConsoleSystem.KONAMI_M2, 320, 240),
+        PlatformSpec("ATARI_3DO_PROTO", ConsoleSystem.ATARI_3DO_PROTO.id, ConsoleSystem.ATARI_3DO_PROTO, 320, 240),
     )
 
     private fun collectActiveControlBoxes(
@@ -67,7 +67,7 @@ class SkinsAndOverlayLayoutAuditTest {
         profile: SystemOverlayProfile,
         r: ResolvedControlRects,
     ): List<Pair<String, Rect>> {
-        val isPm = system == ConsoleSystem.ATARI_3DO_PROTO
+        val isPm = false
         val showShoulders = !isPm && profile.showShoulders
         val out = mutableListOf<Pair<String, Rect>>()
 
@@ -121,18 +121,18 @@ class SkinsAndOverlayLayoutAuditTest {
 
     @Test
     fun everyPlatformHasAtLeastTenUniqueConsoleSkinsOnAndroidAndWindows() {
-        val gbSkins = ThreeDoSkinId.forSystem(ConsoleSystem.THREEDO_FZ1).filter { it != ThreeDoSkinId.NONE }
-        val gbcSkins = ThreeDoSkinId.forSystem(ConsoleSystem.PANASONIC_M2).filter { it != ThreeDoSkinId.NONE }
-        val gbaSkins = ThreeDoSkinId.forSystem(ConsoleSystem.KONAMI_M2).filter { it != ThreeDoSkinId.NONE }
-        val pmSkins = ThreeDoSkinId.forSystem(ConsoleSystem.ATARI_3DO_PROTO).filter { it != ThreeDoSkinId.NONE }
+        val fz1Skins = ThreeDoSkinId.forSystem(ConsoleSystem.THREEDO_FZ1).filter { it != ThreeDoSkinId.NONE }
+        val m2Skins = ThreeDoSkinId.forSystem(ConsoleSystem.PANASONIC_M2).filter { it != ThreeDoSkinId.NONE }
+        val km2Skins = ThreeDoSkinId.forSystem(ConsoleSystem.KONAMI_M2).filter { it != ThreeDoSkinId.NONE }
+        val protoSkins = ThreeDoSkinId.forSystem(ConsoleSystem.ATARI_3DO_PROTO).filter { it != ThreeDoSkinId.NONE }
 
-        assertTrue("GB skins must be >= 12 (found ${gbSkins.size})", gbSkins.size >= 12)
-        assertTrue("GBC skins must be >= 12 (found ${gbcSkins.size})", gbcSkins.size >= 12)
-        assertTrue("GBA skins must be >= 16 (found ${gbaSkins.size})", gbaSkins.size >= 16)
-        assertTrue("Pokemon Mini skins must be >= 10 (found ${pmSkins.size})", pmSkins.size >= 10)
+        assertTrue("3DO skins must be >= 12 (found ${fz1Skins.size})", fz1Skins.size >= 12)
+        assertTrue("Panasonic M2 skins must be >= 12 (found ${m2Skins.size})", m2Skins.size >= 12)
+        assertTrue("Konami M2 skins must be >= 16 (found ${km2Skins.size})", km2Skins.size >= 16)
+        assertTrue("3DO Proto skins must be >= 10 (found ${protoSkins.size})", protoSkins.size >= 10)
 
         // Verify unique keys
-        val allNonNone = gbSkins + gbcSkins + gbaSkins + pmSkins
+        val allNonNone = fz1Skins + m2Skins + km2Skins + protoSkins
         assertEquals(allNonNone.size, allNonNone.map { it.key }.distinct().size)
 
         // Verify Windows Rust skins3d_manifest.json has >= 15 entries and all assets exist
@@ -271,9 +271,9 @@ class SkinsAndOverlayLayoutAuditTest {
         assertTrue("SettingsActivity missing creditsList", creditsIdx >= 0)
         val creditsEnd = settingsKt.indexOf(")", startIndex = creditsIdx + 24)
         val creditsBlock = settingsKt.substring(creditsIdx, creditsEnd)
-        assertTrue("Credits must list mGBA", creditsBlock.contains("\"mGBA\""))
-        assertTrue("Credits must list SameBoy", creditsBlock.contains("\"SameBoy\""))
-        assertTrue("Credits must list PokeMini", creditsBlock.contains("\"PokeMini\""))
+        assertTrue("Credits must list Opera", creditsBlock.contains("\"Opera\""))
+        assertTrue("Credits must list libchdr", creditsBlock.contains("\"libchdr\""))
+        assertFalse("Credits must NOT list mGBA", creditsBlock.contains("\"mGBA\""))
         assertFalse("Credits must NOT list STORM CORE", creditsBlock.contains("\"STORM CORE\""))
 
         // 2. Windows Rust host wires STORM COMPILER profile configuration
@@ -286,11 +286,11 @@ class SkinsAndOverlayLayoutAuditTest {
 
         // 3. Region badge resolution across GB / SGB / GBC / GBA / Pokemon Mini
         val testRoms = listOf(
-            RomEntry("u1", "Tetris (USA).gb", "TETRIS", NativeCore.PLATFORM_GB, "", RomRepository.resolveNormalizedRomRegion("WW", "Tetris (USA).gb"), 1L, "m1", 32768L, 0) to "USA",
-            RomEntry("u2", "Donkey Kong (USA, Europe) (SGB Enhanced).sgb", "DONKEY KONG", NativeCore.PLATFORM_SGB, "", RomRepository.resolveNormalizedRomRegion("WW", "Donkey Kong (USA, Europe) (SGB Enhanced).sgb"), 2L, "m2", 524288L, NativeCore.HW_SGB) to "USA",
-            RomEntry("u3", "The Legend of Zelda - Oracle of Ages (Europe).gbc", "ZELDA", NativeCore.PLATFORM_GBC, "AZ8P", RomRepository.resolveNormalizedRomRegion("WW", "The Legend of Zelda - Oracle of Ages (Europe).gbc"), 3L, "m3", 1048576L, NativeCore.HW_CGB) to "EUR",
-            RomEntry("u4", "Metroid Fusion (USA) [RUS].gba", "METROID4", NativeCore.PLATFORM_GBA, "AMTE", RomRepository.resolveNormalizedRomRegion("USA", "Metroid Fusion (USA) [RUS].gba"), 4L, "m4", 8388608L, 0) to "USA",
-            RomEntry("u5", "Pokemon Party mini (Japan).min", "PARTY MINI", NativeCore.PLATFORM_POKEMON_MINI, "MPMJ", RomRepository.resolveNormalizedRomRegion("JPN", "Pokemon Party mini (Japan).min"), 5L, "m5", 524288L, NativeCore.HW_SHOCK) to "JPN",
+            RomEntry("u1", "Road Rash (USA).chd", "ROAD RASH", NativeCore.PLATFORM_THREEDO_FZ1, "", RomRepository.resolveNormalizedRomRegion("WW", "Road Rash (USA).chd"), 1L, "m1", 32768L, 0) to "USA",
+            RomEntry("u2", "Need for Speed (USA, Europe).iso", "NFS", NativeCore.PLATFORM_THREEDO_FZ10, "", RomRepository.resolveNormalizedRomRegion("WW", "Need for Speed (USA, Europe).iso"), 2L, "m2", 524288L, 0) to "USA",
+            RomEntry("u3", "Star Control II (Europe).chd", "STAR CONTROL II", NativeCore.PLATFORM_PANASONIC_M2, "", RomRepository.resolveNormalizedRomRegion("WW", "Star Control II (Europe).chd"), 3L, "m3", 1048576L, 0) to "EUR",
+            RomEntry("u4", "Polystars (USA).chd", "POLYSTARS", NativeCore.PLATFORM_KONAMI_M2, "", RomRepository.resolveNormalizedRomRegion("USA", "Polystars (USA).chd"), 4L, "m4", 8388608L, 0) to "USA",
+            RomEntry("u5", "Policenoauts (Japan).chd", "POLICENAUTS", NativeCore.PLATFORM_ATARI_3DO_PROTO, "", RomRepository.resolveNormalizedRomRegion("JPN", "Policenoauts (Japan).chd"), 5L, "m5", 524288L, 0) to "JPN",
         )
         for ((rom, expectedCode) in testRoms) {
             val (_, code) = resolveRomRegionBadge(rom)

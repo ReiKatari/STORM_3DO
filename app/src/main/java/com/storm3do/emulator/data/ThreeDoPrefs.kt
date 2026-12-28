@@ -46,19 +46,19 @@ object ThreeDoPrefs {
 
     val autoSkinBezelOrientationState = mutableStateOf(false)
     val coreConfigState = mutableStateOf(ThreeDoCoreConfig())
-    val gbSkinState = mutableStateOf("dmg_classic")
-    val gbcSkinState = mutableStateOf("gbc_atomic_purple")
-    val gbaSkinState = mutableStateOf("gba_indigo")
-    val pmSkinState = mutableStateOf("pm_wooper_blue")
-    val gbSkinDimmingState = mutableIntStateOf(100)
-    val gbcSkinDimmingState = mutableIntStateOf(100)
-    val gbaSkinDimmingState = mutableIntStateOf(100)
-    val pmSkinDimmingState = mutableIntStateOf(100)
+    val fz1SkinState = mutableStateOf("3do_fz1_classic")
+    val m2SkinState = mutableStateOf("m2_fz21s")
+    val km2SkinState = mutableStateOf("km2_arcade_indigo")
+    val protoSkinState = mutableStateOf("3do_proto_blue")
+    val fz1SkinDimmingState = mutableIntStateOf(100)
+    val m2SkinDimmingState = mutableIntStateOf(100)
+    val km2SkinDimmingState = mutableIntStateOf(100)
+    val protoSkinDimmingState = mutableIntStateOf(100)
 
-    val gbOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.THREEDO_FZ1))
-    val gbcOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.PANASONIC_M2))
-    val gbaOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.KONAMI_M2))
-    val pmOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_3DO_PROTO))
+    val fz1OverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.THREEDO_FZ1))
+    val m2OverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.PANASONIC_M2))
+    val km2OverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.KONAMI_M2))
+    val protoOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.ATARI_3DO_PROTO))
     val romFoldersState = mutableStateOf<List<String>>(emptyList())
     val raHardcoreState = mutableStateOf(false)
     val installedVulkanDriversState = mutableStateOf<List<InstalledVulkanDriver>>(emptyList())
@@ -116,8 +116,8 @@ object ThreeDoPrefs {
             buttonStyle = "pm_wooper_blue",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = false,
-            portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
-            landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
+            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
+            landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
     }
 
@@ -158,11 +158,11 @@ object ThreeDoPrefs {
                 return if (f.isFile) f.absolutePath else cur
             }
             loaded = loaded.copy(
-                biosGbPath = seed(loaded.biosGbPath, "gb_bios.bin"),
-                biosGbcPath = seed(loaded.biosGbcPath, "gbc_bios.bin"),
-                biosGbaPath = seed(loaded.biosGbaPath, "gba_bios.bin"),
-                biosSgbPath = seed(loaded.biosSgbPath, "sgb_bios.bin"),
-                biosMinPath = seed(loaded.biosMinPath, "bios.min"),
+                biosPrimaryPath = seed(loaded.biosPrimaryPath, "panafz1.bin"),
+                biosSecondaryPath = seed(loaded.biosSecondaryPath, "panafz10.bin"),
+                biosHandheldPath = seed(loaded.biosHandheldPath, "goldstar.bin"),
+                biosAddonPath = seed(loaded.biosAddonPath, "m2_bios.bin"),
+                biosExtraPath = seed(loaded.biosExtraPath, "atari_3do.bin"),
             )
             prefs.edit()
                 .putString("core_config_json", json.encodeToString(loaded))
@@ -194,20 +194,20 @@ object ThreeDoPrefs {
         // Apply saved app language immediately
         applyAppLanguage(loaded.appLanguage)
 
-        gbSkinState.value = prefs.getString("gb_console_skin", "dmg_classic") ?: "dmg_classic"
-        gbcSkinState.value = prefs.getString("gbc_console_skin", "gbc_atomic_purple") ?: "gbc_atomic_purple"
-        gbaSkinState.value = prefs.getString("gba_console_skin", "gba_indigo") ?: "gba_indigo"
-        pmSkinState.value = prefs.getString("pm_console_skin", "pm_wooper_blue") ?: "pm_wooper_blue"
+        fz1SkinState.value = prefs.getString("3do_fz1_skin", "3do_fz1_classic") ?: "3do_fz1_classic"
+        m2SkinState.value = prefs.getString("3do_m2_skin", "m2_fz21s") ?: "m2_fz21s"
+        km2SkinState.value = prefs.getString("3do_km2_skin", "km2_arcade_indigo") ?: "km2_arcade_indigo"
+        protoSkinState.value = prefs.getString("3do_proto_skin", "3do_proto_blue") ?: "3do_proto_blue"
 
-        gbSkinDimmingState.intValue = prefs.getInt("gb_skin_dimming", 100).coerceIn(30, 100)
-        gbcSkinDimmingState.intValue = prefs.getInt("gbc_skin_dimming", 100).coerceIn(30, 100)
-        gbaSkinDimmingState.intValue = prefs.getInt("gba_skin_dimming", 100).coerceIn(30, 100)
-        pmSkinDimmingState.intValue = prefs.getInt("pm_skin_dimming", 100).coerceIn(30, 100)
+        fz1SkinDimmingState.intValue = prefs.getInt("3do_fz1_dimming", 100).coerceIn(30, 100)
+        m2SkinDimmingState.intValue = prefs.getInt("3do_m2_dimming", 100).coerceIn(30, 100)
+        km2SkinDimmingState.intValue = prefs.getInt("3do_km2_dimming", 100).coerceIn(30, 100)
+        protoSkinDimmingState.intValue = prefs.getInt("3do_proto_dimming", 100).coerceIn(30, 100)
 
-        gbOverlayState.value = loadOverlayProfile(ConsoleSystem.THREEDO_FZ1)
-        gbcOverlayState.value = loadOverlayProfile(ConsoleSystem.PANASONIC_M2)
-        gbaOverlayState.value = loadOverlayProfile(ConsoleSystem.KONAMI_M2)
-        pmOverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_3DO_PROTO)
+        fz1OverlayState.value = loadOverlayProfile(ConsoleSystem.THREEDO_FZ1)
+        m2OverlayState.value = loadOverlayProfile(ConsoleSystem.PANASONIC_M2)
+        km2OverlayState.value = loadOverlayProfile(ConsoleSystem.KONAMI_M2)
+        protoOverlayState.value = loadOverlayProfile(ConsoleSystem.ATARI_3DO_PROTO)
         romFoldersState.value = loadRomFolders()
         raHardcoreState.value = prefs.getBoolean("ra_hardcore", false)
         installedVulkanDriversState.value = loadInstalledVulkanDrivers()
@@ -215,7 +215,7 @@ object ThreeDoPrefs {
         _sgwInstalledMetaFlow.value = getSgwInstalledMeta()
         hiddenPauseTilesState.value = loadHiddenPauseTilesInternal()
         pauseTileOrderState.value = loadPauseTileOrderInternal()
-        activeVirtualPortState.intValue = 1
+        activeVirtualPortState.intValue = prefs.getInt("active_virtual_port", 1).coerceIn(1, 2)
         devicePortAssignmentsState.value = loadDevicePortAssignmentsInternal()
     }
 
@@ -390,58 +390,58 @@ object ThreeDoPrefs {
     }
 
     fun getSkinKey(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> gbSkinState.value
-        ConsoleSystem.PANASONIC_M2 -> gbcSkinState.value
-        ConsoleSystem.KONAMI_M2 -> gbaSkinState.value
-        ConsoleSystem.ATARI_3DO_PROTO -> pmSkinState.value
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> fz1SkinState.value
+        ConsoleSystem.PANASONIC_M2 -> m2SkinState.value
+        ConsoleSystem.KONAMI_M2 -> km2SkinState.value
+        ConsoleSystem.ATARI_3DO_PROTO -> protoSkinState.value
     }
 
     fun setSkinKey(system: ConsoleSystem, key: String) {
         when (system) {
             ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> {
-                gbSkinState.value = key
-                prefs.edit().putString("gb_console_skin", key).apply()
+                fz1SkinState.value = key
+                prefs.edit().putString("3do_fz1_skin", key).apply()
             }
             ConsoleSystem.PANASONIC_M2 -> {
-                gbcSkinState.value = key
-                prefs.edit().putString("gbc_console_skin", key).apply()
+                m2SkinState.value = key
+                prefs.edit().putString("3do_m2_skin", key).apply()
             }
             ConsoleSystem.KONAMI_M2 -> {
-                gbaSkinState.value = key
-                prefs.edit().putString("gba_console_skin", key).apply()
+                km2SkinState.value = key
+                prefs.edit().putString("3do_km2_skin", key).apply()
             }
             ConsoleSystem.ATARI_3DO_PROTO -> {
-                pmSkinState.value = key
-                prefs.edit().putString("pm_console_skin", key).apply()
+                protoSkinState.value = key
+                prefs.edit().putString("3do_proto_skin", key).apply()
             }
         }
     }
 
     fun getSkinDimming(system: ConsoleSystem): Int = when (system) {
-        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> gbSkinDimmingState.intValue
-        ConsoleSystem.PANASONIC_M2 -> gbcSkinDimmingState.intValue
-        ConsoleSystem.KONAMI_M2 -> gbaSkinDimmingState.intValue
-        ConsoleSystem.ATARI_3DO_PROTO -> pmSkinDimmingState.intValue
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> fz1SkinDimmingState.intValue
+        ConsoleSystem.PANASONIC_M2 -> m2SkinDimmingState.intValue
+        ConsoleSystem.KONAMI_M2 -> km2SkinDimmingState.intValue
+        ConsoleSystem.ATARI_3DO_PROTO -> protoSkinDimmingState.intValue
     }
 
     fun setSkinDimming(system: ConsoleSystem, percent: Int) {
         val clamped = percent.coerceIn(30, 100)
         when (system) {
             ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> {
-                gbSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("gb_skin_dimming", clamped).apply()
+                fz1SkinDimmingState.intValue = clamped
+                prefs.edit().putInt("3do_fz1_dimming", clamped).apply()
             }
             ConsoleSystem.PANASONIC_M2 -> {
-                gbcSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("gbc_skin_dimming", clamped).apply()
+                m2SkinDimmingState.intValue = clamped
+                prefs.edit().putInt("3do_m2_dimming", clamped).apply()
             }
             ConsoleSystem.KONAMI_M2 -> {
-                gbaSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("gba_skin_dimming", clamped).apply()
+                km2SkinDimmingState.intValue = clamped
+                prefs.edit().putInt("3do_km2_dimming", clamped).apply()
             }
             ConsoleSystem.ATARI_3DO_PROTO -> {
-                pmSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("pm_skin_dimming", clamped).apply()
+                protoSkinDimmingState.intValue = clamped
+                prefs.edit().putInt("3do_proto_dimming", clamped).apply()
             }
         }
     }
@@ -532,8 +532,8 @@ object ThreeDoPrefs {
                             layoutVersion = 12,
                             showShoulders = false,
                             showTurboButtons = false,
-                            portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
-                            landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
+                            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
+                            landscapeControls = OrientationControlsLayout.defaultLandscape(),
                         )
                     } else {
                         decoded.copy(
@@ -573,18 +573,18 @@ object ThreeDoPrefs {
     }
 
     fun getOverlayProfile(system: ConsoleSystem): SystemOverlayProfile = when (system) {
-        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> gbOverlayState.value
-        ConsoleSystem.PANASONIC_M2 -> gbcOverlayState.value
-        ConsoleSystem.KONAMI_M2 -> gbaOverlayState.value
-        ConsoleSystem.ATARI_3DO_PROTO -> pmOverlayState.value
+        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> fz1OverlayState.value
+        ConsoleSystem.PANASONIC_M2 -> m2OverlayState.value
+        ConsoleSystem.KONAMI_M2 -> km2OverlayState.value
+        ConsoleSystem.ATARI_3DO_PROTO -> protoOverlayState.value
     }
 
     fun saveOverlayProfile(system: ConsoleSystem, profile: SystemOverlayProfile) {
         when (system) {
-            ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> gbOverlayState.value = profile
-            ConsoleSystem.PANASONIC_M2 -> gbcOverlayState.value = profile
-            ConsoleSystem.KONAMI_M2 -> gbaOverlayState.value = profile
-            ConsoleSystem.ATARI_3DO_PROTO -> pmOverlayState.value = profile
+            ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> fz1OverlayState.value = profile
+            ConsoleSystem.PANASONIC_M2 -> m2OverlayState.value = profile
+            ConsoleSystem.KONAMI_M2 -> km2OverlayState.value = profile
+            ConsoleSystem.ATARI_3DO_PROTO -> protoOverlayState.value = profile
         }
         prefs.edit().putString(overlayPrefKey(system), json.encodeToString(profile)).apply()
         prefsRevisionState.intValue++
@@ -843,9 +843,10 @@ object ThreeDoPrefs {
         prefsRevisionState.intValue++
     }
 
-    fun setActiveVirtualPort(@Suppress("UNUSED_PARAMETER") port: Int) {
-        activeVirtualPortState.intValue = 1
-        prefs.edit().putInt("active_virtual_port", 1).apply()
+    fun setActiveVirtualPort(port: Int) {
+        val clamped = port.coerceIn(1, 2)
+        activeVirtualPortState.intValue = clamped
+        prefs.edit().putInt("active_virtual_port", clamped).apply()
         prefsRevisionState.intValue++
     }
 
@@ -1080,15 +1081,15 @@ object ThreeDoPrefs {
 
     fun exportAllPrefsJson(): String = buildString {
         appendLine("{")
-        appendLine("  \"gbSkin\": \"${gbSkinState.value}\",")
-        appendLine("  \"gbcSkin\": \"${gbcSkinState.value}\",")
-        appendLine("  \"gbaSkin\": \"${gbaSkinState.value}\",")
-        appendLine("  \"pmSkin\": \"${pmSkinState.value}\",")
+        appendLine("  \"fz1Skin\": \"${fz1SkinState.value}\",")
+        appendLine("  \"m2Skin\": \"${m2SkinState.value}\",")
+        appendLine("  \"km2Skin\": \"${km2SkinState.value}\",")
+        appendLine("  \"protoSkin\": \"${protoSkinState.value}\",")
         appendLine("  \"coreConfig\": ${json.encodeToString(coreConfigState.value)},")
-        appendLine("  \"gbOverlay\": ${json.encodeToString(gbOverlayState.value)},")
-        appendLine("  \"gbcOverlay\": ${json.encodeToString(gbcOverlayState.value)},")
-        appendLine("  \"gbaOverlay\": ${json.encodeToString(gbaOverlayState.value)},")
-        appendLine("  \"pmOverlay\": ${json.encodeToString(pmOverlayState.value)}")
+        appendLine("  \"fz1Overlay\": ${json.encodeToString(fz1OverlayState.value)},")
+        appendLine("  \"m2Overlay\": ${json.encodeToString(m2OverlayState.value)},")
+        appendLine("  \"km2Overlay\": ${json.encodeToString(km2OverlayState.value)},")
+        appendLine("  \"protoOverlay\": ${json.encodeToString(protoOverlayState.value)}")
         append("}")
     }
 }

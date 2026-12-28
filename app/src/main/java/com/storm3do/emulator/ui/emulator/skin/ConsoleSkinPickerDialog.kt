@@ -1,10 +1,11 @@
 package com.storm3do.emulator.ui.emulator.skin
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,7 +25,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
@@ -64,6 +64,7 @@ import com.storm3do.emulator.ui.theme.SpaceGrotesk
 import com.storm3do.emulator.ui.theme.WatermelonMono
 import com.storm3do.emulator.ui.theme.watermelon
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ConsoleSkinPickerDialog(
     initialSystem: ConsoleSystem,
@@ -73,18 +74,8 @@ fun ConsoleSkinPickerDialog(
     val context = LocalContext.current
     var activeTab by remember { mutableStateOf(initialSystem) }
 
-    val selectedKey = when (activeTab) {
-        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinState.value
-        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinState.value
-        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinState.value
-        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinState.value
-    }
-    val dimming = when (activeTab) {
-        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinDimmingState.intValue
-        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinDimmingState.intValue
-        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinDimmingState.intValue
-        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinDimmingState.intValue
-    }
+    val selectedKey = ThreeDoPrefs.getSkinKey(activeTab)
+    val dimming = ThreeDoPrefs.getSkinDimming(activeTab)
     val skinEnabled = ThreeDoPrefs.coreConfigState.value.consoleSkinEnabled
     val skins = remember(activeTab) { ThreeDoSkinId.forSystem(activeTab) }
 
@@ -173,13 +164,13 @@ fun ConsoleSkinPickerDialog(
             )
         }
         // 3D Photorealistic Studio Editions (WebP assets/skins3d/<platform>/<style>.webp)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
+        FlowRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
                 .padding(horizontal = 14.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
             Skin3DRepository.STYLES.forEach { style ->
                 val is3dSel = skinEnabled && selectedKey.equals(style, ignoreCase = true)
                 Column(

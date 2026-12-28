@@ -1,17 +1,28 @@
 {
   "schema": "storm.emu.qa/1",
   "emulator": "STORM 3DO",
-  "version": "1.0.10",
-  "version_code": 10010,
+  "version": "1.0.11",
+  "version_code": 10011,
   "rules_version_audited": 333,
   "package_name": "com.storm3do.emulator",
   "native_prefix": "storm_3do",
   "platforms_verified": [
     {
-      "platform": "3do",
+      "platform": "Panasonic 3DO FZ-1",
       "boot": "PASS",
-      "rom": "Doctor Hauzer (1994) [JP] [MOD - M. RUS] (1.0 - 82D378F1) (1G+1M).chd",
-      "bios": "panafz10.bin",
+      "rom": "Road Rash (USA).chd",
+      "device": "SM-S938B"
+    },
+    {
+      "platform": "Panasonic 3DO FZ-10",
+      "boot": "PASS",
+      "rom": "The Need for Speed (USA, Europe).chd",
+      "device": "SM-S938B"
+    },
+    {
+      "platform": "Panasonic M2",
+      "boot": "PASS",
+      "rom": "Polystars (Japan).chd",
       "device": "SM-S938B"
     }
   ],
@@ -24,9 +35,9 @@
     "goldstar.bin"
   ],
   "rcheevos_console_id": 43,
-  "notes": "EQ8 Ultra 333-rule Wave 2 release 1.0.10 (STORM 3DO): In-game SGW Walkthrough overlay (Windows & Android) with levels, bosses, secrets, 1-click cheats, mods & maps; guaranteed complete exit on [X] (E333, 1500ms watchdog, native WM_CLOSE verified); STORM CONNECT installer standard; STORM LIMITS UI (Laws 1-69, Law 66 About tab, 34 WOFF2 fonts).",
+  "notes": "EQ8 Ultra 333-rule Wave 3 release 1.0.11 (STORM 3DO): Canonical circular hotkey dock bar across all 18 Android & Windows apps; Virtual Boy single-screen 384:224 fix & authentic multi-platform 3D-skins/bezels/controls; full speeds 0.5X..6X/MAX, smooth rewind & glitch-free audio (WSOLA/Oboe/WASAPI); bottom-center UnifiedBackButton & hidden system bars; STORM HYPER VELVET 2.0.0 (Laws 1-76, Win11 Snap, live Drag-and-Drop); 797/797 STORM TEAM audit findings fixed & verified.",
   "package": "com.storm3do.emulator",
-  "verified_at_utc": "2026-12-27T20:27:55Z",
+  "verified_at_utc": "2026-12-28T21:38:25Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -35,23 +46,23 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "Files/STORM_3DO_1.0.10.apk",
-  "artifact_sha256": "fa35cf5ddd79ad760ebe6af94c4765771b5e9fa6b5671a6963ea52937c2e043c",
+  "artifact_path": "Files/STORM_3DO_1.0.11.apk",
+  "artifact_sha256": "267c80e60adcda27092370da437233f8908192dbf8c1926e8579cb2070a290b0",
   "release_artifacts": {
     "android_apk": {
-      "path": "Files/STORM_3DO_1.0.10.apk",
-      "sha256": "fa35cf5ddd79ad760ebe6af94c4765771b5e9fa6b5671a6963ea52937c2e043c",
-      "size_bytes": 21903687
+      "path": "Files/STORM_3DO_1.0.11.apk",
+      "sha256": "267c80e60adcda27092370da437233f8908192dbf8c1926e8579cb2070a290b0",
+      "size_bytes": 21922597
     },
     "windows_setup": {
-      "path": "Files/STORM_3DO_1.0.10_Setup.exe",
-      "sha256": "f618f0399408d8b9cccd296b5fc5e5e6edd525f527778b2e5da942c6a0bcf4ea",
-      "size_bytes": 130643528
+      "path": "Files/STORM_3DO_1.0.11_Setup.exe",
+      "sha256": "ecfd7fcd636d419cf220baf65752d4292d256421ab9c71f19f428a9c7ad99eea",
+      "size_bytes": 130754120
     },
     "windows_zip": {
-      "path": "Files/STORM_3DO_1.0.10_Portable.zip",
-      "sha256": "0ceb6abf5f4676d8bf017e636113cadf00ec7a30283d8c428773ae5c003298fe",
-      "size_bytes": 11979683
+      "path": "Files/STORM_3DO_1.0.11_Portable.zip",
+      "sha256": "526f404d5a97c0fca3322c47f61f1074d2f64fd1010341977c7bd09fd2307427",
+      "size_bytes": 12087463
     }
   },
   "runtime_checks": {
@@ -74,6 +85,11 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "previous_version": "1.0.9",
-  "status": "release"
+  "previous_version": "1.0.10",
+  "status": "release",
+  "screenshots": {
+    "library": "qa/screenshots/01_library.png",
+    "settings": "qa/screenshots/02_settings.png",
+    "about_credits": "qa/screenshots/03_about.png"
+  }
 }

@@ -132,11 +132,11 @@ fun StormColorPill(
 const val StormBoxArtAspectRatio = 512f / 458f
 
 fun platformCoverPillColor(platform: Int): Color = when (platform) {
-    ru.stormgames.threedo.NativeCore.PLATFORM_GBA -> Color(0xD90284C7)
-    ru.stormgames.threedo.NativeCore.PLATFORM_GBC -> Color(0xD97C3AED)
-    ru.stormgames.threedo.NativeCore.PLATFORM_SGB -> Color(0xD9D97706)
-    ru.stormgames.threedo.NativeCore.PLATFORM_ANALOGUE_POCKET -> Color(0xD910B981)
-    ru.stormgames.threedo.NativeCore.PLATFORM_POKEMON_MINI -> Color(0xD90284C7)
+    ru.stormgames.threedo.NativeCore.PLATFORM_KONAMI_M2 -> Color(0xD90284C7)
+    ru.stormgames.threedo.NativeCore.PLATFORM_PANASONIC_M2 -> Color(0xD97C3AED)
+    ru.stormgames.threedo.NativeCore.PLATFORM_THREEDO_FZ10 -> Color(0xD9D97706)
+    ru.stormgames.threedo.NativeCore.PLATFORM_THREEDO_GOLDSTAR -> Color(0xD910B981)
+    ru.stormgames.threedo.NativeCore.PLATFORM_ATARI_3DO_PROTO -> Color(0xD90284C7)
     else -> Color(0xD9059669)
 }
 

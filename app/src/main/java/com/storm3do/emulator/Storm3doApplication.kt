@@ -11,6 +11,7 @@ import android.os.LocaleList
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import com.storm3do.emulator.data.ThreeDoPrefs
+import com.storm3do.emulator.data.StormEcosystemProfileSync
 import com.storm3do.emulator.ui.theme.AppOrientationManager
 import com.storm3do.emulator.ui.theme.AppThemeManager
 
@@ -45,6 +46,7 @@ class Storm3doApplication : Application() {
         ThreeDoPrefs.init(this)
         AppOrientationManager.registerLifecycleCallbacks(this)
         AppThemeManager.init(this)
+        StormEcosystemProfileSync.syncFromDisk(this)
         StormUserStorage.ensureAndMigrateAsync(this)
         createNotificationChannels()
     }

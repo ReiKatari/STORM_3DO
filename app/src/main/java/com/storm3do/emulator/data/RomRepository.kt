@@ -46,11 +46,11 @@ object RomRepository {
     }
     private const val SGW_STREAM_CACHE_MAX_BYTES = 128L * 1024L * 1024L
     private val VALID_PLATFORMS = setOf(
-        NativeCore.PLATFORM_GB,
-        NativeCore.PLATFORM_GBC,
-        NativeCore.PLATFORM_GBA,
-        NativeCore.PLATFORM_SGB,
-        NativeCore.PLATFORM_POKEMON_MINI,
+        NativeCore.PLATFORM_THREEDO_FZ1,
+        NativeCore.PLATFORM_PANASONIC_M2,
+        NativeCore.PLATFORM_KONAMI_M2,
+        NativeCore.PLATFORM_THREEDO_FZ10,
+        NativeCore.PLATFORM_ATARI_3DO_PROTO,
     )
 
     fun getDefaultFallbackRomsDir(context: Context): File =

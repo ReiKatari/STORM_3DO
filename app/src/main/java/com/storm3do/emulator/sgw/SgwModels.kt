@@ -51,11 +51,11 @@ enum class SgwPlatform(
         }
 
         fun fromNativePlatform(platform: Int): SgwPlatform = when (platform) {
-            NativeCore.PLATFORM_SGB -> THREEDO_FZ10
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> THREEDO_GOLDSTAR
-            NativeCore.PLATFORM_GBC -> PANASONIC_M2
-            NativeCore.PLATFORM_GBA -> KONAMI_M2
-            NativeCore.PLATFORM_POKEMON_MINI -> ATARI_3DO_PROTO
+            NativeCore.PLATFORM_THREEDO_FZ10 -> THREEDO_FZ10
+            NativeCore.PLATFORM_THREEDO_GOLDSTAR -> THREEDO_GOLDSTAR
+            NativeCore.PLATFORM_PANASONIC_M2 -> PANASONIC_M2
+            NativeCore.PLATFORM_KONAMI_M2 -> KONAMI_M2
+            NativeCore.PLATFORM_ATARI_3DO_PROTO -> ATARI_3DO_PROTO
             else -> THREEDO_FZ1
         }
     }

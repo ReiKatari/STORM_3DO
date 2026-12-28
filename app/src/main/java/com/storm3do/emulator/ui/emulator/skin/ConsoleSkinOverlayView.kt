@@ -1,6 +1,7 @@
 package com.storm3do.emulator.ui.emulator.skin
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.annotation.StringRes
@@ -8,14 +9,13 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import kotlin.math.roundToInt
-import androidx.compose.ui.unit.IntSize
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -26,10 +26,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Canvas as ComposeCanvas
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -37,20 +40,19 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import com.storm3do.emulator.R
 import com.storm3do.emulator.Storm3doApplication
 import com.storm3do.emulator.model.ConsoleSystem
 import com.storm3do.emulator.model.ScreenRectConfig
-import androidx.compose.runtime.produceState
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 
 enum class ThreeDoSkinId(
     val key: String,
@@ -58,65 +60,57 @@ enum class ThreeDoSkinId(
     @StringRes val labelRes: Int,
 ) {
     NONE("none", null, R.string.skin_none),
-
-    // ==================== PANASONIC 3DO (12 models) ====================
-    DMG_CLASSIC("dmg_classic", ConsoleSystem.THREEDO_FZ1, R.string.skin_dmg_classic),
-    DMG_BLACK("dmg_black", ConsoleSystem.THREEDO_FZ1, R.string.skin_dmg_black),
-    DMG_RED("dmg_red", ConsoleSystem.THREEDO_FZ1, R.string.skin_dmg_red),
-    DMG_YELLOW("dmg_yellow", ConsoleSystem.THREEDO_FZ1, R.string.skin_dmg_yellow),
-    DMG_GREEN("dmg_green", ConsoleSystem.THREEDO_FZ1, R.string.skin_dmg_green),
-    DMG_CLEAR("dmg_clear", ConsoleSystem.THREEDO_FZ1, R.string.skin_dmg_clear),
-    GBP_SILVER("gbp_silver", ConsoleSystem.THREEDO_FZ1, R.string.skin_gbp_silver),
-    GBP_ICE_BLUE("gbp_ice_blue", ConsoleSystem.THREEDO_FZ1, R.string.skin_gbp_ice_blue),
-    GBP_EXTREME_GREEN("gbp_extreme_green", ConsoleSystem.THREEDO_FZ1, R.string.skin_gbp_extreme_green),
-    GBL_GOLD("gbl_gold", ConsoleSystem.THREEDO_FZ1, R.string.skin_gbl_gold),
-    SGB_FRAME("sgb_frame", ConsoleSystem.THREEDO_FZ1, R.string.skin_sgb_frame),
-    GB_STORM_AURORA("gb_storm_aurora", ConsoleSystem.THREEDO_FZ1, R.string.skin_gb_storm_aurora),
-
-    // ==================== PANASONIC M2 (12 models) ====================
-    GBC_ATOMIC_PURPLE("gbc_atomic_purple", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_atomic_purple),
-    GBC_BERRY("gbc_berry", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_berry),
-    GBC_TEAL("gbc_teal", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_teal),
-    GBC_KIWI("gbc_kiwi", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_kiwi),
-    GBC_DANDELION("gbc_dandelion", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_dandelion),
-    GBC_GRAPE("gbc_grape", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_grape),
-    GBC_MIDNIGHT_BLUE("gbc_midnight_blue", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_midnight_blue),
-    GBC_CLEAR_ICE("gbc_clear_ice", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_clear_ice),
-    GBC_CLEAR_GREEN("gbc_clear_green", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_clear_green),
-    GBC_PIKACHU("gbc_pikachu", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_pikachu),
-    GBC_GOLD_SILVER("gbc_gold_silver", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_gold_silver),
-    GBC_STORM_AURORA("gbc_storm_aurora", ConsoleSystem.PANASONIC_M2, R.string.skin_gbc_storm_aurora),
-
-    // ==================== KONAMI M2 (16 models) ====================
-    GBA_INDIGO("gba_indigo", ConsoleSystem.KONAMI_M2, R.string.skin_gba_indigo),
-    GBA_GLACIER("gba_glacier", ConsoleSystem.KONAMI_M2, R.string.skin_gba_glacier),
-    GBA_ARCTIC_WHITE("gba_arctic_white", ConsoleSystem.KONAMI_M2, R.string.skin_gba_arctic_white),
-    GBA_SPICE_ORANGE("gba_spice_orange", ConsoleSystem.KONAMI_M2, R.string.skin_gba_spice_orange),
-    GBA_FUCHSIA("gba_fuchsia", ConsoleSystem.KONAMI_M2, R.string.skin_gba_fuchsia),
-    GBA_MIDNIGHT_BLUE("gba_midnight_blue", ConsoleSystem.KONAMI_M2, R.string.skin_gba_midnight_blue),
-    GBASP_COBALT("gbasp_cobalt", ConsoleSystem.KONAMI_M2, R.string.skin_gbasp_cobalt),
-    GBASP_ONYX("gbasp_onyx", ConsoleSystem.KONAMI_M2, R.string.skin_gbasp_onyx),
-    GBASP_PLATINUM("gbasp_platinum", ConsoleSystem.KONAMI_M2, R.string.skin_gbasp_platinum),
-    GBASP_FLAME_RED("gbasp_flame_red", ConsoleSystem.KONAMI_M2, R.string.skin_gbasp_flame_red),
-    GBASP_PEARL_BLUE("gbasp_pearl_blue", ConsoleSystem.KONAMI_M2, R.string.skin_gbasp_pearl_blue),
-    GBASP_NES_CLASSIC("gbasp_nes_classic", ConsoleSystem.KONAMI_M2, R.string.skin_gbasp_nes_classic),
-    GBASP_ZELDA_GOLD("gbasp_zelda_gold", ConsoleSystem.KONAMI_M2, R.string.skin_gbasp_zelda_gold),
-    GBM_FAMICOM("gbm_famicom", ConsoleSystem.KONAMI_M2, R.string.skin_gbm_famicom),
-    GBM_SILVER("gbm_silver", ConsoleSystem.KONAMI_M2, R.string.skin_gbm_silver),
-    GBA_STORM_AURORA("gba_storm_aurora", ConsoleSystem.KONAMI_M2, R.string.skin_gba_storm_aurora),
-
-    // ==================== KONAMI M2 COMPACT (11 models) ====================
-    PM_WOOPER_BLUE("pm_wooper_blue", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_wooper_blue),
-    PM_CHIKORITA_GREEN("pm_chikorita_green", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_chikorita_green),
-    PM_SMOOCHUM_PURPLE("pm_smoochum_purple", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_smoochum_purple),
-    PM_SMOOCHUM_PINK("pm_smoochum_pink", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_smoochum_pink),
-    PM_PICHU_GOLD("pm_pichu_gold", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_pichu_gold),
-    PM_TOGEPI_PEARL("pm_togepi_pearl", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_togepi_pearl),
-    PM_CLEAR_INDIGO("pm_clear_indigo", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_clear_indigo),
-    PM_MIDNIGHT_CARBON("pm_midnight_carbon", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_midnight_carbon),
-    PM_STORM_AURORA("pm_storm_aurora", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_storm_aurora),
-    PM_STORM_CYBER_NEON("pm_storm_cyber_neon", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_storm_cyber_neon),
-    PM_STORM_OBSIDIAN_GOLD("pm_storm_obsidian_gold", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_pm_storm_obsidian_gold);
+    THREEDO_FZ1_CLASSIC("3do_fz1_classic", ConsoleSystem.THREEDO_FZ1, R.string.skin_3do_fz1_classic),
+    THREEDO_FZ1_OBSIDIAN("3do_fz1_obsidian", ConsoleSystem.THREEDO_FZ1, R.string.skin_3do_fz1_obsidian),
+    THREEDO_FZ1_CRIMSON("3do_fz1_crimson", ConsoleSystem.THREEDO_FZ1, R.string.skin_3do_fz1_crimson),
+    THREEDO_FZ1_GOLD("3do_fz1_gold", ConsoleSystem.THREEDO_FZ1, R.string.skin_3do_fz1_gold),
+    THREEDO_FZ1_EMERALD("3do_fz1_emerald", ConsoleSystem.THREEDO_FZ1, R.string.skin_3do_fz1_emerald),
+    THREEDO_FZ1_SMOKE("3do_fz1_smoke", ConsoleSystem.THREEDO_FZ1, R.string.skin_3do_fz1_smoke),
+    THREEDO_FZ10_GRAPHITE("3do_fz10_graphite", ConsoleSystem.THREEDO_FZ10, R.string.skin_3do_fz10_graphite),
+    THREEDO_FZ10_ICE("3do_fz10_ice", ConsoleSystem.THREEDO_FZ10, R.string.skin_3do_fz10_ice),
+    THREEDO_FZ10_MINT("3do_fz10_mint", ConsoleSystem.THREEDO_FZ10, R.string.skin_3do_fz10_mint),
+    THREEDO_GOLDSTAR_GDO101("3do_goldstar_gdo101", ConsoleSystem.THREEDO_GOLDSTAR, R.string.skin_3do_goldstar_gdo101),
+    THREEDO_SANYO_TRY("3do_sanyo_try", ConsoleSystem.THREEDO_FZ1, R.string.skin_3do_sanyo_try),
+    THREEDO_AURORA("3do_aurora", ConsoleSystem.THREEDO_FZ1, R.string.skin_3do_aurora),
+    M2_FZ21S("m2_fz21s", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_fz21s),
+    M2_FZ35S("m2_fz35s", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_fz35s),
+    M2_TEAL("m2_teal", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_teal),
+    M2_OLIVE("m2_olive", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_olive),
+    M2_AMBER("m2_amber", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_amber),
+    M2_VIOLET("m2_violet", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_violet),
+    M2_NAVY("m2_navy", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_navy),
+    M2_FROST("m2_frost", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_frost),
+    M2_EMERALD("m2_emerald", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_emerald),
+    M2_GOLD("m2_gold", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_gold),
+    M2_PLATINUM("m2_platinum", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_platinum),
+    M2_AURORA("m2_aurora", ConsoleSystem.PANASONIC_M2, R.string.skin_m2_aurora),
+    KM2_ARCADE_INDIGO("km2_arcade_indigo", ConsoleSystem.KONAMI_M2, R.string.skin_km2_arcade_indigo),
+    KM2_GLACIER("km2_glacier", ConsoleSystem.KONAMI_M2, R.string.skin_km2_glacier),
+    KM2_PEARL("km2_pearl", ConsoleSystem.KONAMI_M2, R.string.skin_km2_pearl),
+    KM2_ORANGE("km2_orange", ConsoleSystem.KONAMI_M2, R.string.skin_km2_orange),
+    KM2_RUBY("km2_ruby", ConsoleSystem.KONAMI_M2, R.string.skin_km2_ruby),
+    KM2_MIDNIGHT("km2_midnight", ConsoleSystem.KONAMI_M2, R.string.skin_km2_midnight),
+    KM2_COBALT("km2_cobalt", ConsoleSystem.KONAMI_M2, R.string.skin_km2_cobalt),
+    KM2_ONYX("km2_onyx", ConsoleSystem.KONAMI_M2, R.string.skin_km2_onyx),
+    KM2_SILVER("km2_silver", ConsoleSystem.KONAMI_M2, R.string.skin_km2_silver),
+    KM2_FLAME("km2_flame", ConsoleSystem.KONAMI_M2, R.string.skin_km2_flame),
+    KM2_STEEL("km2_steel", ConsoleSystem.KONAMI_M2, R.string.skin_km2_steel),
+    KM2_CLASSIC("km2_classic", ConsoleSystem.KONAMI_M2, R.string.skin_km2_classic),
+    KM2_GOLD("km2_gold", ConsoleSystem.KONAMI_M2, R.string.skin_km2_gold),
+    KM2_CRIMSON("km2_crimson", ConsoleSystem.KONAMI_M2, R.string.skin_km2_crimson),
+    KM2_TITANIUM("km2_titanium", ConsoleSystem.KONAMI_M2, R.string.skin_km2_titanium),
+    KM2_AURORA("km2_aurora", ConsoleSystem.KONAMI_M2, R.string.skin_km2_aurora),
+    PROTO_BLUE("3do_proto_blue", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_blue),
+    PROTO_GREEN("3do_proto_green", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_green),
+    PROTO_PURPLE("3do_proto_purple", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_purple),
+    PROTO_CRIMSON("3do_proto_crimson", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_crimson),
+    PROTO_GOLD("3do_proto_gold", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_gold),
+    PROTO_PEARL("3do_proto_pearl", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_pearl),
+    PROTO_INDIGO("3do_proto_indigo", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_indigo),
+    PROTO_CARBON("3do_proto_carbon", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_carbon),
+    PROTO_AURORA("3do_proto_aurora", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_aurora),
+    PROTO_CYBER("3do_proto_cyber", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_cyber),
+    PROTO_OBSIDIAN("3do_proto_obsidian", ConsoleSystem.ATARI_3DO_PROTO, R.string.skin_3do_proto_obsidian);
 
     fun localizedLabel(@Suppress("UNUSED_PARAMETER") context: Context): String =
         Storm3doApplication.appString(labelRes)
@@ -126,41 +120,42 @@ enum class ThreeDoSkinId(
 
     companion object {
         fun forSystem(system: ConsoleSystem): List<ThreeDoSkinId> {
-            val base = when (system) {
-                ConsoleSystem.THREEDO_FZ10 -> ConsoleSystem.THREEDO_FZ1
-                else -> system
-            }
-            return entries.filter {
-                it.system == system || it.system == base || it.system?.matchesLinkedGroup(system) == true
+            return when (system) {
+                ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR ->
+                    entries.filter { it.system == ConsoleSystem.THREEDO_FZ1 || it.system == ConsoleSystem.THREEDO_FZ10 || it.system == ConsoleSystem.THREEDO_GOLDSTAR }
+                ConsoleSystem.PANASONIC_M2 -> entries.filter { it.system == ConsoleSystem.PANASONIC_M2 }
+                ConsoleSystem.KONAMI_M2 -> entries.filter { it.system == ConsoleSystem.KONAMI_M2 }
+                ConsoleSystem.ATARI_3DO_PROTO -> entries.filter { it.system == ConsoleSystem.ATARI_3DO_PROTO }
             } + listOf(NONE)
         }
 
         fun fromKey(key: String?, system: ConsoleSystem): ThreeDoSkinId {
             val found = entries.firstOrNull { it.key.equals(key, ignoreCase = true) }
             if (found == NONE) return NONE
-            val base = if (system == ConsoleSystem.THREEDO_FZ10) ConsoleSystem.THREEDO_FZ1 else system
-            if (found != null && (found.system == system || found.system == base)) return found
+            val allowed = forSystem(system)
+            if (found != null && found in allowed) return found
             return when (system) {
-                ConsoleSystem.THREEDO_FZ10 -> SGB_FRAME
-                ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_GOLDSTAR -> DMG_CLASSIC
-                ConsoleSystem.PANASONIC_M2 -> GBC_ATOMIC_PURPLE
-                ConsoleSystem.KONAMI_M2 -> GBA_INDIGO
-                ConsoleSystem.ATARI_3DO_PROTO -> PM_WOOPER_BLUE
+                ConsoleSystem.THREEDO_FZ10 -> THREEDO_FZ10_GRAPHITE
+                ConsoleSystem.THREEDO_GOLDSTAR -> THREEDO_GOLDSTAR_GDO101
+                ConsoleSystem.THREEDO_FZ1 -> THREEDO_FZ1_CLASSIC
+                ConsoleSystem.PANASONIC_M2 -> M2_FZ21S
+                ConsoleSystem.KONAMI_M2 -> KM2_ARCADE_INDIGO
+                ConsoleSystem.ATARI_3DO_PROTO -> PROTO_BLUE
             }
         }
     }
 }
 
 private enum class HardwareShellForm {
-    DMG,
-    POCKET,
-    LIGHT,
-    SGB,
-    GBC,
-    AGB,
-    GBA_SP,
-    GB_MICRO,
-    POKEMON_MINI,
+    CLASSIC_CONSOLE,
+    COMPACT,
+    ILLUMINATED,
+    STUDIO_FRAME,
+    NEXT_GEN_CONSOLE,
+    ARCADE_DECK,
+    PRO_CONSOLE,
+    COMPACT_METAL,
+    HANDHELD_MINI,
     AURORA,
 }
 
@@ -181,70 +176,58 @@ private data class SkinColors(
 )
 
 private fun resolvePalette(id: ThreeDoSkinId): SkinColors = when (id) {
-    // GB
-    ThreeDoSkinId.DMG_CLASSIC -> SkinColors(Color(0xFFDAD6CA), Color(0xFFB5B0A1), Color(0xFF6B6F7B), Color(0xFF4C505C), Color(0xFF8C1D4F), Color(0xFF23327A), Color(0xFFDCE2EC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "PANASONIC 3DO", false)
-    ThreeDoSkinId.DMG_BLACK -> SkinColors(Color(0xFF23262F), Color(0xFF101218), Color(0xFF3E4352), Color(0xFF1C1F27), Color(0xFFE11D48), Color(0xFF2563EB), Color(0xFFE2E8F0), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "PANASONIC 3DO", true)
-    ThreeDoSkinId.DMG_RED -> SkinColors(Color(0xFFDC2626), Color(0xFF991B1B), Color(0xFF3D3F4A), Color(0xFF23252E), Color(0xFFFCA5A5), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "PANASONIC 3DO", true)
-    ThreeDoSkinId.DMG_YELLOW -> SkinColors(Color(0xFFFACC15), Color(0xFFCA8A04), Color(0xFF3D3F4A), Color(0xFF22242C), Color(0xFF991B1B), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "PANASONIC 3DO", false)
-    ThreeDoSkinId.DMG_GREEN -> SkinColors(Color(0xFF16A34A), Color(0xFF14532D), Color(0xFF3B3E49), Color(0xFF21242D), Color(0xFF86EFAC), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "PANASONIC 3DO", true)
-    ThreeDoSkinId.DMG_CLEAR -> SkinColors(Color(0xFFC5D0DE), Color(0xFF8D9CB0), Color(0xFF5A6577), Color(0xFF252D3B), Color(0xFF8C1D4F), Color(0xFF1E40AF), Color(0xFFE2E8F0), Color(0xFFFF2442), HardwareShellForm.DMG, true, false, "PANASONIC 3DO", false)
-    ThreeDoSkinId.GBP_SILVER -> SkinColors(Color(0xFFE5E9F0), Color(0xFF9EA8B8), Color(0xFFCBD5E1), Color(0xFF475569), Color(0xFFF8FAFC), Color(0xFF334155), Color(0xFFF8FAFC), Color(0xFFEF4444), HardwareShellForm.POCKET, false, true, "3DO FZ-10", false)
-    ThreeDoSkinId.GBP_ICE_BLUE -> SkinColors(Color(0xFF67D4F5), Color(0xFF0284C7), Color(0xFF334155), Color(0xFF141B29), Color(0xFF7DD3FC), Color(0xFF0369A1), Color(0xFFF0F9FF), Color(0xFFEF4444), HardwareShellForm.POCKET, true, false, "3DO FZ-10", true)
-    ThreeDoSkinId.GBP_EXTREME_GREEN -> SkinColors(Color(0xFF4ADE80), Color(0xFF15803D), Color(0xFF27342B), Color(0xFF111A14), Color(0xFF86EFAC), Color(0xFF166534), Color(0xFFECFDF5), Color(0xFFEF4444), HardwareShellForm.POCKET, true, false, "3DO FZ-10", true)
-    ThreeDoSkinId.GBL_GOLD -> SkinColors(Color(0xFFF6D365), Color(0xFFB48119), Color(0xFFC4A045), Color(0xFF231D0F), Color(0xFF2DD4BF), Color(0xFF0D9488), Color(0xFFCCFBF1), Color(0xFF2DD4BF), HardwareShellForm.LIGHT, false, true, "3DO FZ-10", false)
-    ThreeDoSkinId.SGB_FRAME -> SkinColors(Color(0xFFC4C2CC), Color(0xFF8B8899), Color(0xFF6D28D9), Color(0xFF231936), Color(0xFFA78BFA), Color(0xFF4C1D95), Color(0xFFEDE9FE), Color(0xFF22C55E), HardwareShellForm.SGB, false, false, "3DO FZ-10", false)
-    ThreeDoSkinId.GB_STORM_AURORA -> SkinColors(Color(0xFF0E1526), Color(0xFF050810), Color(0xFF00E5FF), Color(0xFF070A12), Color(0xFF00E5FF), Color(0xFF22C55E), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM AURORA", true)
-
-    // GBC
-    ThreeDoSkinId.GBC_ATOMIC_PURPLE -> SkinColors(Color(0xFF8E63F8), Color(0xFF4A1D96), Color(0xFF282438), Color(0xFF111118), Color(0xFFC4B5FD), Color(0xFF3B0764), Color(0xFFF1F5F9), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "PANASONIC 3DO", true)
-    ThreeDoSkinId.GBC_BERRY -> SkinColors(Color(0xFFE11D6C), Color(0xFF9D174D), Color(0xFF2B222C), Color(0xFF111116), Color(0xFFF472B6), Color(0xFF831843), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "PANASONIC 3DO", true)
-    ThreeDoSkinId.GBC_TEAL -> SkinColors(Color(0xFF0EA5A4), Color(0xFF0F766E), Color(0xFF1F2B2E), Color(0xFF101317), Color(0xFF5EEAD4), Color(0xFF115E59), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "PANASONIC 3DO", true)
-    ThreeDoSkinId.GBC_KIWI -> SkinColors(Color(0xFF84CC16), Color(0xFF4D7C0F), Color(0xFF23291E), Color(0xFF111312), Color(0xFFBEF264), Color(0xFF3F6212), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "PANASONIC 3DO", false)
-    ThreeDoSkinId.GBC_DANDELION -> SkinColors(Color(0xFFFACC15), Color(0xFFD97706), Color(0xFF2A2618), Color(0xFF111114), Color(0xFFFEF08A), Color(0xFFB45309), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "PANASONIC 3DO", false)
-    ThreeDoSkinId.GBC_GRAPE -> SkinColors(Color(0xFF6D28D9), Color(0xFF3B0764), Color(0xFF241D33), Color(0xFF111118), Color(0xFFA78BFA), Color(0xFF2E1065), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "PANASONIC 3DO", true)
-    ThreeDoSkinId.GBC_MIDNIGHT_BLUE -> SkinColors(Color(0xFF1D4ED8), Color(0xFF172554), Color(0xFF1E263D), Color(0xFF0E111B), Color(0xFF60A5FA), Color(0xFF1E3A8A), Color(0xFFEFF6FF), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "PANASONIC 3DO", true)
-    ThreeDoSkinId.GBC_CLEAR_ICE -> SkinColors(Color(0xFFD8E4F0), Color(0xFF9AB0C7), Color(0xFF3B4354), Color(0xFF14171F), Color(0xFFBAE6FD), Color(0xFF64748B), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "PANASONIC 3DO", false)
-    ThreeDoSkinId.GBC_CLEAR_GREEN -> SkinColors(Color(0xFF22C55E), Color(0xFF14532D), Color(0xFF1B2B22), Color(0xFF0F1412), Color(0xFF86EFAC), Color(0xFF166534), Color(0xFFF0FDF4), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "PANASONIC 3DO", true)
-    ThreeDoSkinId.GBC_PIKACHU -> SkinColors(Color(0xFFFDE047), Color(0xFFEAB308), Color(0xFF2563EB), Color(0xFF141824), Color(0xFFEF4444), Color(0xFF1D4ED8), Color(0xFFFEF08A), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "PANASONIC 3DO", false)
-    ThreeDoSkinId.GBC_GOLD_SILVER -> SkinColors(Color(0xFFE8D5A7), Color(0xFFA69062), Color(0xFF524B3B), Color(0xFF171512), Color(0xFFFDE68A), Color(0xFF78716C), Color(0xFFFFFBEB), Color(0xFFFF2442), HardwareShellForm.GBC, false, true, "PANASONIC 3DO", false)
-    ThreeDoSkinId.GBC_STORM_AURORA -> SkinColors(Color(0xFF130B29), Color(0xFF070414), Color(0xFFA855F7), Color(0xFF090612), Color(0xFFA855F7), Color(0xFF00E5FF), Color(0xFFF3E8FF), Color(0xFFA855F7), HardwareShellForm.AURORA, false, false, "STORM AURORA PRO", true)
-
-    // GBA AGB-001
-    ThreeDoSkinId.GBA_INDIGO -> SkinColors(Color(0xFF5A52C8), Color(0xFF342E8A), Color(0xFFCBD5E1), Color(0xFF1A1D26), Color(0xFF94A3B8), Color(0xFFCBD5E1), Color(0xFFE2E8F0), Color(0xFF22C55E), HardwareShellForm.AGB, false, false, "3DO", true)
-    ThreeDoSkinId.GBA_GLACIER -> SkinColors(Color(0xFFB5D2E3), Color(0xFF749AB2), Color(0xFFE2E8F0), Color(0xFF1E2430), Color(0xFFE0F2FE), Color(0xFFCBD5E1), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.AGB, true, false, "3DO", false)
-    ThreeDoSkinId.GBA_ARCTIC_WHITE -> SkinColors(Color(0xFFF4F7FA), Color(0xFFD1DAE5), Color(0xFFCBD5E1), Color(0xFF242833), Color(0xFF94A3B8), Color(0xFFE2E8F0), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.AGB, false, false, "3DO", false)
-    ThreeDoSkinId.GBA_SPICE_ORANGE -> SkinColors(Color(0xFFFB7A1A), Color(0xFFC2410C), Color(0xFFE5E7EB), Color(0xFF1C1D24), Color(0xFFFED7AA), Color(0xFFCBD5E1), Color(0xFFFFF7ED), Color(0xFF22C55E), HardwareShellForm.AGB, false, false, "3DO", false)
-    ThreeDoSkinId.GBA_FUCHSIA -> SkinColors(Color(0xFFEC4899), Color(0xFF9D174D), Color(0xFFE2E8F0), Color(0xFF1F1926), Color(0xFFFBCFE8), Color(0xFFE2E8F0), Color(0xFFFDF2F8), Color(0xFF22C55E), HardwareShellForm.AGB, true, false, "3DO", true)
-    ThreeDoSkinId.GBA_MIDNIGHT_BLUE -> SkinColors(Color(0xFF1E40AF), Color(0xFF172554), Color(0xFF94A3B8), Color(0xFF101524), Color(0xFF60A5FA), Color(0xFF64748B), Color(0xFFDBEAFE), Color(0xFF22C55E), HardwareShellForm.AGB, true, false, "3DO", true)
-
-    // GBA SP (AGS-001 / FZ-10)
-    ThreeDoSkinId.GBASP_COBALT -> SkinColors(Color(0xFF2563EB), Color(0xFF162C75), Color(0xFF1E293B), Color(0xFF111520), Color(0xFF60A5FA), Color(0xFF0F172A), Color(0xFFDBEAFE), Color(0xFF22C55E), HardwareShellForm.GBA_SP, false, true, "GAME BOY ADVANCE SP", true)
-    ThreeDoSkinId.GBASP_ONYX -> SkinColors(Color(0xFF2A2B31), Color(0xFF111216), Color(0xFF3F3F46), Color(0xFF0C0D10), Color(0xFFA1A1AA), Color(0xFF18181B), Color(0xFFF4F4F5), Color(0xFF22C55E), HardwareShellForm.GBA_SP, false, true, "GAME BOY ADVANCE SP", true)
-    ThreeDoSkinId.GBASP_PLATINUM -> SkinColors(Color(0xFFE4E7EC), Color(0xFFA5AEBC), Color(0xFF64748B), Color(0xFF1C2029), Color(0xFFF8FAFC), Color(0xFF334155), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.GBA_SP, false, true, "GAME BOY ADVANCE SP", false)
-    ThreeDoSkinId.GBASP_FLAME_RED -> SkinColors(Color(0xFFDC2626), Color(0xFF7F1D1D), Color(0xFF27272A), Color(0xFF131114), Color(0xFFFCA5A5), Color(0xFF450A0A), Color(0xFFFEF2F2), Color(0xFF22C55E), HardwareShellForm.GBA_SP, false, true, "GAME BOY ADVANCE SP", true)
-    ThreeDoSkinId.GBASP_PEARL_BLUE -> SkinColors(Color(0xFF93C5FD), Color(0xFF3B82F6), Color(0xFF334155), Color(0xFF141B29), Color(0xFFDBEAFE), Color(0xFF1D4ED8), Color(0xFFEFF6FF), Color(0xFF22C55E), HardwareShellForm.GBA_SP, false, true, "GAME BOY ADVANCE SP", false)
-    ThreeDoSkinId.GBASP_NES_CLASSIC -> SkinColors(Color(0xFFD5D4CE), Color(0xFFA7A6A0), Color(0xFF262626), Color(0xFF141414), Color(0xFFDC2626), Color(0xFF1F2937), Color(0xFFDC2626), Color(0xFF22C55E), HardwareShellForm.GBA_SP, false, false, "GAME BOY ADVANCE SP", false)
-    ThreeDoSkinId.GBASP_ZELDA_GOLD -> SkinColors(Color(0xFFECC94B), Color(0xFF9A6B12), Color(0xFF451A03), Color(0xFF14110B), Color(0xFFFEF08A), Color(0xFF78350F), Color(0xFFFEF08A), Color(0xFF22C55E), HardwareShellForm.GBA_SP, false, true, "GAME BOY ADVANCE SP", false)
-
-    // Game Boy Micro (OXY-001)
-    ThreeDoSkinId.GBM_FAMICOM -> SkinColors(Color(0xFF991B1B), Color(0xFF560A0A), Color(0xFFF5D061), Color(0xFF1C1008), Color(0xFFFDE047), Color(0xFFD4AF37), Color(0xFFFEF08A), Color(0xFF38BDF8), HardwareShellForm.GB_MICRO, false, true, "GAME BOY micro", true)
-    ThreeDoSkinId.GBM_SILVER -> SkinColors(Color(0xFFD4D8DF), Color(0xFF8C94A2), Color(0xFF27272A), Color(0xFF0D0E12), Color(0xFFF8FAFC), Color(0xFF18181B), Color(0xFFF8FAFC), Color(0xFF38BDF8), HardwareShellForm.GB_MICRO, false, true, "GAME BOY micro", false)
-
-    // STORM Aurora GBA
-    ThreeDoSkinId.GBA_STORM_AURORA, ThreeDoSkinId.NONE -> SkinColors(Color(0xFF0D1429), Color(0xFF050814), Color(0xFF00E5FF), Color(0xFF070B16), Color(0xFF00E5FF), Color(0xFF7C3AED), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM AURORA ULTRA", true)
-
-    // Pokemon Mini (11 editions)
-    ThreeDoSkinId.PM_WOOPER_BLUE -> SkinColors(Color(0xFF4BB3F7), Color(0xFF1D7EC2), Color(0xFF334155), Color(0xFF141D2E), Color(0xFFFDE047), Color(0xFF0284C7), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.POKEMON_MINI, false, false, "POKEMON mini", true)
-    ThreeDoSkinId.PM_CHIKORITA_GREEN -> SkinColors(Color(0xFF7CE26B), Color(0xFF2E9632), Color(0xFF2B3D2C), Color(0xFF142117), Color(0xFFBEF264), Color(0xFF15803D), Color(0xFFF0FDF4), Color(0xFFFF2442), HardwareShellForm.POKEMON_MINI, false, false, "POKEMON mini", false)
-    ThreeDoSkinId.PM_SMOOCHUM_PURPLE -> SkinColors(Color(0xFFC084FC), Color(0xFF7E22CE), Color(0xFF3B244F), Color(0xFF1C1029), Color(0xFFF472B6), Color(0xFF6B21A8), Color(0xFFFAF5FF), Color(0xFFFF2442), HardwareShellForm.POKEMON_MINI, false, false, "POKEMON mini", true)
-    ThreeDoSkinId.PM_SMOOCHUM_PINK -> SkinColors(Color(0xFFF9A8D4), Color(0xFFDB2777), Color(0xFF4A2040), Color(0xFF240F20), Color(0xFFFDE047), Color(0xFFEC4899), Color(0xFFFDF2F8), Color(0xFFFF2442), HardwareShellForm.POKEMON_MINI, true, false, "POKEMON mini", false)
-    ThreeDoSkinId.PM_PICHU_GOLD -> SkinColors(Color(0xFFFDE047), Color(0xFFD97706), Color(0xFF27272A), Color(0xFF141418), Color(0xFFF43F5E), Color(0xFFCA8A04), Color(0xFFFEF9C3), Color(0xFFFF2442), HardwareShellForm.POKEMON_MINI, false, true, "POKEMON mini", false)
-    ThreeDoSkinId.PM_TOGEPI_PEARL -> SkinColors(Color(0xFFFDF8F0), Color(0xFFDDD6CC), Color(0xFF3B82F6), Color(0xFF1E293B), Color(0xFFEF4444), Color(0xFF2563EB), Color(0xFFF8FAFC), Color(0xFF38BDF8), HardwareShellForm.POKEMON_MINI, false, true, "POKEMON mini", false)
-    ThreeDoSkinId.PM_CLEAR_INDIGO -> SkinColors(Color(0xFF6366F1), Color(0xFF312E81), Color(0xFF94A3B8), Color(0xFF13152A), Color(0xFFA5B4FC), Color(0xFF4F46E5), Color(0xFFE0E7FF), Color(0xFF22C55E), HardwareShellForm.POKEMON_MINI, true, false, "POKEMON mini", true)
-    ThreeDoSkinId.PM_MIDNIGHT_CARBON -> SkinColors(Color(0xFF262A34), Color(0xFF0E1015), Color(0xFF475569), Color(0xFF090B0F), Color(0xFF38BDF8), Color(0xFF1E293B), Color(0xFFE2E8F0), Color(0xFF38BDF8), HardwareShellForm.POKEMON_MINI, false, true, "POKEMON mini", true)
-    ThreeDoSkinId.PM_STORM_AURORA -> SkinColors(Color(0xFF0D1529), Color(0xFF040812), Color(0xFF00E5FF), Color(0xFF070B16), Color(0xFF00E5FF), Color(0xFFA855F7), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.POKEMON_MINI, false, false, "STORM MINI AURORA", true)
-    ThreeDoSkinId.PM_STORM_CYBER_NEON -> SkinColors(Color(0xFF180D2B), Color(0xFF080412), Color(0xFFFF2E93), Color(0xFF0B0616), Color(0xFF00F5D4), Color(0xFFFF2E93), Color(0xFFFCE7F3), Color(0xFF00F5D4), HardwareShellForm.POKEMON_MINI, false, false, "STORM CYBER MINI", true)
-    ThreeDoSkinId.PM_STORM_OBSIDIAN_GOLD -> SkinColors(Color(0xFF1B1917), Color(0xFF0A0908), Color(0xFFF59E0B), Color(0xFF110E09), Color(0xFFFBBF24), Color(0xFFD97706), Color(0xFFFEF3C7), Color(0xFFFBBF24), HardwareShellForm.POKEMON_MINI, false, true, "STORM OBSIDIAN MINI", true)
+    ThreeDoSkinId.THREEDO_FZ1_CLASSIC -> SkinColors(Color(0xFFDAD6CA), Color(0xFFB5B0A1), Color(0xFF6B6F7B), Color(0xFF4C505C), Color(0xFF8C1D4F), Color(0xFF23327A), Color(0xFFDCE2EC), Color(0xFFFF2442), HardwareShellForm.CLASSIC_CONSOLE, false, false, "PANASONIC 3DO", false)
+    ThreeDoSkinId.THREEDO_FZ1_OBSIDIAN -> SkinColors(Color(0xFF23262F), Color(0xFF101218), Color(0xFF3E4352), Color(0xFF1C1F27), Color(0xFFE11D48), Color(0xFF2563EB), Color(0xFFE2E8F0), Color(0xFFFF2442), HardwareShellForm.CLASSIC_CONSOLE, false, false, "3DO FZ-1", true)
+    ThreeDoSkinId.THREEDO_FZ1_CRIMSON -> SkinColors(Color(0xFFDC2626), Color(0xFF991B1B), Color(0xFF3D3F4A), Color(0xFF23252E), Color(0xFFFCA5A5), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.CLASSIC_CONSOLE, false, false, "3DO FZ-1", true)
+    ThreeDoSkinId.THREEDO_FZ1_GOLD -> SkinColors(Color(0xFFFACC15), Color(0xFFCA8A04), Color(0xFF3D3F4A), Color(0xFF22242C), Color(0xFF991B1B), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.ILLUMINATED, false, true, "3DO FZ-1", false)
+    ThreeDoSkinId.THREEDO_FZ1_EMERALD -> SkinColors(Color(0xFF16A34A), Color(0xFF14532D), Color(0xFF3B3E49), Color(0xFF21242D), Color(0xFF86EFAC), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.CLASSIC_CONSOLE, false, false, "3DO FZ-1", true)
+    ThreeDoSkinId.THREEDO_FZ1_SMOKE -> SkinColors(Color(0xFFC5D0DE), Color(0xFF8D9CB0), Color(0xFF5A6577), Color(0xFF252D3B), Color(0xFF8C1D4F), Color(0xFF1E40AF), Color(0xFFE2E8F0), Color(0xFFFF2442), HardwareShellForm.CLASSIC_CONSOLE, true, false, "3DO FZ-1", false)
+    ThreeDoSkinId.THREEDO_FZ10_GRAPHITE -> SkinColors(Color(0xFFE5E9F0), Color(0xFF9EA8B8), Color(0xFFCBD5E1), Color(0xFF475569), Color(0xFFF8FAFC), Color(0xFF334155), Color(0xFFF8FAFC), Color(0xFFEF4444), HardwareShellForm.COMPACT, false, true, "3DO FZ-10", false)
+    ThreeDoSkinId.THREEDO_FZ10_ICE -> SkinColors(Color(0xFF67D4F5), Color(0xFF0284C7), Color(0xFF334155), Color(0xFF141B29), Color(0xFF7DD3FC), Color(0xFF0369A1), Color(0xFFF0F9FF), Color(0xFFEF4444), HardwareShellForm.COMPACT, true, false, "3DO FZ-10", true)
+    ThreeDoSkinId.THREEDO_FZ10_MINT -> SkinColors(Color(0xFF4ADE80), Color(0xFF15803D), Color(0xFF27342B), Color(0xFF111A14), Color(0xFF86EFAC), Color(0xFF166534), Color(0xFFECFDF5), Color(0xFFEF4444), HardwareShellForm.COMPACT, true, false, "3DO FZ-10", true)
+    ThreeDoSkinId.THREEDO_GOLDSTAR_GDO101 -> SkinColors(Color(0xFFF6D365), Color(0xFFB48119), Color(0xFFC4A045), Color(0xFF231D0F), Color(0xFF2DD4BF), Color(0xFF0D9488), Color(0xFFCCFBF1), Color(0xFF2DD4BF), HardwareShellForm.STUDIO_FRAME, false, true, "GOLDSTAR 3DO", false)
+    ThreeDoSkinId.THREEDO_SANYO_TRY -> SkinColors(Color(0xFFC4C2CC), Color(0xFF8B8899), Color(0xFF6D28D9), Color(0xFF231936), Color(0xFFA78BFA), Color(0xFF4C1D95), Color(0xFFEDE9FE), Color(0xFF22C55E), HardwareShellForm.STUDIO_FRAME, false, false, "SANYO 3DO TRY", false)
+    ThreeDoSkinId.THREEDO_AURORA -> SkinColors(Color(0xFF0E1526), Color(0xFF050810), Color(0xFF00E5FF), Color(0xFF070A12), Color(0xFF00E5FF), Color(0xFF22C55E), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM AURORA 3DO", true)
+    ThreeDoSkinId.M2_FZ21S -> SkinColors(Color(0xFF8E63F8), Color(0xFF4A1D96), Color(0xFF282438), Color(0xFF111118), Color(0xFFC4B5FD), Color(0xFF3B0764), Color(0xFFF1F5F9), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, true, false, "PANASONIC M2", true)
+    ThreeDoSkinId.M2_FZ35S -> SkinColors(Color(0xFFE11D6C), Color(0xFF9D174D), Color(0xFF2B222C), Color(0xFF111116), Color(0xFFF472B6), Color(0xFF831843), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, false, false, "PANASONIC M2", true)
+    ThreeDoSkinId.M2_TEAL -> SkinColors(Color(0xFF0EA5A4), Color(0xFF0F766E), Color(0xFF1F2B2E), Color(0xFF101317), Color(0xFF5EEAD4), Color(0xFF115E59), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, false, false, "PANASONIC M2", true)
+    ThreeDoSkinId.M2_OLIVE -> SkinColors(Color(0xFF84CC16), Color(0xFF4D7C0F), Color(0xFF23291E), Color(0xFF111312), Color(0xFFBEF264), Color(0xFF3F6212), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, false, false, "PANASONIC M2", false)
+    ThreeDoSkinId.M2_AMBER -> SkinColors(Color(0xFFFACC15), Color(0xFFD97706), Color(0xFF2A2618), Color(0xFF111114), Color(0xFFFEF08A), Color(0xFFB45309), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, false, false, "PANASONIC M2", false)
+    ThreeDoSkinId.M2_VIOLET -> SkinColors(Color(0xFF6D28D9), Color(0xFF3B0764), Color(0xFF241D33), Color(0xFF111118), Color(0xFFA78BFA), Color(0xFF2E1065), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, false, false, "PANASONIC M2", true)
+    ThreeDoSkinId.M2_NAVY -> SkinColors(Color(0xFF1D4ED8), Color(0xFF172554), Color(0xFF1E263D), Color(0xFF0E111B), Color(0xFF60A5FA), Color(0xFF1E3A8A), Color(0xFFEFF6FF), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, true, false, "PANASONIC M2", true)
+    ThreeDoSkinId.M2_FROST -> SkinColors(Color(0xFFD8E4F0), Color(0xFF9AB0C7), Color(0xFF3B4354), Color(0xFF14171F), Color(0xFFBAE6FD), Color(0xFF64748B), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, true, false, "PANASONIC M2", false)
+    ThreeDoSkinId.M2_EMERALD -> SkinColors(Color(0xFF22C55E), Color(0xFF14532D), Color(0xFF1B2B22), Color(0xFF0F1412), Color(0xFF86EFAC), Color(0xFF166534), Color(0xFFF0FDF4), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, true, false, "PANASONIC M2", true)
+    ThreeDoSkinId.M2_GOLD -> SkinColors(Color(0xFFFDE047), Color(0xFFEAB308), Color(0xFF2563EB), Color(0xFF141824), Color(0xFFEF4444), Color(0xFF1D4ED8), Color(0xFFFEF08A), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, false, true, "PANASONIC M2", false)
+    ThreeDoSkinId.M2_PLATINUM -> SkinColors(Color(0xFFE8D5A7), Color(0xFFA69062), Color(0xFF524B3B), Color(0xFF171512), Color(0xFFFDE68A), Color(0xFF78716C), Color(0xFFFFFBEB), Color(0xFFFF2442), HardwareShellForm.NEXT_GEN_CONSOLE, false, true, "PANASONIC M2", false)
+    ThreeDoSkinId.M2_AURORA -> SkinColors(Color(0xFF130B29), Color(0xFF070414), Color(0xFFA855F7), Color(0xFF090612), Color(0xFFA855F7), Color(0xFF00E5FF), Color(0xFFF3E8FF), Color(0xFFA855F7), HardwareShellForm.AURORA, false, false, "STORM AURORA M2", true)
+    ThreeDoSkinId.KM2_ARCADE_INDIGO -> SkinColors(Color(0xFF5A52C8), Color(0xFF342E8A), Color(0xFFCBD5E1), Color(0xFF1A1D26), Color(0xFF94A3B8), Color(0xFFCBD5E1), Color(0xFFE2E8F0), Color(0xFF22C55E), HardwareShellForm.ARCADE_DECK, false, false, "KONAMI M2", true)
+    ThreeDoSkinId.KM2_GLACIER -> SkinColors(Color(0xFFB5D2E3), Color(0xFF749AB2), Color(0xFFE2E8F0), Color(0xFF1E2430), Color(0xFFE0F2FE), Color(0xFFCBD5E1), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.ARCADE_DECK, true, false, "KONAMI M2", false)
+    ThreeDoSkinId.KM2_PEARL -> SkinColors(Color(0xFFF4F7FA), Color(0xFFD1DAE5), Color(0xFFCBD5E1), Color(0xFF242833), Color(0xFF94A3B8), Color(0xFFE2E8F0), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.ARCADE_DECK, false, false, "KONAMI M2", false)
+    ThreeDoSkinId.KM2_ORANGE -> SkinColors(Color(0xFFFB7A1A), Color(0xFFC2410C), Color(0xFFE5E7EB), Color(0xFF1C1D24), Color(0xFFFED7AA), Color(0xFFCBD5E1), Color(0xFFFFF7ED), Color(0xFF22C55E), HardwareShellForm.ARCADE_DECK, false, false, "KONAMI M2", false)
+    ThreeDoSkinId.KM2_RUBY -> SkinColors(Color(0xFFEC4899), Color(0xFF9D174D), Color(0xFFE2E8F0), Color(0xFF1F1926), Color(0xFFFBCFE8), Color(0xFFE2E8F0), Color(0xFFFDF2F8), Color(0xFF22C55E), HardwareShellForm.ARCADE_DECK, true, false, "KONAMI M2", true)
+    ThreeDoSkinId.KM2_MIDNIGHT -> SkinColors(Color(0xFF1E40AF), Color(0xFF172554), Color(0xFF94A3B8), Color(0xFF101524), Color(0xFF60A5FA), Color(0xFF64748B), Color(0xFFDBEAFE), Color(0xFF22C55E), HardwareShellForm.ARCADE_DECK, true, false, "KONAMI M2", true)
+    ThreeDoSkinId.KM2_COBALT -> SkinColors(Color(0xFF2563EB), Color(0xFF162C75), Color(0xFF1E293B), Color(0xFF111520), Color(0xFF60A5FA), Color(0xFF0F172A), Color(0xFFDBEAFE), Color(0xFF22C55E), HardwareShellForm.PRO_CONSOLE, false, true, "KONAMI M2", true)
+    ThreeDoSkinId.KM2_ONYX -> SkinColors(Color(0xFF2A2B31), Color(0xFF111216), Color(0xFF3F3F46), Color(0xFF0C0D10), Color(0xFFA1A1AA), Color(0xFF18181B), Color(0xFFF4F4F5), Color(0xFF22C55E), HardwareShellForm.PRO_CONSOLE, false, true, "KONAMI M2", true)
+    ThreeDoSkinId.KM2_SILVER -> SkinColors(Color(0xFFE4E7EC), Color(0xFFA5AEBC), Color(0xFF64748B), Color(0xFF1C2029), Color(0xFFF8FAFC), Color(0xFF334155), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.PRO_CONSOLE, false, true, "KONAMI M2", false)
+    ThreeDoSkinId.KM2_FLAME -> SkinColors(Color(0xFFDC2626), Color(0xFF7F1D1D), Color(0xFF27272A), Color(0xFF131114), Color(0xFFFCA5A5), Color(0xFF450A0A), Color(0xFFFEF2F2), Color(0xFF22C55E), HardwareShellForm.PRO_CONSOLE, false, true, "KONAMI M2", true)
+    ThreeDoSkinId.KM2_STEEL -> SkinColors(Color(0xFF93C5FD), Color(0xFF3B82F6), Color(0xFF334155), Color(0xFF141B29), Color(0xFFDBEAFE), Color(0xFF1D4ED8), Color(0xFFEFF6FF), Color(0xFF22C55E), HardwareShellForm.PRO_CONSOLE, false, true, "KONAMI M2", false)
+    ThreeDoSkinId.KM2_CLASSIC -> SkinColors(Color(0xFFD5D4CE), Color(0xFFA7A6A0), Color(0xFF262626), Color(0xFF141414), Color(0xFFDC2626), Color(0xFF1F2937), Color(0xFFDC2626), Color(0xFF22C55E), HardwareShellForm.PRO_CONSOLE, false, false, "KONAMI M2", false)
+    ThreeDoSkinId.KM2_GOLD -> SkinColors(Color(0xFFECC94B), Color(0xFF9A6B12), Color(0xFF451A03), Color(0xFF14110B), Color(0xFFFEF08A), Color(0xFF78350F), Color(0xFFFEF08A), Color(0xFF22C55E), HardwareShellForm.PRO_CONSOLE, false, true, "KONAMI M2", false)
+    ThreeDoSkinId.KM2_CRIMSON -> SkinColors(Color(0xFF991B1B), Color(0xFF560A0A), Color(0xFFF5D061), Color(0xFF1C1008), Color(0xFFFDE047), Color(0xFFD4AF37), Color(0xFFFEF08A), Color(0xFF38BDF8), HardwareShellForm.COMPACT_METAL, false, true, "KONAMI M2", true)
+    ThreeDoSkinId.KM2_TITANIUM -> SkinColors(Color(0xFFD4D8DF), Color(0xFF8C94A2), Color(0xFF27272A), Color(0xFF0D0E12), Color(0xFFF8FAFC), Color(0xFF18181B), Color(0xFFF8FAFC), Color(0xFF38BDF8), HardwareShellForm.COMPACT_METAL, false, true, "KONAMI M2", false)
+    ThreeDoSkinId.KM2_AURORA -> SkinColors(Color(0xFF0D1429), Color(0xFF050814), Color(0xFF00E5FF), Color(0xFF070B16), Color(0xFF00E5FF), Color(0xFF7C3AED), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM AURORA KM2", true)
+    ThreeDoSkinId.PROTO_BLUE -> SkinColors(Color(0xFF4BB3F7), Color(0xFF1D7EC2), Color(0xFF334155), Color(0xFF141D2E), Color(0xFFFDE047), Color(0xFF0284C7), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.HANDHELD_MINI, false, false, "ATARI 3DO PROTO", true)
+    ThreeDoSkinId.PROTO_GREEN -> SkinColors(Color(0xFF7CE26B), Color(0xFF2E9632), Color(0xFF2B3D2C), Color(0xFF142117), Color(0xFFBEF264), Color(0xFF15803D), Color(0xFFF0FDF4), Color(0xFFFF2442), HardwareShellForm.HANDHELD_MINI, false, false, "ATARI 3DO PROTO", false)
+    ThreeDoSkinId.PROTO_PURPLE -> SkinColors(Color(0xFFC084FC), Color(0xFF7E22CE), Color(0xFF3B244F), Color(0xFF1C1029), Color(0xFFF472B6), Color(0xFF6B21A8), Color(0xFFFAF5FF), Color(0xFFFF2442), HardwareShellForm.HANDHELD_MINI, false, false, "ATARI 3DO PROTO", true)
+    ThreeDoSkinId.PROTO_CRIMSON -> SkinColors(Color(0xFFF9A8D4), Color(0xFFDB2777), Color(0xFF4A2040), Color(0xFF240F20), Color(0xFFFDE047), Color(0xFFEC4899), Color(0xFFFDF2F8), Color(0xFFFF2442), HardwareShellForm.HANDHELD_MINI, true, false, "ATARI 3DO PROTO", false)
+    ThreeDoSkinId.PROTO_GOLD -> SkinColors(Color(0xFFFDE047), Color(0xFFD97706), Color(0xFF27272A), Color(0xFF141418), Color(0xFFF43F5E), Color(0xFFCA8A04), Color(0xFFFEF9C3), Color(0xFFFF2442), HardwareShellForm.HANDHELD_MINI, false, true, "ATARI 3DO PROTO", false)
+    ThreeDoSkinId.PROTO_PEARL -> SkinColors(Color(0xFFFDF8F0), Color(0xFFDDD6CC), Color(0xFF3B82F6), Color(0xFF1E293B), Color(0xFFEF4444), Color(0xFF2563EB), Color(0xFFF8FAFC), Color(0xFF38BDF8), HardwareShellForm.HANDHELD_MINI, false, true, "ATARI 3DO PROTO", false)
+    ThreeDoSkinId.PROTO_INDIGO -> SkinColors(Color(0xFF6366F1), Color(0xFF312E81), Color(0xFF94A3B8), Color(0xFF13152A), Color(0xFFA5B4FC), Color(0xFF4F46E5), Color(0xFFE0E7FF), Color(0xFF22C55E), HardwareShellForm.HANDHELD_MINI, true, false, "ATARI 3DO PROTO", true)
+    ThreeDoSkinId.PROTO_CARBON -> SkinColors(Color(0xFF262A34), Color(0xFF0E1015), Color(0xFF475569), Color(0xFF090B0F), Color(0xFF38BDF8), Color(0xFF1E293B), Color(0xFFE2E8F0), Color(0xFF38BDF8), HardwareShellForm.HANDHELD_MINI, false, true, "ATARI 3DO PROTO", true)
+    ThreeDoSkinId.PROTO_AURORA -> SkinColors(Color(0xFF0D1529), Color(0xFF040812), Color(0xFF00E5FF), Color(0xFF070B16), Color(0xFF00E5FF), Color(0xFFA855F7), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM PROTO AURORA", true)
+    ThreeDoSkinId.PROTO_CYBER -> SkinColors(Color(0xFF180D2B), Color(0xFF080412), Color(0xFFFF2E93), Color(0xFF0B0616), Color(0xFF00F5D4), Color(0xFFFF2E93), Color(0xFFFCE7F3), Color(0xFF00F5D4), HardwareShellForm.AURORA, false, false, "STORM CYBER PROTO", true)
+    ThreeDoSkinId.PROTO_OBSIDIAN -> SkinColors(Color(0xFF1B1917), Color(0xFF0A0908), Color(0xFFF59E0B), Color(0xFF110E09), Color(0xFFFBBF24), Color(0xFFD97706), Color(0xFFFEF3C7), Color(0xFFFBBF24), HardwareShellForm.HANDHELD_MINI, false, true, "STORM OBSIDIAN PROTO", true)
+    ThreeDoSkinId.NONE -> SkinColors(Color(0xFF0D1429), Color(0xFF050814), Color(0xFF00E5FF), Color(0xFF070B16), Color(0xFF00E5FF), Color(0xFF7C3AED), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM AURORA ULTRA", true)
 }
 
 /**
@@ -269,7 +252,6 @@ fun computeGameViewportRect(
     val rotated = customScreen != null && (customScreen.rotationDeg == 90 || customScreen.rotationDeg == 270)
     val srcW = (if (rotated) nativeH else nativeW).coerceAtLeast(64).toFloat()
     val srcH = (if (rotated) nativeW else nativeH).coerceAtLeast(64).toFloat()
-    // Panasonic 3DO CRT titles target 4:3 DAR; keep generous side rails for the FZ-1 D-pad & A/B/C arc
     val baseDar = 4f / 3f
     val srcAspect = if (rotated) (1f / baseDar) else baseDar
     val cw = (containerW.toFloat() - safeLeftPx - safeRightPx).coerceAtLeast(64f)
@@ -278,7 +260,6 @@ fun computeGameViewportRect(
     val originY = safeTopPx
     val isLandscape = containerW > containerH
 
-    // 1. Free Custom screen geometry
     if (customScreen != null && (customScreen.useCustom || customScreen.screenPreset == 4)) {
         val boxW = cw * customScreen.widthFraction.coerceIn(0.20f, 1.0f)
         val boxH = ch * customScreen.heightFraction.coerceIn(0.20f, 1.0f)
@@ -314,12 +295,10 @@ fun computeGameViewportRect(
     val preset = customScreen?.screenPreset ?: 0
     val effAspect = customScreen?.aspectMode ?: aspectMode
 
-    // 2. Fullscreen Edge-to-Edge 100% Stretch
     if (preset == 2 || (skinId == ThreeDoSkinId.NONE && effAspect == 2)) {
         return Rect(0f, 0f, containerW.toFloat().coerceAtLeast(1f), containerH.toFloat().coerceAtLeast(1f))
     }
 
-    // 3. Explicit Max Aspect Fit (reserves side rails in landscape & hotkey header in portrait so controls never collide)
     if (preset == 1) {
         val maxFitW = if (isLandscape) containerW.toFloat().coerceAtLeast(64f) else cw * 0.96f
         val maxFitH = if (isLandscape) containerH.toFloat().coerceAtLeast(64f) else ch * 0.44f
@@ -342,7 +321,6 @@ fun computeGameViewportRect(
         return Rect(left, top, left + targetW, top + targetH)
     }
 
-    // 3b. Default (0) with 3D Shell OFF: non-overlapping landscape side rails, upper-half portrait
     if (skinId == ThreeDoSkinId.NONE) {
         val availW = if (isLandscape) containerW.toFloat().coerceAtLeast(64f) else cw * 0.94f
         val availH = if (isLandscape) containerH.toFloat().coerceAtLeast(64f) else ch * 0.43f
@@ -365,7 +343,6 @@ fun computeGameViewportRect(
         return Rect(left, top, left + targetW, top + targetH)
     }
 
-    // 4. Integer Pixel-Perfect
     if (preset == 3) {
         val maxIntW = cw * (if (isLandscape) 0.64f else 0.94f)
         val maxIntH = ch * (if (isLandscape) 0.88f else 0.45f)
@@ -377,7 +354,6 @@ fun computeGameViewportRect(
         return Rect(left, top, left + targetW, top + targetH)
     }
 
-    // 5. Default (0): Inside 3D Console Shell Bezel
     val availW = cw * (if (isLandscape) 0.58f else 0.78f)
     val availH = ch * (if (isLandscape) 0.74f else 0.41f)
     var targetW: Float
@@ -399,8 +375,7 @@ fun computeGameViewportRect(
     return Rect(left, top, left + targetW, top + targetH)
 }
 
-
-internal data class Skin3DCutout(
+data class Skin3DCutout(
     val left: Float,
     val top: Float,
     val right: Float,
@@ -412,8 +387,10 @@ internal data class Skin3DManifestEntry(
     val platform: String,
     val style: String,
     val assetFile: String,
+    val portraitAssetFile: String,
     val dual: Boolean,
     val cutout: Skin3DCutout?,
+    val landscapeCutout: Skin3DCutout? = null,
 )
 
 object Skin3DRepository {
@@ -499,20 +476,40 @@ object Skin3DRepository {
                 val plat = obj.optString("platform", defaultPlat).trim()
                 val rawStyle = obj.optString("style", "").trim()
                 val style = rawStyle.ifEmpty { obj.optString("id", "").trim() }
-                val rawAsset = obj.optString("assetFile", "").trim()
+                val rawAsset = obj.optString("landscapeAssetFile", "").trim()
+                    .ifEmpty { obj.optString("assetFile", "").trim() }
                     .ifEmpty { obj.optString("file", "").trim() }
+                val rawPortrait = obj.optString("portraitAssetFile", "").trim()
+                    .ifEmpty { rawAsset }
                 val asset = rawAsset.removePrefix("skins3d/")
-                if (plat.isEmpty() || style.isEmpty() || asset.isEmpty()) return
+                val portraitAsset = rawPortrait.removePrefix("skins3d/")
+                if (plat.isEmpty() || style.isEmpty() || (asset.isEmpty() && portraitAsset.isEmpty())) return
                 val c0 = obj.optJSONArray("cutouts")?.optJSONObject(0)?.let(::parseCutoutObj)
                     ?: obj.optJSONObject("cutout")?.let(::parseCutoutObj)
                     ?: parseScreenRectArr(obj.optJSONArray("screen_rect"))
+                    ?: if (obj.has("portraitCutoutLeft")) Skin3DCutout(
+                        left = obj.optDouble("portraitCutoutLeft", 0.06).toFloat(),
+                        top = obj.optDouble("portraitCutoutTop", 0.09).toFloat(),
+                        right = obj.optDouble("portraitCutoutRight", 0.94).toFloat(),
+                        bottom = obj.optDouble("portraitCutoutBottom", 0.45).toFloat(),
+                    ) else null
+                val lc0 = obj.optJSONArray("landscapeCutouts")?.optJSONObject(0)?.let(::parseCutoutObj)
+                    ?: obj.optJSONObject("landscapeCutout")?.let(::parseCutoutObj)
+                    ?: if (obj.has("cutoutLeft")) Skin3DCutout(
+                        left = obj.optDouble("cutoutLeft", 0.18).toFloat(),
+                        top = obj.optDouble("cutoutTop", 0.08).toFloat(),
+                        right = obj.optDouble("cutoutRight", 0.82).toFloat(),
+                        bottom = obj.optDouble("cutoutBottom", 0.92).toFloat(),
+                    ) else null
                 val entry = Skin3DManifestEntry(
                     id = obj.optString("id", "${plat}__${style}"),
                     platform = plat,
                     style = style,
-                    assetFile = asset,
+                    assetFile = asset.ifEmpty { portraitAsset },
+                    portraitAssetFile = portraitAsset.ifEmpty { asset },
                     dual = obj.optBoolean("dual", false),
                     cutout = c0,
+                    landscapeCutout = lc0,
                 )
                 map["$plat/$style"] = entry
                 val normStyle = extractStyle(style)
@@ -545,12 +542,35 @@ object Skin3DRepository {
     }
 
     fun loadSkinBitmap(context: Context, platformDir: String, style: String): ImageBitmap? {
-        val cacheKey = "$platformDir/$style"
-        bitmapCache.get(cacheKey)?.let { return it }
+        val isLandscape = context.resources.configuration.orientation != Configuration.ORIENTATION_PORTRAIT
+        return loadSkinBitmapAndCutout(context, platformDir, style, isLandscape)?.first
+    }
+
+    internal fun loadSkinBitmapAndCutout(
+        context: Context,
+        platformDir: String,
+        style: String,
+        isLandscape: Boolean,
+    ): Pair<ImageBitmap, Skin3DCutout?>? {
+        val cacheKey = "$platformDir/$style/${if (isLandscape) "l" else "p"}"
         val manifest = ensureManifest(context)
-        val entry = manifest[cacheKey]
+        val entry = manifest["$platformDir/$style"]
+        val activeCutout = if (isLandscape) (entry?.landscapeCutout ?: entry?.cutout) else entry?.cutout
+        bitmapCache.get(cacheKey)?.let { return it to activeCutout }
         val candidates = buildList {
-            entry?.assetFile?.let { add(it) }
+            if (entry != null) {
+                if (isLandscape) {
+                    add(entry.assetFile)
+                    add(entry.portraitAssetFile)
+                } else {
+                    add(entry.portraitAssetFile)
+                    add(entry.assetFile)
+                }
+            }
+            if (isLandscape) {
+                add("$platformDir/${style}_landscape.webp")
+                add("$platformDir/${platformDir}_${style}_landscape.webp")
+            }
             add("$platformDir/$style.webp")
             add("$platformDir/${platformDir}_$style.webp")
             add("$platformDir/${platformDir}_${style.removeSuffix("_3d")}.webp")
@@ -575,7 +595,9 @@ object Skin3DRepository {
             if (bmp != null) {
                 bmp.prepareToDraw()
                 bitmapCache.put(cacheKey, bmp)
-                return bmp
+                val usedPortrait = entry != null && candidatePath == entry.portraitAssetFile && candidatePath != entry.assetFile
+                val resolvedCutout = if (usedPortrait) entry?.cutout else activeCutout
+                return bmp to resolvedCutout
             }
         }
         return null
@@ -597,11 +619,6 @@ fun ConsoleSkinOverlayView(
         Skin3DRepository.resolvePlatformDir(skinId.system, effectiveKey)
     }
     val style3D = remember(effectiveKey) { Skin3DRepository.extractStyle(effectiveKey) }
-    val webpSkinBitmap by produceState<ImageBitmap?>(initialValue = null, platformDir, style3D) {
-        value = withContext(Dispatchers.IO) {
-            Skin3DRepository.loadSkinBitmap(context, platformDir, style3D)
-        }
-    }
     val palette = remember(skinId) { resolvePalette(skinId) }
     val dimFactor = (dimmingPercent.coerceIn(30, 100) / 100f)
     val density = LocalDensity.current
@@ -611,12 +628,21 @@ fun ConsoleSkinOverlayView(
         val wInt = constraints.maxWidth
         val hInt = constraints.maxHeight
         if (wInt <= 1 || hInt <= 1) return@BoxWithConstraints
+        val isLandscape = wInt >= hInt
+        val webpSkinAsset by produceState<Pair<ImageBitmap, Skin3DCutout?>?>(
+            initialValue = null,
+            platformDir, style3D, isLandscape,
+        ) {
+            value = withContext(Dispatchers.IO) {
+                Skin3DRepository.loadSkinBitmapAndCutout(context, platformDir, style3D, isLandscape)
+            }
+        }
 
         var cachedBitmap by remember { mutableStateOf<ImageBitmap?>(null) }
         var renderedW by remember { mutableIntStateOf(0) }
         var renderedH by remember { mutableIntStateOf(0) }
 
-        LaunchedEffect(wInt, hInt, skinId, screenRect, dimmingPercent, webpSkinBitmap) {
+        LaunchedEffect(wInt, hInt, skinId, screenRect, dimmingPercent, webpSkinAsset) {
             if (renderedW != 0 && (renderedW != wInt || renderedH != hInt)) {
                 kotlinx.coroutines.delay(45L)
             }
@@ -635,19 +661,23 @@ fun ConsoleSkinOverlayView(
                     val holePath = Path().apply {
                         addRoundRect(RoundRect(rect = screenRect, cornerRadius = CornerRadius(6f, 6f)))
                     }
-                    val photoBmp = webpSkinBitmap
+                    val loadedPhoto = webpSkinAsset
                     clipPath(holePath, clipOp = ClipOp.Difference) {
-                        if (photoBmp != null) {
+                        if (loadedPhoto != null) {
+                            val (photoBmp, cutout) = loadedPhoto
                             val dimFilter = if (dimFactor < 0.999f) {
                                 ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(dimFactor, dimFactor, dimFactor, 1f) })
                             } else null
-                            drawImage(
+                            draw9SliceCutoutImage(
                                 image = photoBmp,
-                                dstSize = IntSize(wInt, hInt),
+                                cutout = cutout,
+                                screenRect = screenRect,
+                                wPx = wInt,
+                                hPx = hInt,
                                 colorFilter = dimFilter,
                             )
                         } else {
-                            drawAuthenticHardwareChassis(w, h, screenRect, skinId, palette, dimFactor)
+                            drawAuthenticHardwareChassis(w, h, screenRect, palette, dimFactor)
                         }
                     }
 
@@ -693,7 +723,6 @@ private fun DrawScope.drawAuthenticHardwareChassis(
     w: Float,
     h: Float,
     screenRect: Rect,
-    skinId: ThreeDoSkinId,
     p: SkinColors,
     dim: Float,
 ) {
@@ -701,12 +730,10 @@ private fun DrawScope.drawAuthenticHardwareChassis(
     val topCol = p.bodyTop.scaleRgb(dim)
     val botCol = p.bodyBottom.scaleRgb(dim)
 
-    // 1. Base 3D Molded Shell Surface (curved specular plastic or brushed anodized aluminum)
     drawRect(
         brush = Brush.verticalGradient(listOf(topCol, botCol)),
         size = Size(w, h),
     )
-    // Specular 3D studio top-left reflection + deep lower ambient occlusion
     drawRect(
         brush = Brush.linearGradient(
             colors = listOf(
@@ -720,7 +747,6 @@ private fun DrawScope.drawAuthenticHardwareChassis(
         size = Size(w, h),
     )
 
-    // Brushed metallic horizontal micro-sheen for Pocket Silver / Light Gold / GBA SP / GB Micro
     if (p.metallic) {
         val bandCount = 26
         for (i in 0 until bandCount) {
@@ -735,12 +761,10 @@ private fun DrawScope.drawAuthenticHardwareChassis(
         }
     }
 
-    // 2. Authentic Translucent Shell Internal Electronics (PCB, CPU, RAM, Traces, Capacitors!)
     if (p.translucent) {
-        drawTranslucentPcbInternals(w, h, screenRect, p, dim)
+        drawTranslucentPcbInternals(w, h, screenRect, dim)
     }
 
-    // 3. Outer 3D Molded Edge Chamfer & Contour Grooves
     val edgeInset = (minOf(w, h) * 0.018f).coerceIn(4f, 12f)
     drawRoundRect(
         brush = Brush.verticalGradient(
@@ -752,7 +776,6 @@ private fun DrawScope.drawAuthenticHardwareChassis(
         style = Stroke(width = 2.4f),
     )
 
-    // 4. Recessed Screen Lens Frame Coordinates
     val padX = (screenRect.width * 0.095f).coerceIn(14f, 44f)
     val padTop = (screenRect.height * 0.11f).coerceIn(14f, 36f)
     val padBot = (screenRect.height * 0.16f).coerceIn(18f, 50f)
@@ -763,35 +786,31 @@ private fun DrawScope.drawAuthenticHardwareChassis(
         bottom = (screenRect.bottom + padBot).coerceAtMost(h - 6f),
     )
 
-    // 5. Hardware-Specific Sculpted Body Details BEFORE Lens
     when (p.form) {
-        HardwareShellForm.DMG -> drawDmgBodySculpting(w, h, bezelRect, p, dim)
-        HardwareShellForm.POCKET, HardwareShellForm.LIGHT -> drawPocketBodySculpting(w, h, bezelRect, p, dim)
-        HardwareShellForm.SGB -> drawSuperGameBoyFrame(w, h, bezelRect, p, dim)
-        HardwareShellForm.GBC -> drawGbcBodySculpting(w, h, bezelRect, skinId, p, dim)
-        HardwareShellForm.AGB -> drawAgbBodySculpting(w, h, bezelRect, isLandscape, p, dim)
-        HardwareShellForm.GBA_SP -> drawGbaSpBodySculpting(w, h, bezelRect, skinId, isLandscape, p, dim)
-        HardwareShellForm.GB_MICRO -> drawGbMicroFaceplate(w, h, bezelRect, skinId, p, dim)
-        HardwareShellForm.POKEMON_MINI -> drawPokemonMiniBodySculpting(w, h, bezelRect, skinId, p, dim)
-        HardwareShellForm.AURORA -> drawAuroraPlasmaAccents(w, h, bezelRect, p, dim)
+        HardwareShellForm.CLASSIC_CONSOLE -> drawClassicConsoleSculpting(w, h, bezelRect, dim)
+        HardwareShellForm.COMPACT, HardwareShellForm.ILLUMINATED -> drawCompactShellSculpting(w, h)
+        HardwareShellForm.STUDIO_FRAME -> drawStudioFrame(w, h, bezelRect, p, dim)
+        HardwareShellForm.NEXT_GEN_CONSOLE -> drawNextGenSculpting(w, h)
+        HardwareShellForm.ARCADE_DECK -> drawArcadeDeckSculpting(w, h, bezelRect, isLandscape, p, dim)
+        HardwareShellForm.PRO_CONSOLE -> drawProConsoleSculpting(w, h, bezelRect, isLandscape, p, dim)
+        HardwareShellForm.COMPACT_METAL -> drawCompactMetalFaceplate(w, h, p, dim)
+        HardwareShellForm.HANDHELD_MINI -> drawHandheldMiniSculpting(w, h, dim)
+        HardwareShellForm.AURORA -> drawAuroraPlasmaAccents(w, h, p, dim)
     }
 
-    // 6. Recessed Dark Glass Lens Plate (with realistic diagonal glass reflection)
     val lensRadius = when (p.form) {
-        HardwareShellForm.DMG -> 14f
-        HardwareShellForm.AGB -> 24f
-        HardwareShellForm.GB_MICRO -> 18f
-        HardwareShellForm.POKEMON_MINI -> 26f
+        HardwareShellForm.CLASSIC_CONSOLE -> 14f
+        HardwareShellForm.ARCADE_DECK -> 24f
+        HardwareShellForm.COMPACT_METAL -> 18f
+        HardwareShellForm.HANDHELD_MINI -> 26f
         else -> 16f
     }
-    // Outer lens shadow
     drawRoundRect(
         color = Color.Black.copy(alpha = 0.45f),
         topLeft = Offset(bezelRect.left - 2f, bezelRect.top - 1f),
         size = Size(bezelRect.width + 4f, bezelRect.height + 5f),
         cornerRadius = CornerRadius(lensRadius + 2f, lensRadius + 2f),
     )
-    // Lens fill
     drawRoundRect(
         brush = Brush.verticalGradient(
             listOf(p.bezelInner.scaleRgb(dim * 1.15f), p.bezelInner.scaleRgb(dim * 0.85f)),
@@ -802,7 +821,6 @@ private fun DrawScope.drawAuthenticHardwareChassis(
         size = Size(bezelRect.width, bezelRect.height),
         cornerRadius = CornerRadius(lensRadius, lensRadius),
     )
-    // Glossy diagonal glass glint across lens corner
     val glintPath = Path().apply {
         moveTo(bezelRect.left + lensRadius, bezelRect.top)
         lineTo(bezelRect.left + bezelRect.width * 0.45f, bezelRect.top)
@@ -812,7 +830,6 @@ private fun DrawScope.drawAuthenticHardwareChassis(
     }
     drawPath(glintPath, color = Color.White.copy(alpha = 0.045f * dim))
 
-    // Lens border trim (Mirror chrome on Pocket Silver, Neon gradient on Aurora, Gold on Light/Micro)
     when (p.form) {
         HardwareShellForm.AURORA -> drawRoundRect(
             brush = Brush.horizontalGradient(listOf(p.accent.copy(alpha = 0.9f * dim), p.secondaryTrim.copy(alpha = 0.9f * dim))),
@@ -821,21 +838,21 @@ private fun DrawScope.drawAuthenticHardwareChassis(
             cornerRadius = CornerRadius(lensRadius, lensRadius),
             style = Stroke(width = 3f),
         )
-        HardwareShellForm.POCKET -> drawRoundRect(
+        HardwareShellForm.COMPACT -> drawRoundRect(
             brush = Brush.linearGradient(listOf(Color.White.copy(alpha = 0.7f * dim), Color(0xFF64748B), Color.White.copy(alpha = 0.5f * dim))),
             topLeft = Offset(bezelRect.left, bezelRect.top),
             size = Size(bezelRect.width, bezelRect.height),
             cornerRadius = CornerRadius(lensRadius, lensRadius),
             style = Stroke(width = 2.6f),
         )
-        HardwareShellForm.LIGHT -> drawRoundRect(
+        HardwareShellForm.ILLUMINATED -> drawRoundRect(
             color = Color(0xFF2DD4BF).copy(alpha = 0.75f * dim),
             topLeft = Offset(bezelRect.left, bezelRect.top),
             size = Size(bezelRect.width, bezelRect.height),
             cornerRadius = CornerRadius(lensRadius, lensRadius),
             style = Stroke(width = 2.6f),
         )
-        HardwareShellForm.POKEMON_MINI -> drawRoundRect(
+        HardwareShellForm.HANDHELD_MINI -> drawRoundRect(
             color = p.accent.copy(alpha = 0.78f * dim),
             topLeft = Offset(bezelRect.left, bezelRect.top),
             size = Size(bezelRect.width, bezelRect.height),
@@ -851,22 +868,18 @@ private fun DrawScope.drawAuthenticHardwareChassis(
         )
     }
 
-    // 7. Lens Details: DMG Twin Stripes, GBA SP 4 Rubber Bumpers, Power/Battery LED, Branding
-    drawLensAuthenticDetails(bezelRect, screenRect, padX, padTop, padBot, skinId, p, dim)
+    drawLensAuthenticDetails(bezelRect, screenRect, padX, padTop, padBot, p, dim)
 }
 
 private fun DrawScope.drawTranslucentPcbInternals(
     w: Float,
     h: Float,
     screenRect: Rect,
-    p: SkinColors,
     dim: Float,
 ) {
     val traceCol = Color(0xFFD4AF37).copy(alpha = 0.16f * dim)
     val pcbDark = Color(0xFF0A241A).copy(alpha = 0.22f * dim)
     val chipCol = Color(0xFF090B10).copy(alpha = 0.30f * dim)
-
-    // Internal motherboard silhouette below screen
     val pcbTop = (screenRect.bottom + 24f).coerceAtMost(h * 0.70f)
     drawRoundRect(
         color = pcbDark,
@@ -874,8 +887,6 @@ private fun DrawScope.drawTranslucentPcbInternals(
         size = Size(w * 0.88f, (h - pcbTop - 16f).coerceAtLeast(24f)),
         cornerRadius = CornerRadius(14f, 14f),
     )
-
-    // Main CPU QFP IC package + gold pins
     val chipSize = minOf(w, h) * 0.13f
     val chipX = w * 0.44f
     val chipY = (pcbTop + 26f).coerceAtMost(h - chipSize - 24f)
@@ -887,8 +898,6 @@ private fun DrawScope.drawTranslucentPcbInternals(
             drawLine(traceCol, Offset(chipX + chipSize, chipY + i * pinStep), Offset(chipX + chipSize + 5f, chipY + i * pinStep), 1.4f)
         }
     }
-
-    // Gold copper bus traces & via pads on left and right edges
     for (i in 0..6) {
         val y = h * (0.12f + i * 0.12f)
         drawLine(traceCol, Offset(w * 0.04f, y), Offset(w * 0.18f, y), 1.8f)
@@ -896,8 +905,6 @@ private fun DrawScope.drawTranslucentPcbInternals(
         drawLine(traceCol, Offset(w * 0.82f, y), Offset(w * 0.96f, y), 1.8f)
         drawCircle(traceCol, radius = 2.6f, center = Offset(w * 0.82f, y))
     }
-
-    // Cylindrical silver capacitors + screw posts
     val screwCol = Color.White.copy(alpha = 0.24f * dim)
     listOf(
         Offset(w * 0.09f, h * 0.06f),
@@ -910,26 +917,10 @@ private fun DrawScope.drawTranslucentPcbInternals(
     }
 }
 
-private fun DrawScope.drawDmgBodySculpting(w: Float, h: Float, bezelRect: Rect, p: SkinColors, dim: Float) {
-    // Authentic DMG-01 top horizontal channel & dual vertical side grooves
+private fun DrawScope.drawClassicConsoleSculpting(w: Float, h: Float, bezelRect: Rect, dim: Float) {
     val grooveY = (bezelRect.top * 0.45f).coerceIn(8f, 22f)
     drawLine(Color.Black.copy(alpha = 0.24f), Offset(0f, grooveY), Offset(w, grooveY), 2.5f)
     drawLine(Color.White.copy(alpha = 0.22f * dim), Offset(0f, grooveY + 2f), Offset(w, grooveY + 2f), 1.5f)
-    drawLine(Color.Black.copy(alpha = 0.22f), Offset(w * 0.12f, 0f), Offset(w * 0.12f, grooveY), 2f)
-    drawLine(Color.Black.copy(alpha = 0.22f), Offset(w * 0.88f, 0f), Offset(w * 0.88f, grooveY), 2f)
-
-    // Iconic DMG-01 sculpted diagonal lower-right corner bevel
-    val bevelSize = minOf(w, h) * 0.10f
-    val cornerPath = Path().apply {
-        moveTo(w - bevelSize, h)
-        lineTo(w, h - bevelSize)
-        lineTo(w, h)
-        close()
-    }
-    drawPath(cornerPath, color = Color.Black.copy(alpha = 0.26f))
-    drawLine(Color.White.copy(alpha = 0.22f * dim), Offset(w - bevelSize, h), Offset(w, h - bevelSize), 2f)
-
-    // Iconic 6 deep diagonal DMG speaker vents (bottom-right)
     val spX = w - minOf(w, h) * 0.26f
     val spY = h - minOf(w, h) * 0.12f
     for (i in 0..5) {
@@ -941,27 +932,10 @@ private fun DrawScope.drawDmgBodySculpting(w: Float, h: Float, bezelRect: Rect, 
             strokeWidth = 4.2f,
             cap = StrokeCap.Round,
         )
-        drawLine(
-            color = Color.White.copy(alpha = 0.18f * dim),
-            start = Offset(spX + ox + 2f, spY + 18f),
-            end = Offset(spX + ox + 13f, spY - 10f),
-            strokeWidth = 1.2f,
-            cap = StrokeCap.Round,
-        )
     }
-
-    // Recessed bottom PHONES jack notch
-    val jackW = 44f
-    drawRoundRect(
-        color = Color.Black.copy(alpha = 0.24f),
-        topLeft = Offset(w / 2f - jackW / 2f, h - 10f),
-        size = Size(jackW, 10f),
-        cornerRadius = CornerRadius(4f, 4f),
-    )
 }
 
-private fun DrawScope.drawPocketBodySculpting(w: Float, h: Float, bezelRect: Rect, p: SkinColors, dim: Float) {
-    // Sleek slim side bevel & circular perforated Pocket speaker dots
+private fun DrawScope.drawCompactShellSculpting(w: Float, h: Float) {
     val dotBaseX = w - minOf(w, h) * 0.20f
     val dotBaseY = h - minOf(w, h) * 0.12f
     val step = (minOf(w, h) * 0.025f).coerceIn(5f, 10f)
@@ -977,8 +951,7 @@ private fun DrawScope.drawPocketBodySculpting(w: Float, h: Float, bezelRect: Rec
     }
 }
 
-private fun DrawScope.drawSuperGameBoyFrame(w: Float, h: Float, bezelRect: Rect, p: SkinColors, dim: Float) {
-    // Classic SNES purple architectural side columns & corner medallions
+private fun DrawScope.drawStudioFrame(w: Float, h: Float, bezelRect: Rect, p: SkinColors, dim: Float) {
     val railW = (w * 0.045f).coerceIn(10f, 26f)
     drawRect(p.bezelOuter.copy(alpha = 0.32f * dim), Offset(0f, 0f), Size(railW, h))
     drawRect(p.bezelOuter.copy(alpha = 0.32f * dim), Offset(w - railW, 0f), Size(railW, h))
@@ -991,22 +964,59 @@ private fun DrawScope.drawSuperGameBoyFrame(w: Float, h: Float, bezelRect: Rect,
     )
 }
 
-private fun DrawScope.drawGbcBodySculpting(w: Float, h: Float, bezelRect: Rect, skinId: ThreeDoSkinId, p: SkinColors, dim: Float) {
-    // Top-center glossy dark Infrared (COMM.) port notch!
-    val irW = (w * 0.16f).coerceIn(36f, 84f)
-    drawRoundRect(
-        color = Color(0xFF1A0910).copy(alpha = 0.85f),
-        topLeft = Offset(w / 2f - irW / 2f, 0f),
-        size = Size(irW, 11f),
-        cornerRadius = CornerRadius(4f, 4f),
-    )
-    // Accent edition side trim
-    if (skinId == ThreeDoSkinId.GBC_PIKACHU) {
-        val sideW = (w * 0.055f).coerceIn(12f, 28f)
-        drawRect(Color(0xFF2563EB).copy(alpha = 0.88f * dim), Offset(0f, 0f), Size(sideW, h))
-        drawRect(Color(0xFF2563EB).copy(alpha = 0.88f * dim), Offset(w - sideW, 0f), Size(sideW, h))
+private fun DrawScope.draw9SliceCutoutImage(
+    image: ImageBitmap,
+    cutout: Skin3DCutout?,
+    screenRect: Rect,
+    wPx: Int,
+    hPx: Int,
+    colorFilter: ColorFilter? = null,
+) {
+    val iw = image.width
+    val ih = image.height
+    if (iw <= 0 || ih <= 0) return
+    val c = cutout
+    if (c == null || (c.right - c.left) <= 0.05f || (c.bottom - c.top) <= 0.05f) {
+        drawImage(image = image, dstSize = IntSize(wPx, hPx), colorFilter = colorFilter)
+        return
     }
-    // Iconic GBC circular dot-matrix speaker grille (bottom-right)
+    val sx1 = (c.left * iw).roundToInt().coerceIn(1, iw - 2)
+    val sx2 = (c.right * iw).roundToInt().coerceIn(sx1 + 1, iw - 1)
+    val sy1 = (c.top * ih).roundToInt().coerceIn(1, ih - 2)
+    val sy2 = (c.bottom * ih).roundToInt().coerceIn(sy1 + 1, ih - 1)
+
+    val dx1 = screenRect.left.roundToInt().coerceIn(0, wPx)
+    val dx2 = screenRect.right.roundToInt().coerceIn(dx1, wPx)
+    val dy1 = screenRect.top.roundToInt().coerceIn(0, hPx)
+    val dy2 = screenRect.bottom.roundToInt().coerceIn(dy1, hPx)
+
+    val srcXs = intArrayOf(0, sx1, sx2, iw)
+    val srcYs = intArrayOf(0, sy1, sy2, ih)
+    val dstXs = intArrayOf(0, dx1, dx2, wPx)
+    val dstYs = intArrayOf(0, dy1, dy2, hPx)
+
+    for (row in 0 until 3) {
+        val sh = srcYs[row + 1] - srcYs[row]
+        val dh = dstYs[row + 1] - dstYs[row]
+        if (sh <= 0 || dh <= 0) continue
+        for (col in 0 until 3) {
+            if (row == 1 && col == 1) continue
+            val sw = srcXs[col + 1] - srcXs[col]
+            val dw = dstXs[col + 1] - dstXs[col]
+            if (sw <= 0 || dw <= 0) continue
+            drawImage(
+                image = image,
+                srcOffset = IntOffset(srcXs[col], srcYs[row]),
+                srcSize = IntSize(sw, sh),
+                dstOffset = IntOffset(dstXs[col], dstYs[row]),
+                dstSize = IntSize(dw, dh),
+                colorFilter = colorFilter,
+            )
+        }
+    }
+}
+
+private fun DrawScope.drawNextGenSculpting(w: Float, h: Float) {
     val spCenterX = w - minOf(w, h) * 0.15f
     val spCenterY = h - minOf(w, h) * 0.10f
     val step = (minOf(w, h) * 0.024f).coerceIn(4.5f, 9f)
@@ -1023,25 +1033,13 @@ private fun DrawScope.drawGbcBodySculpting(w: Float, h: Float, bezelRect: Rect, 
     }
 }
 
-private fun DrawScope.drawAgbBodySculpting(w: Float, h: Float, bezelRect: Rect, isLandscape: Boolean, p: SkinColors, dim: Float) {
-    // Iconic AGB-001 curved side shoulder bumpers & ergonomic wing contour!
+private fun DrawScope.drawArcadeDeckSculpting(w: Float, h: Float, bezelRect: Rect, isLandscape: Boolean, p: SkinColors, dim: Float) {
     val bumperCol = p.secondaryTrim.scaleRgb(dim)
     val bumperW = (w * 0.045f).coerceIn(10f, 26f)
     val bumperH = (h * (if (isLandscape) 0.46f else 0.18f)).coerceIn(36f, 180f)
     val bumperY = if (isLandscape) (h - bumperH) / 2f else bezelRect.bottom + 14f
     drawRoundRect(bumperCol, Offset(0f, bumperY), Size(bumperW, bumperH), CornerRadius(12f, 12f))
     drawRoundRect(bumperCol, Offset(w - bumperW, bumperY), Size(bumperW, bumperH), CornerRadius(12f, 12f))
-    // Subtle sculpted curved wing arc highlight under screen
-    drawArc(
-        color = Color.White.copy(alpha = 0.16f * dim),
-        startAngle = 180f,
-        sweepAngle = 180f,
-        useCenter = false,
-        topLeft = Offset(w * 0.12f, bezelRect.bottom + 8f),
-        size = Size(w * 0.76f, 28f),
-        style = Stroke(width = 2.2f),
-    )
-    // Oval GBA speaker dots (right of screen in landscape, bottom-right in portrait)
     val dotX = if (isLandscape) (bezelRect.right + w) * 0.5f - 12f else w - minOf(w, h) * 0.17f
     val dotY = if (isLandscape) h * 0.25f else h - minOf(w, h) * 0.11f
     for (r in 0..2) {
@@ -1051,21 +1049,17 @@ private fun DrawScope.drawAgbBodySculpting(w: Float, h: Float, bezelRect: Rect, 
     }
 }
 
-private fun DrawScope.drawGbaSpBodySculpting(
+private fun DrawScope.drawProConsoleSculpting(
     w: Float,
     h: Float,
     bezelRect: Rect,
-    skinId: ThreeDoSkinId,
     isLandscape: Boolean,
     p: SkinColors,
     dim: Float,
 ) {
-    // Photorealistic 3D Cylindrical Dual-Barrel GBA SP Clamshell Hinge!
-    val hingeY = (bezelRect.bottom + (if (isLandscape) 6f else 14f)).coerceAtMost(h - 32f)
-    val hingeH = (minOf(w, h) * 0.042f).coerceIn(12f, 24f)
-    // Hinge shadow groove
-    drawRect(Color.Black.copy(alpha = 0.55f), Offset(0f, hingeY - 2f), Size(w, hingeH + 5f))
-    // 3D metallic cylindrical shading
+    val trimY = (bezelRect.bottom + (if (isLandscape) 6f else 14f)).coerceAtMost(h - 32f)
+    val trimH = (minOf(w, h) * 0.042f).coerceIn(12f, 24f)
+    drawRect(Color.Black.copy(alpha = 0.55f), Offset(0f, trimY - 2f), Size(w, trimH + 5f))
     drawRoundRect(
         brush = Brush.verticalGradient(
             listOf(
@@ -1074,88 +1068,24 @@ private fun DrawScope.drawGbaSpBodySculpting(
                 p.bodyBottom.scaleRgb(dim * 0.70f),
                 Color.Black.copy(alpha = 0.55f),
             ),
-            startY = hingeY,
-            endY = hingeY + hingeH,
+            startY = trimY,
+            endY = trimY + trimH,
         ),
-        topLeft = Offset(w * 0.03f, hingeY),
-        size = Size(w * 0.94f, hingeH),
-        cornerRadius = CornerRadius(hingeH / 2f, hingeH / 2f),
+        topLeft = Offset(w * 0.03f, trimY),
+        size = Size(w * 0.94f, trimH),
+        cornerRadius = CornerRadius(trimH / 2f, trimH / 2f),
     )
-    // Dual hinge barrel split seams (authentic SP 3-segment barrel!)
-    listOf(w * 0.20f, w * 0.80f).forEach { seamX ->
-        drawLine(Color.Black.copy(alpha = 0.65f), Offset(seamX, hingeY), Offset(seamX, hingeY + hingeH), 2.5f)
-        drawLine(Color.White.copy(alpha = 0.25f * dim), Offset(seamX + 2f, hingeY + 2f), Offset(seamX + 2f, hingeY + hingeH - 2f), 1.2f)
-    }
-
-    // Authentic 16-Hole Circular Diamond Speaker Array centered right below the hinge!
-    if (!isLandscape && h - (hingeY + hingeH) > 90f) {
-        val spCx = w / 2f
-        val spCy = hingeY + hingeH + 40f
-        val step = (minOf(w, h) * 0.022f).coerceIn(5.5f, 10f)
-        for (dy in -2..2) {
-            for (dx in -2..2) {
-                val m = kotlin.math.abs(dx) + kotlin.math.abs(dy)
-                if (m <= 2) {
-                    drawCircle(
-                        color = Color.Black.copy(alpha = 0.62f),
-                        radius = if (m == 0) 2.8f else 2.2f,
-                        center = Offset(spCx + dx * step, spCy + dy * step),
-                    )
-                }
-            }
-        }
-        // Small circular brightness button right above the speaker
-        drawCircle(
-            color = Color.Black.copy(alpha = 0.45f),
-            radius = 8f,
-            center = Offset(spCx, hingeY + hingeH + 15f),
-        )
-        drawCircle(
-            color = p.bodyTop.scaleRgb(dim),
-            radius = 6f,
-            center = Offset(spCx, hingeY + hingeH + 15f),
-        )
-    }
-
-    // NES Classic Edition authentic black/red faceplate stripe
-    if (skinId == ThreeDoSkinId.GBASP_NES_CLASSIC && !isLandscape && h - (hingeY + hingeH) > 60f) {
-        drawRoundRect(
-            color = Color(0xFF1A1A1D).copy(alpha = 0.82f * dim),
-            topLeft = Offset(w * 0.06f, hingeY + hingeH + 66f),
-            size = Size(w * 0.88f, (h - hingeY - hingeH - 84f).coerceAtLeast(20f)),
-            cornerRadius = CornerRadius(12f, 12f),
-            style = Stroke(width = 2.5f),
-        )
-    }
-    // Zelda Triforce Gold embossed emblem below speaker
-    if (skinId == ThreeDoSkinId.GBASP_ZELDA_GOLD && !isLandscape && h - (hingeY + hingeH) > 120f) {
-        val tx = w / 2f
-        val ty = hingeY + hingeH + 92f
-        val sz = 16f
-        val triCol = Color(0xFFFEF08A).copy(alpha = 0.55f * dim)
-        fun drawTri(cx: Float, cy: Float, r: Float) {
-            val path = Path().apply {
-                moveTo(cx, cy - r)
-                lineTo(cx - r * 0.9f, cy + r * 0.7f)
-                lineTo(cx + r * 0.9f, cy + r * 0.7f)
-                close()
-            }
-            drawPath(path, triCol)
-        }
-        drawTri(tx, ty - sz * 0.85f, sz * 0.65f)
-        drawTri(tx - sz * 0.65f, ty + sz * 0.35f, sz * 0.65f)
-        drawTri(tx + sz * 0.65f, ty + sz * 0.35f, sz * 0.65f)
-    }
 }
 
-private fun DrawScope.drawGbMicroFaceplate(w: Float, h: Float, bezelRect: Rect, skinId: ThreeDoSkinId, p: SkinColors, dim: Float) {
-    // Authentic detachable brushed aluminum/gold faceplate inset with glossy chrome ring!
+private fun DrawScope.drawCompactMetalFaceplate(w: Float, h: Float, p: SkinColors, dim: Float) {
     val fpPad = (minOf(w, h) * 0.04f).coerceIn(10f, 24f)
     val fpRect = Rect(fpPad, fpPad, w - fpPad, h - fpPad)
-    val plateTop = if (skinId == ThreeDoSkinId.GBM_FAMICOM) Color(0xFFF6D365).scaleRgb(dim) else Color(0xFF23252C).scaleRgb(dim)
-    val plateBot = if (skinId == ThreeDoSkinId.GBM_FAMICOM) Color(0xFFC49424).scaleRgb(dim) else Color(0xFF101116).scaleRgb(dim)
     drawRoundRect(
-        brush = Brush.linearGradient(listOf(plateTop, plateBot), Offset(fpRect.left, fpRect.top), Offset(fpRect.right, fpRect.bottom)),
+        brush = Brush.linearGradient(
+            listOf(p.bodyTop.scaleRgb(dim * 0.85f), p.bodyBottom.scaleRgb(dim * 0.70f)),
+            Offset(fpRect.left, fpRect.top),
+            Offset(fpRect.right, fpRect.bottom),
+        ),
         topLeft = Offset(fpRect.left, fpRect.top),
         size = Size(fpRect.width, fpRect.height),
         cornerRadius = CornerRadius(28f, 28f),
@@ -1169,8 +1099,7 @@ private fun DrawScope.drawGbMicroFaceplate(w: Float, h: Float, bezelRect: Rect, 
     )
 }
 
-private fun DrawScope.drawAuroraPlasmaAccents(w: Float, h: Float, bezelRect: Rect, p: SkinColors, dim: Float) {
-    // Flagship STORM Aurora neon edge light bars
+private fun DrawScope.drawAuroraPlasmaAccents(w: Float, h: Float, p: SkinColors, dim: Float) {
     drawLine(
         brush = Brush.verticalGradient(listOf(Color.Transparent, p.accent.copy(alpha = 0.8f * dim), Color.Transparent)),
         start = Offset(3f, h * 0.10f),
@@ -1185,24 +1114,7 @@ private fun DrawScope.drawAuroraPlasmaAccents(w: Float, h: Float, bezelRect: Rec
     )
 }
 
-private fun DrawScope.drawPokemonMiniBodySculpting(
-    w: Float,
-    h: Float,
-    bezelRect: Rect,
-    skinId: ThreeDoSkinId,
-    p: SkinColors,
-    dim: Float,
-) {
-    // Top IR transceiver pill window
-    val irW = (w * 0.14f).coerceIn(28f, 64f)
-    drawRoundRect(
-        color = Color(0xFF140812).copy(alpha = 0.88f),
-        topLeft = Offset(w / 2f - irW / 2f, 2f),
-        size = Size(irW, 9f),
-        cornerRadius = CornerRadius(5f, 5f),
-    )
-
-    // Soft rounded keychain-handheld inner contour & strap eyelet
+private fun DrawScope.drawHandheldMiniSculpting(w: Float, h: Float, dim: Float) {
     val inset = (minOf(w, h) * 0.045f).coerceIn(10f, 22f)
     drawRoundRect(
         color = Color.White.copy(alpha = 0.16f * dim),
@@ -1211,11 +1123,6 @@ private fun DrawScope.drawPokemonMiniBodySculpting(
         cornerRadius = CornerRadius(34f, 34f),
         style = Stroke(width = 1.6f),
     )
-    val eyeletCenter = Offset(w - inset * 1.4f, inset * 1.5f)
-    drawCircle(Color.Black.copy(alpha = 0.35f), radius = 6f, center = eyeletCenter)
-    drawCircle(Color.White.copy(alpha = 0.24f * dim), radius = 4f, center = eyeletCenter, style = Stroke(1.4f))
-
-    // Cute 7-dot circular piezo speaker grille (bottom-right)
     val spCx = w - minOf(w, h) * 0.16f
     val spCy = h - minOf(w, h) * 0.11f
     val spStep = (minOf(w, h) * 0.022f).coerceIn(4.5f, 8.5f)
@@ -1226,10 +1133,6 @@ private fun DrawScope.drawPokemonMiniBodySculpting(
         val dy = (kotlin.math.sin(ang) * spStep * 1.35f).toFloat()
         drawCircle(Color.Black.copy(alpha = 0.45f), radius = 2.0f, center = Offset(spCx + dx, spCy + dy))
     }
-
-    if (skinId == ThreeDoSkinId.PM_STORM_AURORA || skinId == ThreeDoSkinId.PM_STORM_CYBER_NEON || skinId == ThreeDoSkinId.PM_STORM_OBSIDIAN_GOLD) {
-        drawAuroraPlasmaAccents(w, h, bezelRect, p, dim)
-    }
 }
 
 private fun DrawScope.drawLensAuthenticDetails(
@@ -1238,50 +1141,16 @@ private fun DrawScope.drawLensAuthenticDetails(
     padX: Float,
     padTop: Float,
     padBot: Float,
-    skinId: ThreeDoSkinId,
     p: SkinColors,
     dim: Float,
 ) {
-    // 1. DMG-01 Iconic Magenta + Navy Twin Top Stripes & "DOT MATRIX WITH STEREO SOUND"
-    if (p.form == HardwareShellForm.DMG) {
+    if (p.form == HardwareShellForm.CLASSIC_CONSOLE) {
         val stripeY = bezelRect.top + padTop * 0.50f
         drawLine(p.accent.copy(alpha = 0.92f * dim), Offset(bezelRect.left + 12f, stripeY - 2.6f), Offset(bezelRect.right - 12f, stripeY - 2.6f), 2.3f)
         drawLine(p.secondaryTrim.copy(alpha = 0.92f * dim), Offset(bezelRect.left + 12f, stripeY + 2.6f), Offset(bezelRect.right - 12f, stripeY + 2.6f), 2.3f)
-        if (bezelRect.width > 180f) {
-            drawIntoCanvas { canvas ->
-                val bgP = Paint().apply { color = p.bezelInner.scaleRgb(dim).toArgb() }
-                val txtP = Paint().apply {
-                    isAntiAlias = true
-                    color = p.brandText.copy(alpha = 0.90f * dim).toArgb()
-                    textAlign = Paint.Align.CENTER
-                    textSize = (padTop * 0.34f).coerceIn(7f, 12f)
-                    typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-                }
-                val label = "DOT MATRIX WITH STEREO SOUND"
-                val tw = txtP.measureText(label)
-                canvas.nativeCanvas.drawRect(bezelRect.center.x - tw / 2f - 6f, stripeY - 7f, bezelRect.center.x + tw / 2f + 6f, stripeY + 7f, bgP)
-                canvas.nativeCanvas.drawText(label, bezelRect.center.x, stripeY + txtP.textSize * 0.35f, txtP)
-            }
-        }
     }
 
-    // 2. GBA SP 4 Recessed Rubber Screen Bumper Pads in Bezel Corners
-    if (p.form == HardwareShellForm.GBA_SP) {
-        val bOffX = (padX * 0.45f).coerceIn(6f, 16f)
-        val bOffY = (padTop * 0.45f).coerceIn(6f, 14f)
-        listOf(
-            Offset(bezelRect.left + bOffX, bezelRect.top + bOffY),
-            Offset(bezelRect.right - bOffX, bezelRect.top + bOffY),
-            Offset(bezelRect.left + bOffX, bezelRect.bottom - bOffY),
-            Offset(bezelRect.right - bOffX, bezelRect.bottom - bOffY),
-        ).forEach { c ->
-            drawCircle(Color.Black.copy(alpha = 0.65f), 4.5f, c)
-            drawCircle(Color.White.copy(alpha = 0.14f * dim), 4.5f, c, style = Stroke(1f))
-        }
-    }
-
-    // 3. Authentic Power / Battery LED (with acoustic waves on DMG/GBC, dual Power+Charge on GBA SP!)
-    val ledOnRight = p.form == HardwareShellForm.AGB || p.form == HardwareShellForm.GBA_SP
+    val ledOnRight = p.form == HardwareShellForm.ARCADE_DECK || p.form == HardwareShellForm.PRO_CONSOLE
     val ledCenter = if (ledOnRight) {
         Offset(bezelRect.right - padX * 0.45f, screenRect.top + screenRect.height * 0.24f)
     } else {
@@ -1291,13 +1160,6 @@ private fun DrawScope.drawLensAuthenticDetails(
     drawCircle(p.powerLed, 4.2f, ledCenter)
     drawCircle(Color.White.copy(alpha = 0.65f), 1.4f, Offset(ledCenter.x - 1f, ledCenter.y - 1f))
 
-    if (p.form == HardwareShellForm.GBA_SP) {
-        val chargeLed = Offset(ledCenter.x, ledCenter.y + 18f)
-        drawCircle(Color(0xFFF59E0B).copy(alpha = 0.25f), 6.5f, chargeLed)
-        drawCircle(Color(0xFFF59E0B).copy(alpha = 0.85f * dim), 3.0f, chargeLed)
-    }
-
-    // 4. Authentic Bottom Bezel Console Branding (with REAL 5-Color Rainbow "COLOR" on GBC!)
     drawIntoCanvas { canvas ->
         val fontSize = (padBot * 0.42f).coerceIn(10f, 22f)
         val baseY = screenRect.bottom + padBot * 0.68f
@@ -1309,31 +1171,7 @@ private fun DrawScope.drawLensAuthenticDetails(
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD_ITALIC)
             letterSpacing = 0.08f
         }
-
-        if (p.form == HardwareShellForm.GBC) {
-            // Draw console branding
-            val gbStr = "3DO "
-            val colorLetters = listOf(
-                "C" to Color(0xFFEF4444),
-                "O" to Color(0xFFA855F7),
-                "L" to Color(0xFF22C55E),
-                "O" to Color(0xFFFACC15),
-                "R" to Color(0xFF38BDF8),
-            )
-            paint.textAlign = Paint.Align.LEFT
-            val gbW = paint.measureText(gbStr)
-            val colorW = colorLetters.sumOf { paint.measureText(it.first).toDouble() }.toFloat()
-            var x = bezelRect.center.x - (gbW + colorW) / 2f
-            canvas.nativeCanvas.drawText(gbStr, x, baseY, paint)
-            x += gbW
-            for ((ch, col) in colorLetters) {
-                paint.color = col.copy(alpha = 0.95f * dim).toArgb()
-                canvas.nativeCanvas.drawText(ch, x, baseY, paint)
-                x += paint.measureText(ch)
-            }
-        } else {
-            canvas.nativeCanvas.drawText(p.title, bezelRect.center.x, baseY, paint)
-        }
+        canvas.nativeCanvas.drawText(p.title, bezelRect.center.x, baseY, paint)
     }
 }
 

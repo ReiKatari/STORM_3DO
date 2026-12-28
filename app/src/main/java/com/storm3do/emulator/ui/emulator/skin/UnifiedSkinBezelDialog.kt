@@ -1,11 +1,12 @@
 package com.storm3do.emulator.ui.emulator.skin
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,7 +26,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
@@ -72,6 +72,7 @@ import kotlin.math.roundToInt
  * Block 22 unified Skin & Bezel configuration dialog consolidating Auto Orientation,
  * 3D console skins, and Bezels into a single fullscreen modal.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun UnifiedSkinBezelDialog(
     initialSystem: ConsoleSystem,
@@ -85,18 +86,8 @@ fun UnifiedSkinBezelDialog(
     var activeTab by remember { mutableStateOf(initialSystem) }
     var activeSection by remember { mutableIntStateOf(initialSection.coerceIn(0, 1)) }
 
-    val selectedKey = when (activeTab) {
-        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinState.value
-        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinState.value
-        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinState.value
-        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinState.value
-    }
-    val dimming = when (activeTab) {
-        ConsoleSystem.THREEDO_FZ1, ConsoleSystem.THREEDO_FZ10, ConsoleSystem.THREEDO_GOLDSTAR -> ThreeDoPrefs.gbSkinDimmingState.intValue
-        ConsoleSystem.PANASONIC_M2 -> ThreeDoPrefs.gbcSkinDimmingState.intValue
-        ConsoleSystem.KONAMI_M2 -> ThreeDoPrefs.gbaSkinDimmingState.intValue
-        ConsoleSystem.ATARI_3DO_PROTO -> ThreeDoPrefs.pmSkinDimmingState.intValue
-    }
+    val selectedKey = ThreeDoPrefs.getSkinKey(activeTab)
+    val dimming = ThreeDoPrefs.getSkinDimming(activeTab)
     val skinEnabled = ThreeDoPrefs.coreConfigState.value.consoleSkinEnabled
     val autoSkinBezel = ThreeDoPrefs.autoSkinBezelOrientationState.value
     val skins = remember(activeTab) { ThreeDoSkinId.forSystem(activeTab) }
@@ -240,13 +231,13 @@ fun UnifiedSkinBezelDialog(
                             )
                         }
 
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState())
+                        FlowRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
                                 .padding(vertical = 2.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                             Skin3DRepository.STYLES.forEach { style ->
                                 val is3dSel = skinEnabled && selectedKey.equals(style, ignoreCase = true)
                                 Column(

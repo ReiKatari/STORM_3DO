@@ -280,7 +280,7 @@ class MainActivity : AppCompatActivity() {
                                 RomFilter.RUS_TRANSLATIONS -> SgwVersionMatcher.hasTranslationMarker(rom.fileName) ||
                                     installedMetaByUriState.value[rom.uriString]?.isRussian == true
                                 RomFilter.RETRO_ACHIEVEMENTS -> rom.md5.lowercase() in confirmedRaHashesState.value
-                                RomFilter.THREEDO_FZ10 -> ((rom.hwFlags and NativeCore.HW_SGB) != 0) || rom.platform == NativeCore.PLATFORM_SGB
+                                RomFilter.THREEDO_FZ10 -> ((rom.hwFlags and NativeCore.HW_SGB) != 0) || rom.platform == NativeCore.PLATFORM_THREEDO_FZ10
                                 else -> activeFilter.matchesPlatform(rom.platform)
                             }
                             val matchesMod = RomModTagExtractor.matchesModFilter(rom, modFilterState.value)
@@ -852,12 +852,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun sgwPlatformToNative(plat: SgwPlatform): Int = when (plat) {
-        SgwPlatform.THREEDO_FZ1 -> NativeCore.PLATFORM_GB
-        SgwPlatform.THREEDO_FZ10 -> NativeCore.PLATFORM_SGB
-        SgwPlatform.THREEDO_GOLDSTAR -> NativeCore.PLATFORM_ANALOGUE_POCKET
-        SgwPlatform.PANASONIC_M2 -> NativeCore.PLATFORM_GBC
-        SgwPlatform.KONAMI_M2 -> NativeCore.PLATFORM_GBA
-        SgwPlatform.ATARI_3DO_PROTO -> NativeCore.PLATFORM_POKEMON_MINI
+        SgwPlatform.THREEDO_FZ1 -> NativeCore.PLATFORM_THREEDO_FZ1
+        SgwPlatform.THREEDO_FZ10 -> NativeCore.PLATFORM_THREEDO_FZ10
+        SgwPlatform.THREEDO_GOLDSTAR -> NativeCore.PLATFORM_THREEDO_GOLDSTAR
+        SgwPlatform.PANASONIC_M2 -> NativeCore.PLATFORM_PANASONIC_M2
+        SgwPlatform.KONAMI_M2 -> NativeCore.PLATFORM_KONAMI_M2
+        SgwPlatform.ATARI_3DO_PROTO -> NativeCore.PLATFORM_ATARI_3DO_PROTO
     }
 
     private fun mergeLocalAndCloudRoms(

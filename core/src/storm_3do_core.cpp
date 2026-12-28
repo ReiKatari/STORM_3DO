@@ -52,6 +52,7 @@ struct Storm3doContext {
     int cpu_overclock_pct = 100;
     int frame_skip = 0;
     float fast_forward_mult = 1.0f;
+    float rewind_accum = 0.0f;
     uint32_t pad_masks[2] = {0, 0};
     unsigned cheat_next_index = 0;
 
@@ -856,7 +857,7 @@ int storm_3do_run_frame(Storm3doContext* ctx) {
 
 void storm_3do_set_fast_forward(Storm3doContext* ctx, float mult) {
     if (!ctx) return;
-    ctx->fast_forward_mult = std::clamp(mult, 1.0f, 8.0f);
+    ctx->fast_forward_mult = (mult <= 0.0f) ? 16.0f : std::clamp(mult, 0.25f, 16.0f);
     ctx->audio_dsp.set_fast_forward_mult(ctx->fast_forward_mult);
 }
 
@@ -998,12 +999,25 @@ int storm_3do_load_sram_file(Storm3doContext* ctx, const char* path) {
 int storm_3do_is_sram_dirty(const Storm3doContext* ctx) { return (ctx && ctx->sram_dirty) ? 1 : 0; }
 
 int storm_3do_rewind_step(Storm3doContext* ctx) { return storm_3do_rewind_step_speed(ctx, 1.0f); }
-int storm_3do_rewind_step_speed(Storm3doContext* ctx, float) {
+int storm_3do_rewind_step_speed(Storm3doContext* ctx, float speed_mult) {
     if (!ctx || !ctx->rom_loaded) return -1;
     if (ctx->hardcore_mode) return STORM_ERR_HARDCORE_BLOCKED;
     std::lock_guard<std::recursive_mutex> lock(ctx->mutex);
+    if (!std::isfinite(speed_mult) || speed_mult <= 0.0f) speed_mult = 1.0f;
+    const float clamped = std::clamp(speed_mult, 0.25f, 8.0f);
+    ctx->rewind_accum += clamped;
+    const int steps = static_cast<int>(ctx->rewind_accum);
+    if (steps <= 0) {
+        return ctx->rewind.available_frames() > 0 ? 0 : -1;
+    }
+    ctx->rewind_accum -= static_cast<float>(steps);
     std::vector<uint8_t> st;
-    if (!ctx->rewind.pop_state(st, true)) return -1;
+    bool got = false;
+    for (int i = 0; i < steps; ++i) {
+        if (!ctx->rewind.pop_state(st, true)) break;
+        got = true;
+    }
+    if (!got || st.empty()) return -1;
     std::lock_guard<std::mutex> host_lock(g_opera_host_mutex);
     g_active_ctx = ctx;
     return retro_unserialize(st.data(), st.size()) ? 0 : -1;
